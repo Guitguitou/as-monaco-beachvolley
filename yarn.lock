@@ -2,31 +2,31 @@
 # yarn lockfile v1
 
 
-"@fullcalendar/core@^6.1.22", "@fullcalendar/core@~6.1.22":
+"@fullcalendar/core@^6.1.22":
   version "6.1.22"
-  resolved "https://registry.npmjs.org/@fullcalendar/core/-/core-6.1.22.tgz"
+  resolved "https://registry.yarnpkg.com/@fullcalendar/core/-/core-6.1.22.tgz#446b9011d4f019b1e75c163bf1d2cae3b16e3098"
   integrity sha512-ju5PJUE++zr8XXCGtlXlrodF6doUy9BDfzx+VmE0B+XDBM2A5cUi/aU3M1ANfw/StmKhwqew7Ps7bXMiv/JREg==
   dependencies:
     preact "~10.12.1"
 
 "@fullcalendar/daygrid@^6.1.21", "@fullcalendar/daygrid@~6.1.22":
   version "6.1.22"
-  resolved "https://registry.npmjs.org/@fullcalendar/daygrid/-/daygrid-6.1.22.tgz"
+  resolved "https://registry.yarnpkg.com/@fullcalendar/daygrid/-/daygrid-6.1.22.tgz#6a5db3e194e88ddf09aad34fb7f2c1f1739a4473"
   integrity sha512-cpom5+bAvsGG5nX+snsCtpMIyyhAr+QlseD9mhz5Vq7rMBTzx43mSkz6IBvQ3vz5h2idbDmT1cggEn/dzZwt9Q==
 
 "@fullcalendar/interaction@^6.1.21":
   version "6.1.22"
-  resolved "https://registry.npmjs.org/@fullcalendar/interaction/-/interaction-6.1.22.tgz"
+  resolved "https://registry.yarnpkg.com/@fullcalendar/interaction/-/interaction-6.1.22.tgz#c06c6be7714c8e8900546965e7ca81ef53699232"
   integrity sha512-r8Njw8aPNFGRwDjVAh9NTh3ZJib5tcUoLi/BM4uYJt5Cs9tDiirmImaqxhx56hclVFX7ktd5CdaMX0+ArSbm5A==
 
 "@fullcalendar/premium-common@~6.1.22":
   version "6.1.22"
-  resolved "https://registry.npmjs.org/@fullcalendar/premium-common/-/premium-common-6.1.22.tgz"
+  resolved "https://registry.yarnpkg.com/@fullcalendar/premium-common/-/premium-common-6.1.22.tgz#1e8bdb44e1b18c38960a50cf0894af293afa3bfb"
   integrity sha512-/Dwdd5ZCTzqIN/z/cqi2Vnvpw68nrRLYUydT/LAikgdEjtCUz/mXtXi4dmSwnqHMfzf83zYnU98uQIq68qVurg==
 
 "@fullcalendar/resource-daygrid@~6.1.22":
   version "6.1.22"
-  resolved "https://registry.npmjs.org/@fullcalendar/resource-daygrid/-/resource-daygrid-6.1.22.tgz"
+  resolved "https://registry.yarnpkg.com/@fullcalendar/resource-daygrid/-/resource-daygrid-6.1.22.tgz#15884afafdd90174a19336eab1e47a1c61a005b9"
   integrity sha512-xp120eS28ql9IRFVDmO40t+fGuGJUJcbVBWo6jAmhNqbytdl6Il5VtWXkWBVtblWJ6Ks01ceaQ5cXwCiTE4oyQ==
   dependencies:
     "@fullcalendar/daygrid" "~6.1.22"
@@ -34,33 +34,26 @@
 
 "@fullcalendar/resource-timegrid@^6.1.21":
   version "6.1.22"
-  resolved "https://registry.npmjs.org/@fullcalendar/resource-timegrid/-/resource-timegrid-6.1.22.tgz"
+  resolved "https://registry.yarnpkg.com/@fullcalendar/resource-timegrid/-/resource-timegrid-6.1.22.tgz#0fe7ef3b35cd8445d4ff25d3d94c821b333b92f4"
   integrity sha512-N3S8B3XU7clY0Xph4vB0nYVFwRJeHZqvIJ2S88UPevdL8CKfSHQoqY+VkO37iuA2Or5CtCw2dqXTuXp61dzvPA==
   dependencies:
     "@fullcalendar/premium-common" "~6.1.22"
     "@fullcalendar/resource-daygrid" "~6.1.22"
     "@fullcalendar/timegrid" "~6.1.22"
 
-"@fullcalendar/resource@~6.1.22":
-  version "6.1.22"
-  resolved "https://registry.npmjs.org/@fullcalendar/resource/-/resource-6.1.22.tgz"
-  integrity sha512-H6q2wIPTFr6CP3mSrnhu5KB2f5SkGSRiEm16wzEhnGWjO+xh9jH6jk5tF9YoRDoIetdMN7C0/BXVvMI6mY/Bnw==
-  dependencies:
-    "@fullcalendar/premium-common" "~6.1.22"
-
 "@fullcalendar/timegrid@^6.1.21", "@fullcalendar/timegrid@~6.1.22":
   version "6.1.22"
-  resolved "https://registry.npmjs.org/@fullcalendar/timegrid/-/timegrid-6.1.22.tgz"
+  resolved "https://registry.yarnpkg.com/@fullcalendar/timegrid/-/timegrid-6.1.22.tgz#87d5b1ac7fabe9c2ab289e535af852e689322fb2"
   integrity sha512-gNMtkXrkfN3iszXty+pYbJwGxcozL0xBVKYmEd1lm0DMEbrffpVJyV+vifmtl/eIbWCNRWrMWUtGLbYy/ukykA==
   dependencies:
     "@fullcalendar/daygrid" "~6.1.22"
 
 preact@~10.12.1:
   version "10.12.1"
-  resolved "https://registry.npmjs.org/preact/-/preact-10.12.1.tgz"
+  resolved "https://registry.yarnpkg.com/preact/-/preact-10.12.1.tgz#8f9cb5442f560e532729b7d23d42fd1161354a21"
   integrity sha512-l8386ixSsBdbreOAkqtrwqHwdvR35ID8c3rKPa8lCWuO86dBi32QWHV4vfsZK1utLLFMvw+Z5Ad4XLkZzchscg==
 
 yarn@^1.22.22:
   version "1.22.22"
-  resolved "https://registry.npmjs.org/yarn/-/yarn-1.22.22.tgz"
+  resolved "https://registry.yarnpkg.com/yarn/-/yarn-1.22.22.tgz#ac34549e6aa8e7ead463a7407e1c7390f61a6610"
   integrity sha512-prL3kGtyG7o9Z9Sv8IPfBNrWTDmXB4Qbes8A9rEzt6wkJV8mUvoirjU0Mp3GGAU06Y0XQyA3/2/RQFVuK7MTfg==
