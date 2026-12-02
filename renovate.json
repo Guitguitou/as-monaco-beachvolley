@@ -2,5 +2,13 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "github>Captive-Studio/renovate-config:application"
+  ],
+  "packageRules": [
+    {
+      "description": "FullCalendar : core et plugins doivent rester alignés ; v7 bloquée tant que l'ADR angles droits impose la v6",
+      "matchPackageNames": ["@fullcalendar/**"],
+      "groupName": "fullcalendar",
+      "allowedVersions": "<7"
+    }
   ]
 }
