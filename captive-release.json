@@ -1,8 +1,8 @@
 {
   "version_files": [
     {
-      "path": "package.json",
-      "type": "package_json"
+      "path": "VERSION",
+      "type": "plain"
     }
   ]
 }
