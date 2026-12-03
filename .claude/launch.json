@@ -1,0 +1,54 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "rails",
+      "runtimeExecutable": "bundle",
+      "runtimeArgs": [
+        "exec",
+        "rails",
+        "server",
+        "-p",
+        "3000"
+      ],
+      "port": 3000
+    },
+    {
+      "name": "rails-shop",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "export ACTIVE_STORAGE_SERVICE=local APP_HOST=http://localhost:3002 && bin/rails tailwindcss:build && bundle exec rails server -p 3002 -P tmp/pids/shop.pid"
+      ],
+      "port": 3002
+    },
+    {
+      "name": "rails-local-storage",
+      "url": "http://localhost:3001",
+      "port": 3001
+    },
+    {
+      "name": "rails-ui-kit",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "cd ../as_monaco_ui_kit && bin/rails db:migrate && bin/rails tailwindcss:build && bin/rails server -p 3010"
+      ],
+      "port": 3010
+    },
+    {
+      "name": "rails-claude",
+      "runtimeExecutable": "bundle",
+      "runtimeArgs": [
+        "exec",
+        "rails",
+        "server",
+        "-p",
+        "3005",
+        "-P",
+        "tmp/pids/claude.pid"
+      ],
+      "port": 3005
+    }
+  ]
+}
