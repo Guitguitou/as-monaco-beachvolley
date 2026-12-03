@@ -1,0 +1,142 @@
+{
+  "ignored_warnings": [
+    {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
+      "fingerprint": "25dbb2ff52a9d55656a3def6e9c68ace15e1a759e1ef1978b92bfbb4777425e9",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "app/tables/data_table/query.rb",
+      "line": 41,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "Arel.sql(\"#{sql} #{state.direction}\")",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "DataTable::Query",
+        "method": "sort"
+      },
+      "user_input": "sql",
+      "confidence": "Medium",
+      "cwe_id": [
+        89
+      ],
+      "note": "Direction en liste blanche (asc/desc) dans DataTable::State ; colonne issue de la définition du tableau."
+    },
+    {
+      "warning_type": "Cross-Site Scripting",
+      "warning_code": 4,
+      "fingerprint": "533fde6568bf12dcdd5c2ad57390d354f3cb8d63358e99503dc6bcb8f9445014",
+      "check_name": "LinkToHref",
+      "message": "Potentially unsafe model attribute in `link_to` href",
+      "file": "app/views/stages/show.html.erb",
+      "line": 44,
+      "link": "https://brakemanscanner.org/docs/warning_types/link_to_href",
+      "code": "link_to(Stage.find(params[:id]).registration_link, :target => \"_blank\", :rel => \"noopener\", :class => \"text-brand hover:text-brand-dark font-medium inline-flex items-center gap-1\")",
+      "render_path": [
+        {
+          "type": "controller",
+          "class": "StagesController",
+          "method": "show",
+          "line": 18,
+          "file": "app/controllers/stages_controller.rb",
+          "rendered": {
+            "name": "stages/show",
+            "file": "app/views/stages/show.html.erb"
+          }
+        }
+      ],
+      "location": {
+        "type": "template",
+        "template": "stages/show"
+      },
+      "user_input": "Stage.find(params[:id]).registration_link",
+      "confidence": "Weak",
+      "cwe_id": [
+        79
+      ],
+      "note": "registration_link validé http(s) dans Stage."
+    },
+    {
+      "warning_type": "Cross-Site Scripting",
+      "warning_code": 4,
+      "fingerprint": "6f0ae80a7fca873b708ea57d13c818768f49b5375e432dd3c4bb2addc44158e9",
+      "check_name": "LinkToHref",
+      "message": "Potentially unsafe model attribute in `link_to` href",
+      "file": "app/views/admin/stages/show.html.erb",
+      "line": 49,
+      "link": "https://brakemanscanner.org/docs/warning_types/link_to_href",
+      "code": "link_to(\"Formulaire\", Stage.find(params[:id]).registration_link, :target => \"_blank\", :rel => \"noopener\", :class => \"text-brand hover:text-brand-dark font-medium\")",
+      "render_path": [
+        {
+          "type": "controller",
+          "class": "Admin::StagesController",
+          "method": "show",
+          "line": 14,
+          "file": "app/controllers/admin/stages_controller.rb",
+          "rendered": {
+            "name": "admin/stages/show",
+            "file": "app/views/admin/stages/show.html.erb"
+          }
+        }
+      ],
+      "location": {
+        "type": "template",
+        "template": "admin/stages/show"
+      },
+      "user_input": "Stage.find(params[:id]).registration_link",
+      "confidence": "Weak",
+      "cwe_id": [
+        79
+      ],
+      "note": "registration_link validé http(s) dans Stage."
+    },
+    {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
+      "fingerprint": "d1338065abe1a642d6ae64575082e3c5bc8a4738a68183e4162ff076e446ab38",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "app/services/reporting/season_months.rb",
+      "line": 31,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "Arel.sql(\"DATE_TRUNC('month', #{time_column} AT TIME ZONE 'UTC' AT TIME ZONE '#{Time.zone.tzinfo.name}')\")",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "Reporting::SeasonMonths",
+        "method": "group"
+      },
+      "user_input": "time_column",
+      "confidence": "Medium",
+      "cwe_id": [
+        89
+      ],
+      "note": "time_column passé en dur par les services de reporting ; fuseau issu de la configuration."
+    },
+    {
+      "warning_type": "Mass Assignment",
+      "warning_code": 105,
+      "fingerprint": "ec7cbf66b8262faa3dd27a970a4c9d00172422ac6d7fadb51ba8ff8a92449341",
+      "check_name": "PermitAttributes",
+      "message": "Potentially dangerous key allowed for mass assignment",
+      "file": "app/controllers/admin/users_controller.rb",
+      "line": 85,
+      "link": "https://brakemanscanner.org/docs/warning_types/mass_assignment/",
+      "code": "params.require(:user).permit(:email, :first_name, :last_name, :admin, :coach, :responsable, :financial_manager, :license_type, :next_season_renewed, :dossier_complet, :salary_per_training, :password, :password_confirmation, :level_ids => ([]))",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "Admin::UsersController",
+        "method": "user_params"
+      },
+      "user_input": ":admin",
+      "confidence": "High",
+      "cwe_id": [
+        915
+      ],
+      "note": "Contrôleur réservé aux admins (require_admin!) : seul un admin peut attribuer le rôle admin."
+    }
+  ],
+  "brakeman_version": "8.1.1"
+}
