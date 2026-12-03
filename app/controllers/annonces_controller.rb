@@ -66,7 +66,7 @@ class AnnoncesController < ApplicationController
   def confirm
     authorize! :confirm, @annonce
 
-    return prepare_confirmation if request.get?
+    return prepare_confirmation unless request.patch?
 
     result = confirm_annonce!
     redirect_to result.session, notice: result.summary

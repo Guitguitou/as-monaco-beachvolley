@@ -184,7 +184,7 @@ module Webpush
             der_file.flush
 
             # Convert DER to PEM using openssl
-            system("openssl ec -inform DER -in #{der_file.path} -outform PEM -out #{output_path} 2>/dev/null")
+            system("openssl", "ec", "-inform", "DER", "-in", der_file.path, "-outform", "PEM", "-out", output_path, err: File::NULL)
 
             # Check if PEM was created successfully
             File.exist?(output_path) && File.size(output_path) > 0
@@ -335,7 +335,7 @@ module Webpush
             der_file.flush
 
             # Convert DER to PEM using openssl
-            system("openssl ec -inform DER -in #{der_file.path} -outform PEM -out #{pem_file.path} 2>/dev/null")
+            system("openssl", "ec", "-inform", "DER", "-in", der_file.path, "-outform", "PEM", "-out", pem_file.path, err: File::NULL)
 
             if File.exist?(pem_file.path) && File.size(pem_file.path) > 0
               # Load the PEM

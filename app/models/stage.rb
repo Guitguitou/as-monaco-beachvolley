@@ -11,6 +11,7 @@ class Stage < ApplicationRecord
   validates :title, presence: true
   validates :starts_on, presence: true
   validates :ends_on, presence: true
+  validates :registration_link, format: { with: %r{\Ahttps?://\S+\z}i, message: "doit commencer par http(s)://" }, allow_blank: true
   validates :price_cents, numericality: { greater_than_or_equal_to: 0 }, allow_nil: true
   validates :ends_on, after: { start: :starts_on, allow_equal: true, message: "doit être après la date de début" }
 

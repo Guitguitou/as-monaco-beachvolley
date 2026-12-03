@@ -2,6 +2,7 @@
 
 module Admin
   class UsersController < BaseController
+    before_action :require_admin!
     load_and_authorize_resource
     before_action :set_user, only: %i[show edit update adjust_credits disable enable]
 

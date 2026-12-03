@@ -16,7 +16,7 @@ class Tournament < ApplicationRecord
   validates :level, inclusion: { in: LEVELS }
   validates :price_cents, numericality: { greater_than: 0 }
   validates :points, :teams_count, numericality: { greater_than: 0, only_integer: true }, allow_nil: true
-  validates :registration_link, format: { with: %r{\Ahttps?://}i, message: "doit commencer par http(s)://" }, allow_blank: true
+  validates :registration_link, format: { with: %r{\Ahttps?://\S+\z}i, message: "doit commencer par http(s)://" }, allow_blank: true
   validates :ends_on, after: { start: :starts_on, allow_equal: true, message: "doit être après la date de début" }
   validates :end_time, after: { start: :start_time, message: "doit être après l'heure de début" }
   validate :terrains_known
