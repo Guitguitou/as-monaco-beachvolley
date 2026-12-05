@@ -36,8 +36,8 @@
     <!-- Se souvenir de moi -->
     <% if devise_mapping.rememberable? %>
       <div class="flex items-center">
-        <%= f.check_box :remember_me, 
-              class: "h-4 w-4 text-brand border-gray-300 rounded-none focus:ring-brand" %>
+        <%= f.check_box :remember_me, { checked: true,
+              class: "h-4 w-4 text-brand border-gray-300 rounded-none focus:ring-brand" } %>
         <%= f.label :remember_me, "Se souvenir de moi", 
               class: "ml-2 block text-sm text-gray-700" %>
       </div>
