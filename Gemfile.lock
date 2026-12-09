@@ -277,7 +277,7 @@ GEM
     matrix (0.4.3)
     mcp (1.13.0)
       json_schemer (>= 2.4)
-    mini_magick (5.4.0)
+    mini_magick (5.4.1)
       logger
     mini_mime (1.1.5)
     minitest (6.1.0)
@@ -637,7 +637,7 @@ DEPENDENCIES
   kamal
   lucide-rails
   mcp (= 1.13.0)
-  mini_magick (= 5.4.0)
+  mini_magick (= 5.4.1)
   pg (~> 1.7)
   prawn (= 2.5.0)
   prawn-table (= 0.2.2)
