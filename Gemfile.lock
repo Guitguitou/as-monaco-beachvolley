@@ -277,7 +277,7 @@ GEM
       net-smtp
     marcel (1.2.1)
     matrix (0.4.3)
-    mcp (1.13.1)
+    mcp (1.14.0)
       json_schemer (>= 2.4)
     mini_magick (5.4.1)
       logger
@@ -640,7 +640,7 @@ DEPENDENCIES
   jbuilder
   kamal
   lucide-rails
-  mcp (= 1.13.1)
+  mcp (= 1.14.0)
   mini_magick (= 5.4.1)
   pg (~> 1.7)
   prawn (= 2.5.0)
