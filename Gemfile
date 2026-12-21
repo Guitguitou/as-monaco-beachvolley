@@ -48,7 +48,7 @@ gem "image_processing", "2.3.1"
 gem "mini_magick", "5.4.1"
 
 gem "view_component", "~> 4.15"
-gem "chartkick", "5.3.1"
+gem "chartkick", "5.3.2"
 gem "view_component-contrib"
 gem "devise", "~> 5.0"
 gem "lucide-rails"
@@ -118,5 +118,5 @@ gem "prawn", "2.5.0"
 gem "prawn-table", "0.2.2"
 
 # Serveur MCP pour le Claude du Staff (cf. docs/adr/0001)
-gem "mcp", "1.13.1"
+gem "mcp", "1.14.0"
 gem "doorkeeper", "5.9.10"
