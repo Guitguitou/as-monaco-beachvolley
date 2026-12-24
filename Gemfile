@@ -89,7 +89,7 @@ group :test do
   gem "selenium-webdriver"
 
   # Couverture de code
-  gem "simplecov", "1.3.2", require: false
+  gem "simplecov", "1.3.3", require: false
 end
 
 gem "tailwindcss-ruby", "~> 4.3"
