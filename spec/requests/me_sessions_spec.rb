@@ -108,7 +108,7 @@ RSpec.describe "Me::Sessions", type: :request do
 
       get me_session_path(session)
 
-      expect(response).to have_http_status(:success)
+      expect(response).to redirect_to(session_path(session))
     end
 
     # Une session où le joueur attend une place doit rester consultable.
@@ -118,7 +118,7 @@ RSpec.describe "Me::Sessions", type: :request do
 
       get me_session_path(session)
 
-      expect(response).to have_http_status(:success)
+      expect(response).to redirect_to(session_path(session))
     end
 
     it "refuses a session the player is not registered on" do

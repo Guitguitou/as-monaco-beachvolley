@@ -40,9 +40,9 @@ RSpec.describe "Me::Sessions", type: :request do
   describe "GET /me/sessions/:id" do
     let(:registration) { create(:registration, user: user, session: session_record, status: :confirmed) }
 
-    it "returns http success" do
+    it "ouvre la fiche de la session" do
       get me_session_path(registration.session)
-      expect(response).to have_http_status(:success)
+      expect(response).to redirect_to(session_path(registration.session))
     end
 
     it "only shows sessions the user is registered for" do
