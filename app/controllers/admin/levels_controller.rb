@@ -2,13 +2,11 @@
 
 module Admin
   class LevelsController < BaseController
-    before_action :set_level, only: [ :show, :edit, :update, :destroy ]
+    before_action :set_level, only: [ :edit, :update, :destroy ]
 
     def index
       @levels = Level.all.order(:name)
     end
-
-    def show; end
 
     def new
       @level = Level.new

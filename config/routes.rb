@@ -91,7 +91,7 @@ Rails.application.routes.draw do
     resources :sessions do
       post :duplicate, on: :member
     end
-    resources :levels
+    resources :levels, except: :show
     resources :groups, only: [ :index ]
     resources :claude_connections, only: [ :index, :destroy ], path: "connexions-claude"
     resources :terrains, except: [ :show ] do
