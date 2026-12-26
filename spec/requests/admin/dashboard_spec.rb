@@ -7,6 +7,18 @@ RSpec.describe "Admin::Dashboard", type: :request do
   let(:financial_manager) { create(:user, :financial_manager) }
 
   describe "GET /admin" do
+    it "ne propose au responsable financier aucun lien qui lui est fermé" do
+      create(:session, start_at: 2.days.from_now, end_at: 2.days.from_now + 1.hour)
+      login_as(financial_manager, scope: :user)
+
+      get admin_root_path
+
+      expect(response.body).to include("Séances à risque")
+      expect(response.body).not_to include("/admin/users", "/admin/sessions")
+      get admin_sessions_path
+      expect(response).to redirect_to(admin_root_path)
+    end
+
     context "when user is admin" do
       before do
         login_as(admin, scope: :user)

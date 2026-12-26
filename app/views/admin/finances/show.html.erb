@@ -4,6 +4,6 @@
   <%= render "summary" %>
 
   <div class="mt-8">
-    <%= render Admin::PlayerSpendingComponent.new(spending: @player_spending, period: @players_period) %>
+    <%= render Admin::PlayerSpendingComponent.new(spending: @player_spending, period: @players_period, link_players: can?(:manage, User)) %>
   </div>
 </div>

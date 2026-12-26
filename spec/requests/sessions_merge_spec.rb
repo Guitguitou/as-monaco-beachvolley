@@ -44,7 +44,8 @@ RSpec.describe "Fusion de séances", type: :request do
   it "est refusée à un coach" do
     sign_in coach
 
-    expect { post merge_session_path(kept), params: merge_params }.to raise_error(CanCan::AccessDenied)
+    post merge_session_path(kept), params: merge_params
+    expect(response).to redirect_to(home_path)
     expect(absorbed.reload).not_to be_cancelled
   end
 end

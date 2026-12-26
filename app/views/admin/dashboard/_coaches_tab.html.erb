@@ -19,7 +19,7 @@
       <% table.with_column("Salaire", align: :right) %>
       <% @report.rows.each do |row| %>
         <% table.with_row do |r| %>
-          <% r.with_cell(weight: :medium) { link_to row.coach.full_name, admin_user_path(row.coach), class: "hover:text-brand" } %>
+          <% r.with_cell(weight: :medium) { link_to_if can?(:manage, User), row.coach.full_name, admin_user_path(row.coach), class: "hover:text-brand" } %>
           <% r.with_cell(align: :right) { row.count.to_s } %>
           <% r.with_cell(align: :right, weight: :semibold) { "#{number_with_delimiter(row.amount_eur, delimiter: " ")} €" } %>
         <% end %>
