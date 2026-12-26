@@ -6,19 +6,20 @@ module Admin
   #
   #   render Admin::PlayerSpendingComponent.new(
   #     spending: Reporting::PlayerSessionSpending.new(period.range),
-  #     period: period
+  #     period: period, link_players: can?(:manage, User)
   #   )
   class PlayerSpendingComponent < ApplicationComponent
     PERIODS = { "month" => "Mois", "year" => "Année" }.freeze
 
-    def initialize(spending:, period:)
+    def initialize(spending:, period:, link_players: false)
       @spending = spending
       @period = period
+      @link_players = link_players
     end
 
     private
 
-    attr_reader :spending, :period
+    attr_reader :spending, :period, :link_players
 
     delegate :rows, :session_types, :totals, to: :spending
 

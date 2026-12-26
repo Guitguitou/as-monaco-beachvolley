@@ -31,7 +31,8 @@
           <% @home.at_risk_sessions.each do |risk| %>
             <% session = risk.session %>
             <li>
-              <%= link_to admin_session_path(session), class: "grid grid-cols-[1fr_auto] sm:grid-cols-[1fr_10rem_auto] items-center gap-3 px-5 py-3 hover:bg-gray-50" do %>
+              <% row_class = "grid grid-cols-[1fr_auto] sm:grid-cols-[1fr_10rem_auto] items-center gap-3 px-5 py-3" %>
+              <% row = capture do %>
                 <span class="min-w-0">
                   <span class="block text-sm font-medium text-gray-900 truncate"><%= session.title.presence || Sessions::SessionType.for(session.session_type).label %></span>
                   <span class="block text-xs text-gray-500">
@@ -44,6 +45,11 @@
                 <span class="text-sm tabular-nums font-semibold <%= risk.fill_rate < 20 ? 'text-red-700' : 'text-orange-700' %>">
                   <%= risk.confirmed %>/<%= session.max_players %>
                 </span>
+              <% end %>
+              <% if (path = @home.session_path(session)) %>
+                <%= link_to row, path, class: "#{row_class} hover:bg-gray-50" %>
+              <% else %>
+                <%= tag.div row, class: row_class %>
               <% end %>
             </li>
           <% end %>

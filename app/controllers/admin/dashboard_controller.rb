@@ -17,7 +17,7 @@ module Admin
       elsif @active_tab == "alerts"
         @alerts = Reporting::Alerts.new.all_alerts
       else
-        @home = Admin::HomeDashboard.new(routes: self)
+        @home = Admin::HomeDashboard.new(user: current_user, routes: self)
       end
     end
   end

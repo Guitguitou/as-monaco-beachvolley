@@ -1,13 +1,4 @@
 <% player = can?(:read, Session) %>
-<% account_home = if !user_signed_in?
-                    root_path
-                  elsif player
-                    home_path
-                  elsif current_user.financial_manager?
-                    admin_root_path
-                  else
-                    packs_path
-                  end %>
 <% links = [] %>
 <% if player %>
   <% links.concat([["Mon terrain", home_path], ["Calendrier", sessions_path], ["Annonces", annonces_path]]) %>
@@ -32,7 +23,7 @@
 <% row = "flex items-center min-h-12 px-4 py-3 text-sm font-semibold text-gray-900 border-b border-gray-100 hover:text-brand hover:bg-gray-50" %>
 <header class="club-header sticky top-0 z-50 bg-white text-ink border-b border-gray-200">
   <div class="mx-auto flex h-16 xl:h-20 max-w-[1320px] items-center justify-between gap-2 px-4 sm:px-6">
-    <%= link_to account_home, class: "club-wordmark" do %>
+    <%= link_to account_home_path, class: "club-wordmark" do %>
       <%= image_tag "logo.png", alt: "", class: "h-10 w-10" %>
       <span>AS Monaco<small>Beach Volley</small></span>
     <% end %>

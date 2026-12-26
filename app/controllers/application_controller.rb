@@ -4,6 +4,12 @@ class ApplicationController < ActionController::Base
   before_action :authenticate_user!, except: :accueil
   before_action :configure_permitted_parameters, if: :devise_controller?
   before_action :redirect_non_activated_users
+  helper_method :account_home_path
+
+  # Un lien hors des droits du compte ramène à son accueil au lieu d'une page d'erreur.
+  rescue_from CanCan::AccessDenied do
+    redirect_to account_home_path, alert: "Cette page n'est pas accessible avec ton compte."
+  end
 
   def accueil
     # Redirect authenticated non-activated users to packs
@@ -28,13 +34,9 @@ class ApplicationController < ActionController::Base
     stored = stored_location_for(resource)
     return stored if stored&.start_with?("/oauth/")
 
-    return packs_path if Users::ActivationGate.restricted?(resource)
-    return admin_root_path if resource.financial_manager? && !resource.admin?
-
     # Reprendre uniquement les écrans de consultation du club.
-    return stored if stored&.match?(%r{\A/(sessions|annonces|stages|tournois|me/sessions|equipements|profile|performances)(/\d+)?(\?|\z)})
-
-    home_path
+    resumable = stored&.match?(%r{\A/(sessions|annonces|stages|tournois|me/sessions|equipements|profile|performances)(/\d+)?(\?|\z)})
+    resumable && can?(:read, Session) ? stored : account_home_path
   end
 
   def configure_permitted_parameters
@@ -43,6 +45,14 @@ class ApplicationController < ActionController::Base
   end
 
   private
+
+  # Page d'arrivée du compte : l'espace joueur, sinon ce que ses droits ouvrent.
+  def account_home_path
+    return root_path unless user_signed_in?
+    return home_path if can?(:read, Session)
+
+    current_user.financial_manager? ? admin_root_path : packs_path
+  end
 
   # Ajoute des messages à l'alerte déjà en flash au lieu de l'écraser.
   def append_flash_alert(messages)

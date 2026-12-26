@@ -67,9 +67,10 @@ RSpec.describe SessionsController, type: :controller do
         allow(controller).to receive(:user_signed_in?).and_return(true)
         allow(controller).to receive(:authenticate_user!).and_return(true)
 
-        expect {
-          post :cancel, params: { id: session_record.id, cancellation_reason: "meteo" }
-        }.to raise_error(CanCan::AccessDenied)
+        post :cancel, params: { id: session_record.id, cancellation_reason: "meteo" }
+
+        expect(response).to redirect_to(home_path)
+        expect(session_record.reload).not_to be_cancelled
 
         expect(Session.exists?(session_record.id)).to be true
       end
@@ -83,9 +84,10 @@ RSpec.describe SessionsController, type: :controller do
         allow(controller).to receive(:user_signed_in?).and_return(true)
         allow(controller).to receive(:authenticate_user!).and_return(true)
 
-        expect {
-          post :cancel, params: { id: session_record.id, cancellation_reason: "meteo" }
-        }.to raise_error(CanCan::AccessDenied)
+        post :cancel, params: { id: session_record.id, cancellation_reason: "meteo" }
+
+        expect(response).to redirect_to(home_path)
+        expect(session_record.reload).not_to be_cancelled
       end
     end
   end

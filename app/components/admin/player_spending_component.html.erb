@@ -43,7 +43,7 @@
           <% rows.each do |row| %>
             <tr class="hover:bg-gray-50">
               <td class="px-4 py-3 whitespace-nowrap text-sm">
-                <%= link_to row.user.full_name, helpers.admin_user_path(row.user), class: "font-medium text-gray-900 hover:text-brand" %>
+                <%= link_to_if link_players, row.user.full_name, helpers.admin_user_path(row.user), class: "font-medium text-gray-900 hover:text-brand" %>
               </td>
               <td class="px-4 py-3 whitespace-nowrap text-right tabular-nums">
                 <span class="block text-sm font-bold text-gray-900"><%= format_currency(row.total.amount) %></span>

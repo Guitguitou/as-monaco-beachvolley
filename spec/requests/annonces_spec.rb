@@ -89,9 +89,8 @@ RSpec.describe "Annonces", type: :request do
 
     it "interdit la confirmation par un autre utilisateur" do
       login_as(activated, scope: :user)
-      expect {
-        patch confirm_annonce_path(annonce), params: { slot_id: slot.id, terrain: FactoryHelpers.resolve_terrain("Terrain 1").id }
-      }.to raise_error(CanCan::AccessDenied)
+      patch confirm_annonce_path(annonce), params: { slot_id: slot.id, terrain: FactoryHelpers.resolve_terrain("Terrain 1").id }
+      expect(response).to redirect_to(home_path)
       expect(Session.count).to eq(0)
     end
   end
