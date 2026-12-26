@@ -51,7 +51,7 @@ class WhatsappShareComponent < ApplicationComponent
     when :ghost
       "bg-transparent border border-transparent text-gray-900 hover:bg-gray-100 focus:ring-gray-400"
     else # :primary — vert WhatsApp
-      "bg-[#25D366] text-white hover:bg-[#1ebe5d] focus:ring-[#25D366]"
+      "bg-[#25D366] text-gray-900 hover:bg-[#1ebe5d] focus:ring-[#25D366]"
     end
   end
 end
