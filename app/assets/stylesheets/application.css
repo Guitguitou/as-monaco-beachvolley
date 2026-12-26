@@ -17,6 +17,8 @@ body.club {
   --color-gray-900: #161616;
   --color-gray-50: #f7f6f3;
   --color-gray-200: var(--rule);
+  --color-gray-500: #5c6370;
+  --color-brand-on-dark: #ff6f78;
   --display: Impact, Anton, "Arial Narrow", sans-serif;
   background: var(--paper);
   color: #161616;

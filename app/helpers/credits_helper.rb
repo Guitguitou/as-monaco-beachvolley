@@ -13,7 +13,7 @@ module CreditsHelper
   end
 
   def credit_amount_class(amount)
-    amount.to_i.negative? ? "text-red-600" : "text-green-600"
+    amount.to_i.negative? ? "text-red-600" : "text-green-700"
   end
 
   def credit_transaction_badge_variant(transaction_type)

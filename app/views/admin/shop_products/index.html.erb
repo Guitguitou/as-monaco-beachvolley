@@ -28,7 +28,7 @@
         <% row.with_cell(class_name: "hidden sm:table-cell") { entry.product.brand } %>
         <% row.with_cell(wrap: true, class_name: "hidden md:table-cell") do %>
           <% if entry.cuts.empty? %>
-            <span class="text-gray-400">Aucune coupe</span>
+            <span class="text-gray-600">Aucune coupe</span>
           <% else %>
             <ul class="space-y-0.5 text-sm">
               <% entry.cuts.each do |cut| %>

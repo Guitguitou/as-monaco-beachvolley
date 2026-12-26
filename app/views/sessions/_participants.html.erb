@@ -42,7 +42,7 @@
 
   <% [ free, max_empty_slots ].min.times do |i| %>
     <% last_summary = i == max_empty_slots - 1 && free > max_empty_slots %>
-    <div class="flex items-center gap-3 p-3 rounded-none border-2 border-dashed border-gray-200 text-gray-400">
+    <div class="flex items-center gap-3 p-3 rounded-none border-2 border-dashed border-gray-200 text-gray-600">
       <span class="h-9 w-9 shrink-0 rounded-full border-2 border-dashed border-gray-300 flex items-center justify-center" aria-hidden="true">+</span>
       <span class="text-sm"><%= last_summary ? "+ #{free - max_empty_slots + 1} places libres" : "Place libre" %></span>
     </div>

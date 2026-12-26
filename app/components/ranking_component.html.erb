@@ -45,7 +45,7 @@
       <% end %>
     </ol>
 
-    <p data-ranking-target="empty" hidden class="py-6 text-center text-sm text-gray-400">Aucun joueur ne correspond.</p>
+    <p data-ranking-target="empty" hidden class="py-6 text-center text-sm text-gray-600">Aucun joueur ne correspond.</p>
 
     <% if hidden_count.positive? %>
       <button type="button" data-ranking-target="more" data-action="ranking#toggle"
@@ -58,6 +58,6 @@
 <% else %>
   <div class="flex flex-col items-center justify-center rounded-none bg-gray-50 py-10 text-center">
     <%= lucide_icon("list", class: "w-8 h-8 text-gray-300", aria: { hidden: true }) %>
-    <p class="mt-2 text-sm text-gray-400">Aucune donnée</p>
+    <p class="mt-2 text-sm text-gray-600">Aucune donnée</p>
   </div>
 <% end %>

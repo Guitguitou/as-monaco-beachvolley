@@ -70,7 +70,7 @@ class StatTileComponent < ApplicationComponent
   end
 
   # :positive / :negative colorent la valeur (un bénéfice, une perte).
-  VALUE_COLORS = { accent: "text-white", positive: "text-green-600", negative: "text-red-600" }.freeze
+  VALUE_COLORS = { accent: "text-white", positive: "text-green-700", negative: "text-red-600" }.freeze
 
   def value_classes
     "mt-2 font-anton text-3xl break-words leading-none tabular-nums #{VALUE_COLORS.fetch(tone.to_sym, 'text-gray-900')}"
