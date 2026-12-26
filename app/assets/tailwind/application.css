@@ -128,10 +128,8 @@
 .status-swatch-unavailable {
   background: #f4f4f5 !important;
   border: 1px solid #e4e4e7 !important;
-  color: #71717a !important;
+  color: #5c5c66 !important;
 }
-
-.fc-timegrid-event.status-unavailable { opacity: 0.7; }
 
 /* Le terrain garde sa couleur de club en bordure gauche épaisse, et sur son
    libellé : le statut remplit l'événement, le terrain le signe.
@@ -155,7 +153,6 @@
   background: var(--terrain-color);
   color: var(--terrain-text);
 }
-.fc-timegrid-event.status-unavailable .fc-brand-terrain { opacity: 0.6; }
 
 /* FullCalendar impose sa propre couleur de texte au contenu de l'événement. */
 .fc-v-event .fc-event-main,
@@ -218,9 +215,9 @@
 .fc-brand-pill.waitlisted,
 .fc-brand-pill.hot { background: #fff1e2; color: #9a4a06; }
 .fc-brand-pill.ok { background: #e6f4ea; color: #15803d; }
-.fc-brand-pill.full { background: #f4f4f5; color: #71717a; }
+.fc-brand-pill.full { background: #f4f4f5; color: #5c5c66; }
 
-.fc .fc-list-event.status-unavailable { opacity: 0.55; }
+.fc .fc-list-event.status-unavailable { color: #5c5c66; }
 .fc .fc-list-event.status-registered .fc-list-event-dot { border-color: var(--color-brand) !important; }
 .fc .fc-list-event.status-waitlisted .fc-list-event-dot { border-color: #ea7a12 !important; }
 .fc .fc-list-event.status-open .fc-list-event-dot { border-color: var(--color-ink) !important; }

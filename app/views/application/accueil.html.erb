@@ -21,7 +21,7 @@
           <p class="text-xs font-semibold uppercase tracking-wider text-white/90 sm:text-sm">
             Prochain stage - <%= stage.title %> · <%= l(stage.starts_on, format: :default) %> au <%= l(stage.ends_on, format: :default) %>
           </p>
-          <%= link_to "En savoir plus", stage_path(stage), class: "inline-flex items-center border border-white/70 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-white transition hover:bg-white hover:text-black" %>
+          <%= link_to "En savoir plus", stage_path(stage), class: "inline-flex shrink-0 whitespace-nowrap items-center border border-white/70 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-white transition hover:bg-white hover:text-black" %>
         </div>
       </div>
     <% end %>
@@ -127,12 +127,12 @@
 
     <div class="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2">
       <article class="<%= card_dark %>">
-        <p class="text-[11px] font-bold uppercase tracking-widest text-brand">Fin mars → début novembre</p>
+        <p class="text-[11px] font-bold uppercase tracking-widest text-[var(--color-brand-on-dark)]">Fin mars → début novembre</p>
         <h3 class="mt-2 font-anton text-2xl uppercase">Période estivale</h3>
         <p class="mt-3 text-sm text-white/80"><span class="font-semibold text-white">2 soirs par semaine</span> · 18h–19h30 ou 19h30–21h</p>
       </article>
       <article class="<%= card_dark %>">
-        <p class="text-[11px] font-bold uppercase tracking-widest text-brand">À partir de début novembre</p>
+        <p class="text-[11px] font-bold uppercase tracking-widest text-[var(--color-brand-on-dark)]">À partir de début novembre</p>
         <h3 class="mt-2 font-anton text-2xl uppercase">Période hivernale</h3>
         <p class="mt-3 text-sm text-white/80"><span class="font-semibold text-white">1 soir par semaine</span> · 18h15–19h45, <span class="font-semibold text-white">+ le samedi</span> entre 10h et 13h</p>
       </article>
@@ -227,18 +227,18 @@
                                          subtitle: "10 min de la Principauté, 5 min de la sortie « La Turbie » de l'A8.", tone: :dark) do %>
     <div class="grid grid-cols-1 gap-4 lg:grid-cols-3">
       <article class="<%= card_dark %>">
-        <%= lucide_icon("map-pin", class: "h-6 w-6 text-brand") %>
+        <%= lucide_icon("map-pin", class: "h-6 w-6 text-[var(--color-brand-on-dark)]") %>
         <p class="mt-4 text-[11px] font-bold uppercase tracking-widest text-white/60">Centre de Loisirs Albert II</p>
         <p class="mt-1 text-lg font-semibold">1364 Route de Beausoleil<br>06320 La Turbie</p>
         <%= link_to "Ouvrir dans Maps", maps_url, target: "_blank", rel: "noopener", class: "#{btn_primary} mt-5" %>
       </article>
       <article class="<%= card_dark %>">
-        <%= lucide_icon("footprints", class: "h-6 w-6 text-brand") %>
+        <%= lucide_icon("footprints", class: "h-6 w-6 text-[var(--color-brand-on-dark)]") %>
         <h3 class="mt-4 font-anton text-xl uppercase">Accès à pied uniquement</h3>
         <p class="mt-2 text-sm text-white/70">Par le chemin entre le parking de la compagnie des autobus et l'entrée du centre de loisirs, jusqu'au portail vert. Aucun véhicule autorisé par ce chemin.</p>
       </article>
       <article class="<%= card_dark %>">
-        <%= lucide_icon("car", class: "h-6 w-6 text-brand") %>
+        <%= lucide_icon("car", class: "h-6 w-6 text-[var(--color-brand-on-dark)]") %>
         <h3 class="mt-4 font-anton text-xl uppercase">Stationnement</h3>
         <p class="mt-2 text-sm text-white/70">Petit parking réservé aux licenciés juste à droite du chemin (cadenas à code, voir le groupe WhatsApp). Gare-toi en épi côté « route » : risque de chutes de pierres côté falaise.</p>
       </article>

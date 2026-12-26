@@ -63,9 +63,9 @@ module Admin
     end
 
     def delta_classes(value)
-      return "text-gray-400" if value.nil? || value.zero?
+      return "text-gray-600" if value.nil? || value.zero?
 
-      value.positive? ? "text-green-600" : "text-red-600"
+      value.positive? ? "text-green-700" : "text-red-600"
     end
 
     def type_label(type) = t("activerecord.attributes.pack.pack_types.#{type}", default: type.humanize)

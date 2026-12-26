@@ -14,7 +14,7 @@ class AvatarComponent < ApplicationComponent
   }.freeze
   VARIANTS = {
     solid: "bg-brand text-white",
-    light: "bg-brand/10 text-brand",
+    light: "bg-brand/10 text-brand-dark",
     dark: "bg-gray-900 text-white"
   }.freeze
 

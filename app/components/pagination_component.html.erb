@@ -13,7 +13,7 @@
     <% pages.each do |page| %>
       <li>
         <% if page.nil? %>
-          <span class="px-2 text-gray-400">…</span>
+          <span class="px-2 text-gray-600">…</span>
         <% elsif page == pagination.current_page %>
           <span class="<%= CURRENT %>" aria-current="page"><%= page %></span>
         <% else %>

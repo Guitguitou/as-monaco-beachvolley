@@ -96,7 +96,7 @@ class FormFieldComponent < ApplicationComponent
       # Callers should provide `input_class` for these.
       ""
     else
-      "block w-full rounded-none border border-gray-300 bg-white px-3 py-2 text-gray-900 placeholder:text-gray-400 focus:border-brand focus:ring-2 focus:ring-brand sm:text-sm"
+      "block w-full rounded-none border border-gray-300 bg-white px-3 py-2 text-gray-900 placeholder:text-gray-600 focus:border-brand focus:ring-2 focus:ring-brand sm:text-sm"
     end
   end
 

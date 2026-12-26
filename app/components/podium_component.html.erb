@@ -28,7 +28,7 @@
               <span class="text-[11px] text-gray-500"><%= score(player).unit %></span>
             </p>
             <% if score(player).detail %>
-              <p class="mt-0.5 text-[10px] text-gray-400"><%= score(player).detail %></p>
+              <p class="mt-0.5 text-[10px] text-gray-600"><%= score(player).detail %></p>
             <% end %>
 
             <div class="mt-2 w-full <%= step[:height] %> <%= step[:tone] %> <%= step[:delay] %> rounded-none origin-bottom animate-rise motion-reduce:animate-none flex items-start justify-center pt-1.5">
@@ -45,7 +45,7 @@
   <% else %>
     <div class="mt-5 flex flex-col items-center justify-center rounded-none bg-gray-50 py-6 text-center">
       <%= lucide_icon("trophy", class: "w-8 h-8 text-gray-300", aria: { hidden: true }) %>
-      <p class="mt-2 text-sm text-gray-400"><%= empty_message %></p>
+      <p class="mt-2 text-sm text-gray-600"><%= empty_message %></p>
     </div>
   <% end %>
 </div>
