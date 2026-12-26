@@ -2,8 +2,9 @@
 
 module Sessions
   # Données de la vue grille des sessions à venir pour un joueur : les sessions
-  # où il est déjà inscrit, celles où il peut s'inscrire, et ce qu'il faut aux
-  # cartes pour s'afficher sans requête par session.
+  # où il est déjà inscrit, celles qui lui sont ouvertes, et ce qu'il faut aux
+  # cartes pour s'afficher sans requête par session. Une session complète ou
+  # trop chère reste listée : sa carte propose la liste d'attente ou la recharge.
   class UpcomingGrid
     def initialize(user:, sessions:)
       @user = user
@@ -57,18 +58,12 @@ module Sessions
     def eligible?(session)
       return false if session.coaching_prive?
       return false unless session.registration_open_state_for(@user).first
-      return false unless level_allowed?(session)
-      return false if full?(session)
 
-      balance_amount >= session.price.to_i
+      level_allowed?(session)
     end
 
     def level_allowed?(session)
       !session.entrainement? || session.levels.empty? || (session.level_ids & user_level_ids).any?
-    end
-
-    def full?(session)
-      session.max_players.present? && confirmed_counts_by_session_id[session.id].to_i >= session.max_players
     end
   end
 end
