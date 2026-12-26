@@ -166,6 +166,14 @@
     <%= render WaitlistShortageComponent.new(missing: 120, path: "#") %>
   <% end %>
 
+  <%= render layout: "ui_kit/specimen", locals: { component: "WaitlistQueueComponent" } do %>
+    <%= render WaitlistQueueComponent.new(position: 2, size: 4, cost: 400, missing: 0) %>
+  <% end %>
+
+  <%= render layout: "ui_kit/specimen", locals: { component: "MissingPlayersComponent" } do %>
+    <%= render MissingPlayersComponent.new(session: s.registration.session, confirmed_count: s.registration.session.max_players.to_i - 2, url: "#") %>
+  <% end %>
+
   <%= render layout: "ui_kit/specimen", locals: { component: "MobileRowComponent" } do %>
     <%= render MobileRowComponent.new(href: "#", title: "Alice Martin", subtitle: "alice@exemple.test", meta: [ "Licence payée", "Dossier complet" ]) %>
     <%= render MobileRowComponent.new(href: "#", title: "Bob Durand", subtitle: "bob@exemple.test", meta: [ "Licence à régler" ]) %>

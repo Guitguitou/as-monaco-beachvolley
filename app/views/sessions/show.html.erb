@@ -138,6 +138,10 @@
         <% end %>
       </div>
 
+      <% if is_admin_or_owner || @session.registrations.confirmed.exists?(user_id: current_user.id) %>
+        <%= render MissingPlayersComponent.new(session: @session, confirmed_count: confirmed_count, url: session_url(@session)) %>
+      <% end %>
+
       <%= render CardComponent.new(padding: :lg) do |card| %>
         <% card.with_header do %>
           <h3 class="font-bebas-neue text-sm tracking-wider uppercase text-gray-600">Informations</h3>
