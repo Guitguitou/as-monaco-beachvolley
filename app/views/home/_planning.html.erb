@@ -1,0 +1,52 @@
+<%= turbo_frame_tag "club-planning", class: "block min-w-0" do %>
+  <div class="flex items-center justify-between gap-2">
+    <h2 class="club-display">Planning</h2>
+    <div class="flex items-center text-sm font-semibold">
+      <%= link_to home_path(date: agenda.previous_week), class: "club-arrow", aria: { label: "Semaine précédente" } do %>
+        <%= lucide_icon("chevron-left", size: 16) %>
+      <% end %>
+      <%= link_to sessions_path(date: agenda.day), data: { turbo_frame: "_top" }, class: "capitalize", title: "Calendrier complet" do %>
+        <%= l(agenda.day, format: "%B") %>
+      <% end %>
+      <%= link_to home_path(date: agenda.next_week), class: "club-arrow", aria: { label: "Semaine suivante" } do %>
+        <%= lucide_icon("chevron-right", size: 16) %>
+      <% end %>
+    </div>
+  </div>
+  <nav class="club-days mt-3 grid grid-cols-7" aria-label="Jours de la semaine">
+    <% agenda.week.each do |day| %>
+      <%= link_to home_path(date: day.date), aria: { current: ("date" if day.date == agenda.day), label: l(day.date, format: :long) } do %>
+        <span><%= l(day.date, format: "%a").first(3) %></span>
+        <b><%= day.date.day %></b>
+      <% end %>
+    <% end %>
+  </nav>
+  <% agenda.time_slots.each do |events| %>
+    <% if events.many? %>
+      <%= render "sessions/simultaneous", events: events, preview: false %>
+      <% next %>
+    <% end %>
+    <% event = events.first %>
+    <% start = Time.zone.parse(event[:start]) %>
+    <%= link_to event[:url], data: { turbo_frame: "_top" }, class: "club-match" do %>
+      <span><strong><%= start.strftime("%Hh%M") %></strong><small><%= session_duration(start, Time.zone.parse(event[:end])) %></small></span>
+      <span><%= event[:title] %><small><%= event[:terrainShort] %> · <%= credits_label(event[:price]) %></small></span>
+      <span class="club-status <%= 'text-brand' if event[:statusTone].in?(%w[hot registered]) %>">
+        <% if event[:status] == "open" && event[:maxPlayers].present? %>
+          <%= fr_pluralize(event[:maxPlayers] - event[:confirmedCount], "place") %>
+        <% elsif event[:status] == "unavailable" && Time.zone.parse(event[:end]).past? %>
+          Terminée
+        <% elsif event[:status] == "unavailable" && !event[:forMe] %>
+          Hors niveau
+        <% else %>
+          <%= event[:statusText] %>
+        <% end %>
+      </span>
+      <%= lucide_icon("chevron-right", size: 16, class: "hidden sm:block") %>
+    <% end %>
+  <% end %>
+  <% if agenda.events_of_day.empty? %>
+    <p class="py-5 text-gray-600">Aucune séance ce jour-là.</p>
+  <% end %>
+  <%= link_to "Calendrier complet →", sessions_path(date: agenda.day), data: { turbo_frame: "_top" }, class: "club-link" %>
+<% end %>

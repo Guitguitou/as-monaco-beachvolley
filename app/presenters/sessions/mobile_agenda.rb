@@ -27,6 +27,12 @@ module Sessions
       events_on(day)
     end
 
+    def time_slots
+      events_of_day.group_by { |event| event.values_at(:start, :end) }.values.map do |events|
+        events.sort_by { |event| [ event[:terrainPosition].to_i, event[:terrain].to_i ] }
+      end
+    end
+
     def previous_week = day - 7.days
     def next_week = day + 7.days
 
