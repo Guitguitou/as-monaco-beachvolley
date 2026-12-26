@@ -8,7 +8,7 @@
     <%= render PageHeaderComponent.new(title: default_page_title) %>
   <% end %>
 
-  <main class="p-4 sm:p-6 lg:p-8">
+  <main id="contenu" tabindex="-1" class="focus:outline-none p-4 sm:p-6 lg:p-8">
     <%= yield %>
   </main>
 </div>
