@@ -72,7 +72,9 @@ body.club {
 .club-cover-actions {margin-top:28px}
 .club-cover-actions .club-cover-link {margin:0}
 .club-cover-link svg {color:var(--color-brand)}
-.club-cover:hover .club-cover-link {background:#f1f0ee}
+.club .club-cover.is-match-day {border-top:10px solid var(--terrain-color,var(--color-brand))}
+.club-cover-court {background:var(--terrain-color,var(--color-brand));color:var(--terrain-text,white);padding:4px 12px!important;border:0!important;font-weight:700}
+.club-cover-link:hover {background:#f1f0ee}
 .club-layout {display:grid;grid-template-columns: minmax(0,2.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
 .club-aside {border-left:1px solid var(--rule);padding:6px 0 0 40px}
 .club-aside h2 {font-size:clamp(32px,3.4vw,48px);line-height:1.06;margin:32px 0 16px;text-wrap:balance}

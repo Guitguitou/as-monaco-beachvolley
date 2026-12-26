@@ -28,13 +28,25 @@ class NextSessionComponent < ApplicationComponent
     @schedule ||= Sessions::Schedule.new(session)
   end
 
+  def match_day?
+    session.start_at.to_date == Date.current
+  end
+
+  def kicker
+    return "Ta prochaine session, en liste d'attente" if waitlisted?
+    return "Ta prochaine session" unless match_day?
+
+    session.start_at.hour >= 17 ? "Ce soir, on joue" : "Aujourd'hui, on joue"
+  end
+
   # Compte à rebours en clair : « aujourd'hui », « demain », « dans 3 jours ».
   def countdown
+    return "en cours" if session.start_at.past?
+    return "dans #{helpers.time_until(session.start_at)}" if match_day?
+
     days = (session.start_at.to_date - Date.current).to_i
 
     case days
-    when ..-1 then "en cours"
-    when 0 then "aujourd'hui"
     when 1 then "demain"
     when 2..6 then "dans #{days} jours"
     else "dans #{days / 7} semaine#{'s' if days / 7 > 1}"

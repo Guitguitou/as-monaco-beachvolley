@@ -3,7 +3,6 @@
 <% btn_primary = "inline-flex items-center gap-2 bg-brand px-6 py-3 text-sm font-semibold uppercase tracking-wider text-white transition hover:bg-brand-dark" %>
 <% btn_outline_light = "inline-flex items-center gap-2 border border-white/50 px-6 py-3 text-sm font-semibold uppercase tracking-wider text-white transition hover:bg-white hover:text-black" %>
 <% btn_outline_dark = "inline-flex items-center gap-2 border border-gray-900 px-6 py-3 text-sm font-semibold uppercase tracking-wider text-gray-900 transition hover:bg-gray-900 hover:text-white" %>
-<% maps_url = "https://www.google.com/maps/search/?api=1&query=AS+Monaco+Beach-Volley+La+Turbie" %>
 <% instagram_url = "https://www.instagram.com/asmonacobeachvolley" %>
 <% contact_email = "asm.beachvolley@gmail.com" %>
 
@@ -230,7 +229,7 @@
         <%= lucide_icon("map-pin", class: "h-6 w-6 text-[var(--color-brand-on-dark)]") %>
         <p class="mt-4 text-[11px] font-bold uppercase tracking-widest text-white/60">Centre de Loisirs Albert II</p>
         <p class="mt-1 text-lg font-semibold">1364 Route de Beausoleil<br>06320 La Turbie</p>
-        <%= link_to "Ouvrir dans Maps", maps_url, target: "_blank", rel: "noopener", class: "#{btn_primary} mt-5" %>
+        <%= link_to "Ouvrir dans Maps", club_map_url, target: "_blank", rel: "noopener", class: "#{btn_primary} mt-5" %>
       </article>
       <article class="<%= card_dark %>">
         <%= lucide_icon("footprints", class: "h-6 w-6 text-[var(--color-brand-on-dark)]") %>

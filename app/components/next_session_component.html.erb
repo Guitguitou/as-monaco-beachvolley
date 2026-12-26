@@ -1,28 +1,51 @@
-<%= link_to session_path(session), class: "club-cover block", style: "--courts: url('#{helpers.asset_path('beach-volley-monaco.webp')}')" do %>
+<%# Le jour J, la couverture prend la couleur du terrain et propose ce dont on a
+    besoin en partant : l'itinéraire, ou prévenir qu'on ne viendra pas. %>
+<section class="club-cover <%= "is-match-day terrain-#{session.terrain&.color}" if match_day? %>"
+         style="--courts: url('<%= helpers.asset_path('beach-volley-monaco.webp') %>')">
   <div class="club-cover-inner">
-    <p class="club-kicker">Ta prochaine session<%= " — liste d'attente" if waitlisted? %> · <%= countdown %></p>
+    <p class="club-kicker">
+      <%= kicker %> ·
+      <% if match_day? %>
+        <span data-controller="countdown" data-countdown-start-value="<%= session.start_at.iso8601 %>"><%= countdown %></span>
+      <% else %>
+        <%= countdown %>
+      <% end %>
+    </p>
     <h1><%= title %></h1>
     <div class="club-meta">
       <span><%= day_label %> · <%= time_range %></span>
-      <span><%= terrain_label %></span>
+      <span class="<%= 'club-cover-court' if match_day? %>"><%= terrain_label %></span>
     </div>
     <div class="club-cover-actions">
-      <span class="club-cover-link">Voir ma session <%= lucide_icon("arrow-right", size: 18) %></span>
-      <div class="flex items-center gap-3">
-        <% if teammates.any? %>
-          <div class="flex -space-x-1">
-            <% teammates.first(NextSessionComponent::MAX_AVATARS).each do |teammate| %>
-              <%= render AvatarComponent.new(user: teammate, size: :xs, variant: :dark, ring: true) %>
-            <% end %>
-            <% if extra_teammates.positive? %>
-              <span class="shrink-0 inline-flex items-center justify-center h-7 w-7 rounded-full ring-2 ring-white bg-white text-brand text-[10px] font-bold">
-                +<%= extra_teammates %>
-              </span>
-            <% end %>
-          </div>
+      <%= link_to session_path(session), class: "club-cover-link" do %>
+        Voir ma session <%= lucide_icon("arrow-right", size: 18) %>
+      <% end %>
+      <% if match_day? %>
+        <%= link_to helpers.club_map_url, target: "_blank", rel: "noopener", class: "inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-white underline underline-offset-4" do %>
+          <%= lucide_icon("map-pin", size: 18, aria: { hidden: true }) %> Itinéraire
         <% end %>
-        <p class="text-sm text-white min-w-0"><%= teammates_sentence %></p>
-      </div>
+        <%= render UnregisterDialogComponent.new(
+              session: session, waitlisted: waitlisted?,
+              path: session_registration_path(session, id: "current"),
+              trigger_label: "Je ne peux plus venir",
+              trigger_class: "!text-white hover:!text-gray-200"
+            ) %>
+      <% end %>
+    </div>
+    <div class="mt-5 flex items-center gap-3">
+      <% if teammates.any? %>
+        <div class="flex -space-x-1">
+          <% teammates.first(NextSessionComponent::MAX_AVATARS).each do |teammate| %>
+            <%= render AvatarComponent.new(user: teammate, size: :xs, variant: :dark, ring: true) %>
+          <% end %>
+          <% if extra_teammates.positive? %>
+            <span class="shrink-0 inline-flex items-center justify-center h-7 w-7 rounded-full ring-2 ring-white bg-white text-brand text-[10px] font-bold">
+              +<%= extra_teammates %>
+            </span>
+          <% end %>
+        </div>
+      <% end %>
+      <p class="text-sm text-white min-w-0"><%= teammates_sentence %></p>
     </div>
   </div>
-<% end %>
+</section>
