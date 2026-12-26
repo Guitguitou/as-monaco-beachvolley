@@ -333,8 +333,9 @@
     </div>
   <% end %>
 
-  <%= render layout: "ui_kit/specimen", locals: { component: "DossierPendingComponent" } do %>
-    <%= render DossierPendingComponent.new(user: s.pending_player) %>
+  <%= render layout: "ui_kit/specimen", locals: { component: "EntryTicketComponent" } do %>
+    <%= render EntryTicketComponent.new(user: s.guest_player) %>
+    <%= render EntryTicketComponent.new(user: s.pending_player) %>
   <% end %>
 
   <%= render layout: "ui_kit/specimen", locals: { component: "PodiumComponent" } do %>

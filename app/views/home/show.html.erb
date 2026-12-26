@@ -19,7 +19,7 @@
 <% end %>
 
 <div class="max-w-6xl mx-auto space-y-8">
-  <%= render DossierPendingComponent.new(user: current_user) %>
+  <%= render EntryTicketComponent.new(user: current_user) if current_user.dossier_en_attente? %>
   <div class="club-layout">
     <%= render "planning", agenda: @agenda %>
     <aside class="club-aside">

@@ -24,6 +24,6 @@ export default class extends Controller {
     if (minutes < 60) return `dans ${minutes} min`
 
     const rest = minutes % 60
-    return `dans ${Math.floor(minutes / 60)}h${rest ? `${String(rest).padStart(2, "0")}` : ""}`
+    return `dans ${Math.floor(minutes / 60)}h${rest ? String(rest).padStart(2, "0") : ""}`
   }
 }
