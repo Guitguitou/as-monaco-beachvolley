@@ -1,0 +1,13 @@
+<% if dates.any? %>
+  <h2 class="p-3 text-lg font-bold">Prochaines séances au calendrier du club</h2>
+  <ul class="mb-4 divide-y divide-gray-200 bg-gray-50">
+    <% dates.each do |match| %>
+      <li>
+        <%= link_to session_path(match), class: "flex flex-wrap gap-x-4 p-3 text-sm hover:underline" do %>
+          <strong><%= l(match.start_at, format: "%d/%m à %H h %M") %></strong>
+          <%= match.title.presence || match.display_name %>
+        <% end %>
+      </li>
+    <% end %>
+  </ul>
+<% end %>

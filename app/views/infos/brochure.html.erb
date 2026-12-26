@@ -5,12 +5,11 @@
   </div>
 
   <%= render CardComponent.new(padding: :sm) do %>
-    <p class="text-sm text-gray-600 mb-4">Plaquette saison 2026-2027.</p>
-    <div class="w-full h-[70vh]">
-      <iframe class="w-full h-full rounded-none" src="https://drive.google.com/file/d/1ZlALeGcDNcy89LTURgC-8nLvK8wCLroH/preview"></iframe>
+    <div class="mb-3">
+      <a href="https://drive.google.com/file/d/1ZlALeGcDNcy89LTURgC-8nLvK8wCLroH/view" target="_blank" rel="noopener" class="inline-flex min-h-11 items-center font-semibold text-brand underline">Ouvrir dans Google Drive</a>
     </div>
-    <div class="mt-3">
-      <a href="https://drive.google.com/file/d/1ZlALeGcDNcy89LTURgC-8nLvK8wCLroH/view" target="_blank" rel="noopener" class="text-sm text-brand hover:underline">Ouvrir dans Google Drive</a>
+    <div class="w-full h-[70vh]">
+      <iframe title="Plaquette de présentation" class="w-full h-full rounded-none" src="https://drive.google.com/file/d/1ZlALeGcDNcy89LTURgC-8nLvK8wCLroH/preview"></iframe>
     </div>
   <% end %>
 </div>

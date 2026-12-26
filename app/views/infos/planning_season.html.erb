@@ -5,12 +5,12 @@
   </div>
 
   <%= render CardComponent.new(padding: :sm) do %>
-    <p class="text-sm text-gray-600 mb-4">Calendrier annuel (Google Sheets) intégré ci‑dessous.</p>
-    <div class="w-full h-[70vh]">
-      <iframe class="w-full h-full rounded-none" src="https://docs.google.com/spreadsheets/d/1t-fxkse9DWQp7SSWtNY5quTaahZHQV5pRAoO6gOWuSg/preview"></iframe>
+    <%= render "upcoming_dates", dates: @next_dates %>
+    <div class="mb-3">
+      <a href="https://docs.google.com/spreadsheets/d/1t-fxkse9DWQp7SSWtNY5quTaahZHQV5pRAoO6gOWuSg/edit?usp=sharing" target="_blank" rel="noopener" class="inline-flex min-h-11 items-center font-semibold text-brand underline">Ouvrir le planning complet ↗</a>
     </div>
-    <div class="mt-3">
-      <a href="https://docs.google.com/spreadsheets/d/1t-fxkse9DWQp7SSWtNY5quTaahZHQV5pRAoO6gOWuSg/edit?usp=sharing" target="_blank" rel="noopener" class="text-sm text-brand hover:underline">Ouvrir dans Google Sheets</a>
+    <div class="w-full h-[70vh]">
+      <iframe title="Planning de la saison" class="w-full h-full rounded-none" src="https://docs.google.com/spreadsheets/d/1t-fxkse9DWQp7SSWtNY5quTaahZHQV5pRAoO6gOWuSg/preview"></iframe>
     </div>
   <% end %>
 </div>
