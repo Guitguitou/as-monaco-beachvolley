@@ -178,6 +178,10 @@
     <%= render CourtViewComponent.new(session: s.session, players: s.ranked_players.pluck(:user), current_user: s.player) %>
   <% end %>
 
+  <%= render layout: "ui_kit/specimen", locals: { component: "PlayerPosterComponent" } do %>
+    <%= render PlayerPosterComponent.new(user: s.player, stats: Stats::PlayerStats::Result.new(sessions_played: 42, trainings_played: 30, free_plays_played: 12)) %>
+  <% end %>
+
   <%= render layout: "ui_kit/specimen", locals: { component: "MobileRowComponent" } do %>
     <%= render MobileRowComponent.new(href: "#", title: "Alice Martin", subtitle: "alice@exemple.test", meta: [ "Licence payée", "Dossier complet" ]) %>
     <%= render MobileRowComponent.new(href: "#", title: "Bob Durand", subtitle: "bob@exemple.test", meta: [ "Licence à régler" ]) %>

@@ -1,0 +1,17 @@
+<section class="grid items-center gap-6 bg-gray-900 p-5 text-white sm:grid-cols-[minmax(0,1fr)_16rem] sm:p-8"
+         data-controller="poster"
+         data-poster-photo-value="<%= helpers.asset_path("beach-volley-monaco.webp") %>"
+         data-poster-name-value="<%= name %>"
+         data-poster-count-value="<%= stats.sessions_played %>"
+         data-poster-unit-value="<%= unit %>"
+         data-poster-lines-value="<%= lines.to_json %>">
+  <div>
+    <h2 class="font-anton text-4xl uppercase leading-none">Ton affiche</h2>
+    <p class="mt-3 max-w-md text-sm text-gray-200"><%= stats.sessions_played %> <%= unit %>. Garde-la ou envoie-la à ton équipe.</p>
+    <button type="button" data-action="poster#share" class="mt-5 inline-flex min-h-11 items-center gap-2 bg-brand px-5 text-sm font-semibold text-white hover:bg-brand-dark">
+      <%= lucide_icon("share-2", size: 18, aria: { hidden: true }) %> <span data-poster-target="label">Partager mon affiche</span>
+    </button>
+  </div>
+  <canvas data-poster-target="canvas" width="1080" height="1350" class="w-full max-w-64 justify-self-center" role="img"
+          aria-label="Affiche de <%= name %> : <%= stats.sessions_played %> <%= unit %>, <%= lines.join(", ") %>"></canvas>
+</section>
