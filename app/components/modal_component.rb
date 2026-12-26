@@ -22,7 +22,8 @@ class ModalComponent < ApplicationComponent
   attr_reader :title
 
   def dialog_options
-    @html_options.merge(class: [ "m-auto w-[min(92vw,28rem)] rounded-none p-0 backdrop:bg-black/40",
+    @html_options.merge(aria: { label: title }.merge(@html_options[:aria] || {}),
+                        class: [ "m-auto w-[min(92vw,28rem)] rounded-none p-0 backdrop:bg-black/40",
                                  @html_options[:class] ].compact.join(" "))
   end
 end

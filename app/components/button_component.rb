@@ -80,8 +80,8 @@ class ButtonComponent < ApplicationComponent
     when :filter
       # Un seul état visuel et accessible pour chaque filtre.
       "min-h-11 bg-transparent border border-transparent text-gray-900 hover:bg-gray-100 " \
-        "aria-pressed:bg-brand aria-pressed:border-brand aria-pressed:text-white " \
-        "aria-pressed:hover:bg-brand-dark focus:ring-brand"
+        "aria-[current=true]:bg-brand aria-[current=true]:border-brand aria-[current=true]:text-white " \
+        "aria-[current=true]:hover:bg-brand-dark focus:ring-brand"
     when :link, :tertiary
       "bg-transparent border border-transparent text-brand hover:text-brand-dark hover:underline focus:ring-brand"
     when :destructive, :danger

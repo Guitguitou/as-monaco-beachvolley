@@ -25,7 +25,7 @@
             required: true,
             options: options_from_collection_for_select(@candidate_users || [], :id, :full_name),
             select_options: { include_blank: "Choisir..." },
-            html_options: { data: { controller: "select", "select-placeholder-value": "Rechercher un·e joueur·se..." } }
+            html_options: { data: { controller: "select", "select-placeholder-value": "Rechercher un·e joueur·se..." }, aria: { label: "Joueur·se à inscrire" } }
           ) %>
 
           <% if session.entrainement? && session.past_registration_deadline? %>

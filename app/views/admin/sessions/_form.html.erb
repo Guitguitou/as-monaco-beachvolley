@@ -206,7 +206,7 @@
                   [ [ "Priorité 1", 1 ], [ "Priorité 2", 2 ], [ "Priorité 3", 3 ] ],
                   level_priorities[b.object.id]&.priority.to_i.clamp(1, 3)
                 ),
-                class: "text-xs border-gray-300 rounded-none focus:ring-brand" %>
+                class: "text-xs border-gray-300 rounded-none focus:ring-brand", aria: { label: "Priorité de #{b.object.name}" } %>
         </div>
       <% end %>
     </div>

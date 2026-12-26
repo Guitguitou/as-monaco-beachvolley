@@ -10,7 +10,7 @@
         size: :small,
         href: sessions_path(request.query_parameters.merge(view: "grid")),
         data: { filter_pill: "view" },
-        aria: { pressed: (current_view == "grid").to_s }
+        aria: { current: ("true" if current_view == "grid") }
       ) %>
       <%= button(
         "Calendrier",
@@ -18,7 +18,7 @@
         size: :small,
         href: sessions_path(request.query_parameters.merge(view: "calendar")),
         data: { filter_pill: "view" },
-        aria: { pressed: (current_view == "calendar").to_s }
+        aria: { current: ("true" if current_view == "calendar") }
       ) %>
     </div>
 
@@ -51,7 +51,7 @@
   </div>
 
   <%# Aperçu d'une session : modale centrée sur desktop, feuille en bas d'écran sur mobile. %>
-  <dialog data-dialog-target="dialog" data-action="click->dialog#backdropClose"
+  <dialog aria-label="Aperçu de la session" data-dialog-target="dialog" data-action="click->dialog#backdropClose"
           class="m-auto w-[min(94vw,30rem)] max-h-[90vh] rounded-none p-0 backdrop:bg-black/40
                  max-sm:mb-0 max-sm:w-full max-sm:max-w-full max-sm:max-h-[85vh]">
     <div class="relative p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">

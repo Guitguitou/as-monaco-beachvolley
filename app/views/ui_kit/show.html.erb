@@ -13,7 +13,7 @@
         <% %i[primary secondary ghost link destructive success warning info].each do |variant| %>
           <%= render ButtonComponent.new(variant: variant) do %><%= variant %><% end %>
         <% end %>
-        <%= render ButtonComponent.new(variant: :filter, aria: { pressed: true }) do %>filter (actif)<% end %>
+        <%= render ButtonComponent.new(variant: :filter, aria: { current: "true" }) do %>filter (actif)<% end %>
         <%= render ButtonComponent.new(variant: :primary, disabled: true) do %>désactivé<% end %>
         <%= render ButtonComponent.new(href: "#", method: :post) do %>action POST (button_to)<% end %>
       </div>

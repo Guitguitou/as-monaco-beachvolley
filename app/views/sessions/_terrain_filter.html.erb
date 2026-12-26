@@ -14,7 +14,7 @@
       size: :small,
       href: sessions_path(query.merge(terrain: terrain&.id)),
       data: { filter_pill: "terrain" },
-      aria: { pressed: active.to_s }
+      aria: { current: ("true" if active) }
     ) %>
   <% end %>
 </div>
@@ -60,7 +60,7 @@
       size: :small,
       href: sessions_path(audience_query.merge(for_me: option[:for_me])),
       data: { filter_pill: "audience" },
-      aria: { pressed: active.to_s }
+      aria: { current: ("true" if active) }
     ) %>
   <% end %>
 </div>

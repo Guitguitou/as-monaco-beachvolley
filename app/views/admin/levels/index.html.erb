@@ -14,10 +14,10 @@
       <% row.with_cell(weight: :medium) { level.display_name } %>
       <% row.with_cell(class_name: "hidden sm:table-cell") { t("levels.genders.#{level.gender}", default: "–") } %>
       <% row.with_cell(class_name: "hidden md:table-cell") do %>
-        <div class="h-6 w-6 rounded-none border border-gray-300 shadow-sm" style="background-color: <%= level.color %>"></div>
+        <div class="h-6 w-6 rounded-none border border-gray-300 shadow-sm" style="background-color: <%= level.color %>" role="img" aria-label="Couleur <%= level.color %>"></div>
       <% end %>
       <% row.with_cell(align: :right, class_name: "space-x-2") do %>
-        <%= link_to edit_admin_level_path(level), class: "inline-flex items-center gap-1 text-sm text-gray-600 hover:text-brand-dark transition-colors" do %>
+        <%= link_to edit_admin_level_path(level), aria: { label: "Modifier #{level.display_name}" }, class: "inline-flex items-center gap-1 text-sm text-gray-600 hover:text-brand-dark transition-colors" do %>
           <%= lucide_icon("edit", size: 16) %> Modifier
         <% end %>
       <% end %>
