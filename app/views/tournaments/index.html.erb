@@ -1,5 +1,6 @@
 <% content_for :page_title, "Tournois" %>
 
+<%= render BackLinkComponent.new(href: can?(:read, Session) ? home_path : packs_path, label: can?(:read, Session) ? "Mon terrain" : "Boutique") %>
 <div class="max-w-6xl mx-auto space-y-10">
   <section>
     <h2 class="font-anton text-xl uppercase tracking-tight text-gray-900">À venir</h2>
