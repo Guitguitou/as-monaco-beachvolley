@@ -9,7 +9,7 @@
  * Consider organizing styles into separate files for maintainability.
  */
 
-/* Identité du club — les vues publiques, membres et gestion partagent les mêmes repères. */
+/* Identité du club : les vues publiques, membres et gestion partagent les mêmes repères. */
 body.club {
   --paper: #fcfbf8;
   --rule: #deddd9;
