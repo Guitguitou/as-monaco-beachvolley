@@ -16,10 +16,6 @@ fr:
       models:
         session_level:
           attributes:
-            session_id:
-              blank: "La session est obligatoire"
-            level_id:
-              blank: "Le niveau est obligatoire"
             base:
               duplicate_level: "Ce niveau est déjà associé à cette session"
   session_levels:

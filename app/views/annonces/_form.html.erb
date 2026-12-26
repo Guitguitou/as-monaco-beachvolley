@@ -1,14 +1,5 @@
 <%= form_with model: annonce, class: "space-y-6" do |f| %>
-  <% if annonce.errors.any? %>
-    <div class="border border-red-300 bg-red-50 text-red-800 px-4 py-3 text-sm">
-      <p class="font-semibold mb-1"><%= pluralize(annonce.errors.count, "erreur") %> :</p>
-      <ul class="list-disc list-inside">
-        <% annonce.errors.full_messages.each do |msg| %>
-          <li><%= msg %></li>
-        <% end %>
-      </ul>
-    </div>
-  <% end %>
+  <%= render "shared/form_errors", object: annonce %>
 
   <%= render FormFieldComponent.new(form: f, attribute: :title, label: "Titre",
                                    html_options: { placeholder: "Ex. : Jeu libre détente" }) %>
