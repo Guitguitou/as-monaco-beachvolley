@@ -1,46 +1,35 @@
 <div class="max-w-5xl mx-auto space-y-8">
-  <!-- Header -->
-  <div class="flex items-center justify-between border-b pb-4">
-    <div class="flex items-center gap-2">
-      <%= lucide_icon("calendar", class: "w-6 h-6 text-brand") %>
-      <h1 class="text-2xl font-bold text-gray-900"><%= @session.title.presence || "(Sans titre)" %></h1>
-    </div>
-    <div class="flex gap-2 items-center">
-      <%= form_with url: duplicate_admin_session_path(@session), method: :post, local: true, class: "flex items-center gap-2" do |f| %>
-        <label class="text-sm text-gray-700">Répéter (semaines):</label>
-        <%= render FormFieldComponent.new(
-          form: f,
-          attribute: :weeks,
-          type: :number_field,
-          required: true,
-          show_label: false,
-          input_class: "w-20 border rounded-none px-2 py-1",
-          html_options: { value: 3, min: 1, max: 20 }
-        ) %>
-        <%= button_tag type: :submit, class: "inline-flex items-center gap-1 rounded-none px-3 py-1.5 text-sm font-semibold text-white bg-gray-800 hover:bg-gray-700" do %>
-          <%= lucide_icon("copy", size: 16) %>
-          Dupliquer
+  <div>
+    <%= render BackLinkComponent.new(href: admin_sessions_path, label: "Retour aux séances") %>
+    <%= render PageHeaderComponent.new(title: @session.title.presence || "(Sans titre)", icon: "calendar", variant: :admin,
+                                       subtitle: l(@session.start_at, format: :long)) do |header| %>
+      <% header.with_actions do %>
+        <%= button("Modifier", variant: :secondary, size: :small, icon: :edit, href: edit_admin_session_path(@session)) %>
+      <% end %>
+    <% end %>
+
+    <div class="flex flex-wrap items-end gap-x-8 gap-y-4 border-y border-gray-200 py-4">
+      <%= form_with url: duplicate_admin_session_path(@session), method: :post, class: "flex items-end gap-2" do |f| %>
+        <div>
+          <%= f.label :weeks, "Répéter (semaines)", class: "block text-sm text-gray-700" %>
+          <%= f.number_field :weeks, value: 3, min: 1, max: 20, required: true, class: "mt-1 min-h-11 w-24 border border-gray-500 bg-white px-3" %>
+        </div>
+        <%= button_tag type: :submit, class: "inline-flex min-h-11 items-center gap-2 bg-gray-800 px-4 text-sm font-semibold text-white hover:bg-gray-700" do %>
+          <%= lucide_icon("copy", size: 16) %> Dupliquer
         <% end %>
       <% end %>
-      <%= link_to edit_admin_session_path(@session),
-            class: "inline-flex items-center gap-1 rounded-none border border-gray-300 bg-white px-3 py-1.5 text-sm font-semibold text-gray-700 hover:bg-gray-50" do %>
-        <%= lucide_icon("edit", size: 16) %> Modifier
-      <% end %>
-      <% if @session.has_following_in_series? %>
-        <%= form_with url: admin_session_path(@session), method: :delete, local: true, class: "inline-flex items-center gap-1" do %>
-          <%= select_tag :scope,
-                options_for_select([ [ "Cette session", "this" ], [ "Cette session et les suivantes", "following" ] ], "this"),
-                class: "text-sm border border-gray-300 rounded-none px-2 py-1.5" %>
-          <%= button_tag type: :submit,
-                data: { turbo_confirm: "Êtes-vous sûr ? Les participants confirmés seront remboursés." },
-                class: "inline-flex items-center gap-1 rounded-none border border-red-200 bg-red-50 px-3 py-1.5 text-sm font-semibold text-red-700 hover:bg-red-100" do %>
-            <%= lucide_icon("trash", size: 16) %> Supprimer
-          <% end %>
+
+      <%= form_with url: admin_session_path(@session), method: :delete, class: "flex flex-wrap items-end gap-2" do |f| %>
+        <% if @session.has_following_in_series? %>
+          <div>
+            <%= f.label :scope, "Supprimer", class: "block text-sm text-gray-700" %>
+            <%= f.select :scope, [ [ "Cette session", "this" ], [ "Cette session et les suivantes", "following" ] ], {},
+                         class: "mt-1 min-h-11 border border-gray-500 bg-white px-3 text-sm" %>
+          </div>
         <% end %>
-      <% else %>
-        <%= link_to admin_session_path(@session),
-              data: { turbo_method: :delete, turbo_confirm: "Êtes-vous sûr de vouloir supprimer cette session ? Les participants confirmés seront remboursés." },
-              class: "inline-flex items-center gap-1 rounded-none border border-red-200 bg-red-50 px-3 py-1.5 text-sm font-semibold text-red-700 hover:bg-red-100" do %>
+        <%= button_tag type: :submit,
+              data: { turbo_confirm: "Supprimer ? Les participants confirmés seront remboursés." },
+              class: "inline-flex min-h-11 items-center gap-2 border border-red-200 bg-red-50 px-4 text-sm font-semibold text-red-700 hover:bg-red-100" do %>
           <%= lucide_icon("trash", size: 16) %> Supprimer
         <% end %>
       <% end %>
