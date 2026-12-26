@@ -6,10 +6,15 @@ export default class extends Controller {
       if (window.FullCalendar?.Calendar) {
         this.initializeCalendar()
       } else {
-        setTimeout(waitForFullCalendar, 50)
+        this.retryTimer = setTimeout(waitForFullCalendar, 50)
       }
     }
     waitForFullCalendar()
+  }
+
+  disconnect() {
+    clearTimeout(this.retryTimer)
+    this.calendar?.destroy()
   }
 
   // Fenêtre horaire affichée par la grille.
@@ -50,7 +55,51 @@ export default class extends Controller {
 
   // Les sessions actuellement retenues par les filtres, ou toutes au premier rendu.
   visibleEvents() {
-    return this.filteredSessions || this.sessions || []
+    return this.sessions || []
+  }
+
+  // Seules les séances de même durée et de même départ partagent une case.
+  parallelSlots(sessions) {
+    const slots = new Map()
+    for (const event of sessions) {
+      const key = event.start + '/' + event.end
+      if (!slots.has(key)) slots.set(key, [])
+      slots.get(key).push(event)
+    }
+    return Array.from(slots.values(), (courts) => {
+      if (courts.length === 1) return courts[0]
+      courts.sort((a, b) => a.terrainPosition - b.terrainPosition || a.terrain - b.terrain)
+      return { start: courts[0].start, end: courts[0].end, courts, classNames: ['parallel-slot'] }
+    })
+  }
+
+  courtRows(courts) {
+    const rows = document.createElement('div')
+    rows.className = 'court-rows'
+    for (const court of courts) {
+      const row = document.createElement('button')
+      row.type = 'button'
+      row.classList.add(...court.classNames)
+      const name = document.createElement('strong')
+      name.textContent = court.terrainShort
+      const title = document.createElement('span')
+      title.textContent = court.title
+      const count = document.createElement('small')
+      count.textContent = court.status === 'registered' ? '✓' :
+        court.status === 'waitlisted' ? 'Attente' :
+        court.maxPlayers ? court.confirmedCount + '/' + court.maxPlayers : court.statusText
+      row.title = [court.terrainShort, court.title, court.statusText, court.coachName, court.levels,
+        court.price ? court.price + ' crédits' : 'Gratuit'].filter(Boolean).join(' · ')
+      row.setAttribute('aria-label', row.title)
+      row.append(name, title, count)
+      row.addEventListener('click', (event) => {
+        event.preventDefault()
+        event.stopPropagation()
+        this.openPreview(court.id)
+      })
+      rows.append(row)
+    }
+    return { domNodes: [rows] }
   }
 
   initializeCalendar() {
@@ -99,7 +148,13 @@ export default class extends Controller {
       slotLabelClassNames: ['text-sm', 'text-gray-600', 'font-medium'],
       eventDisplay: 'block',
       dayHeaderFormat: isMobile ? { weekday: 'short', day: 'numeric', month: 'numeric' } : undefined,
-      events: [...sessions, ...closures],
+      lazyFetching: false,
+      // La première requête part pendant la construction de FullCalendar.
+      // Lire la vue après son initialisation et après chaque changement de mode.
+      events: (_range, done) => queueMicrotask(() => {
+        const group = ['timeGridWeek', 'timeGridThreeDay'].includes(calendar.view.type)
+        done([...(group ? this.parallelSlots(sessions) : sessions), ...closures])
+      }),
       eventTimeFormat: { hour: "2-digit", minute: "2-digit", hour12: false },
       noEventsContent: 'Aucune session cette semaine.',
       eventContent: (arg) => {
@@ -107,6 +162,7 @@ export default class extends Controller {
         if (arg.event.display === 'background') return true
 
         const props = arg.event.extendedProps
+        if (props.courts) return this.courtRows(props.courts)
         const status = { text: props.statusText, tone: props.statusTone }
 
         // Vue liste (mobile) : le titre, le terrain et une pastille de statut.
@@ -172,6 +228,12 @@ export default class extends Controller {
           root.appendChild(coachEl)
         }
         root.appendChild(statusEl)
+        const details = document.createElement('div')
+        details.className = 'text-[11px] truncate'
+        const cost = props.price ? `${props.price} crédits` : 'Gratuit'
+        details.textContent = [cost, props.levels, props.forMe ? null : 'Hors niveau'].filter(Boolean).join(' · ')
+        root.title = details.textContent
+        root.appendChild(details)
 
         // Jauge de remplissage : visible sans ouvrir la session.
         if (props.maxPlayers) {
@@ -199,10 +261,10 @@ export default class extends Controller {
           info.el.title = info.event.title
           return
         }
-        if (info.view.type.startsWith('list')) return
+        if (info.view.type.startsWith('list') || info.event.extendedProps.courts) return
 
         const isMobile = window.matchMedia('(max-width: 640px)').matches
-        info.el.style.borderRadius = '8px'
+        info.el.style.borderRadius = '0'
         info.el.style.padding = isMobile ? '3px 4px' : '5px 7px'
         info.el.style.overflow = 'hidden'
         info.el.style.minHeight = isMobile ? '40px' : '60px'
@@ -216,15 +278,11 @@ export default class extends Controller {
       viewDidMount: () => this.styleHeaderButtons(calendarEl)
     })
 
-    // Expose for later filtering
     this.calendar = calendar
     this.sessions = sessions
-    this.closures = closures
 
     calendar.render()
     this.styleHeaderButtons(calendarEl)
-    this.setupFilterTabsInteraction()
-    this.applyFiltersFromUrl()
   }
 
   // URL d'une session qui garde le contexte du calendrier (semaine, filtres),
@@ -268,7 +326,7 @@ export default class extends Controller {
       const url = new URL(window.location.href)
       url.searchParams.set('date', ymd)
       url.searchParams.set('view', 'calendar')
-      window.history.replaceState({}, '', url.toString())
+      window.history.replaceState(window.history.state, '', url.toString())
       this.syncFilterLinksDate(ymd)
     } catch (_) {
       // noop if URL API not available
@@ -282,110 +340,13 @@ export default class extends Controller {
     return `${year}-${month}-${day}`
   }
 
+  // Les deux agendas partagent les mêmes liens Rails. Les événements reçus
+  // sont déjà filtrés : seul le serveur peut restaurer les autres terrains.
   syncFilterLinksDate(ymd) {
-    try {
-      ;['terrain-tabs', 'audience-tabs'].forEach((containerId) => {
-        const container = document.getElementById(containerId)
-        if (!container) return
-        const anchors = container.querySelectorAll('a[href]')
-        anchors.forEach((a) => {
-          const url = new URL(a.href, window.location.origin)
-          url.searchParams.set('date', ymd)
-          a.href = url.toString()
-        })
-      })
-    } catch (_) {
-      // ignore
-    }
-  }
-
-  setupFilterTabsInteraction() {
-    const containers = ['terrain-tabs', 'audience-tabs']
-      .map((id) => document.getElementById(id))
-      .filter(Boolean)
-    if (containers.length === 0) return
-
-    containers.forEach((container) => {
-      // Intercept clicks to avoid full page reload and keep calendar week
-      container.addEventListener('click', (event) => {
-        const anchor = event.target.closest('a')
-        if (!anchor) return
-        event.preventDefault()
-        try {
-          const url = new URL(anchor.href, window.location.origin)
-          const selectedTerrain = url.searchParams.get('terrain') || ''
-          const forMe = url.searchParams.get('for_me') === '1'
-          this.applyFilters({ selectedTerrain, forMe })
-
-          // Update URL (preserve date param already set by datesSet)
-          const currentUrl = new URL(window.location.href)
-          if (selectedTerrain) {
-            currentUrl.searchParams.set('terrain', selectedTerrain)
-          } else {
-            currentUrl.searchParams.delete('terrain')
-          }
-          if (forMe) {
-            currentUrl.searchParams.set('for_me', '1')
-          } else {
-            currentUrl.searchParams.delete('for_me')
-          }
-          window.history.replaceState({}, '', currentUrl.toString())
-        } catch (_) {
-          // ignore
-        }
-      })
-    })
-
-    // Keep in sync when navigating browser history
-    window.addEventListener('popstate', () => this.applyFiltersFromUrl())
-  }
-
-  applyFiltersFromUrl() {
-    try {
-      const url = new URL(window.location.href)
-      const selectedTerrain = url.searchParams.get('terrain') || ''
-      const forMe = url.searchParams.get('for_me') === '1'
-      this.applyFilters({ selectedTerrain, forMe })
-    } catch (_) {
-      // ignore
-    }
-  }
-
-  applyFilters({ selectedTerrain, forMe }) {
-    if (!this.calendar || !this.sessions) return
-
-    // Filter events
-    const filteredEvents = this.sessions.filter((eventData) => {
-      const terrainMatches = selectedTerrain ? String(eventData.terrain) === String(selectedTerrain) : true
-      const forMeMatches = forMe ? Boolean(eventData.forMe) : true
-      return terrainMatches && forMeMatches
-    })
-    this.filteredSessions = filteredEvents
-    const closures = (this.closures || []).filter((c) => !selectedTerrain || String(c.terrain) === String(selectedTerrain))
-    this.calendar.removeAllEvents()
-    this.calendar.addEventSource([...filteredEvents, ...closures])
-
-    // La fenêtre horaire suit le filtrage : ne filtrer que le terrain 2 ne doit
-    // pas laisser la grille ouverte sur les heures du terrain 1.
-    const view = this.calendar.view
-    this.applySlotWindow(this.calendar, { start: view.activeStart, end: view.activeEnd })
-
-    // L'apparence des pastilles est entièrement pilotée par `aria-pressed`
-    // (cf. _terrain_filter.html.erb et tailwind/application.css). On ne touche
-    // pas aux classes ici : la variante rendue par le serveur resterait
-    // appliquée à l'ancienne pastille active, et deux pastilles paraîtraient
-    // sélectionnées en même temps.
-    this.markPressed('terrain-tabs', (url) => (url.searchParams.get('terrain') || '') === (selectedTerrain || ''))
-    this.markPressed('audience-tabs', (url) => (url.searchParams.get('for_me') === '1') === forMe)
-  }
-
-  markPressed(containerId, isActive) {
-    const container = document.getElementById(containerId)
-    if (!container) return
-
-    container.querySelectorAll('a[data-filter-pill]').forEach((anchor) => {
-      const url = new URL(anchor.href, window.location.origin)
-      anchor.setAttribute('aria-pressed', String(isActive(url)))
+    document.querySelectorAll('a[data-filter-pill]').forEach((anchor) => {
+      const url = new URL(anchor.href)
+      url.searchParams.set('date', ymd)
+      anchor.href = url.toString()
     })
   }
 }

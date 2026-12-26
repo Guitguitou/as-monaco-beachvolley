@@ -1,0 +1,31 @@
+<% start = Time.zone.parse(events.first[:start]) %>
+<% finish = Time.zone.parse(events.first[:end]) %>
+<section class="court-slot">
+  <h3>
+    <time><%= start.strftime("%Hh%M") %> – <%= finish.strftime("%Hh%M") %></time>
+    <span><%= events.size %> terrains</span>
+  </h3>
+  <% events.each do |event| %>
+    <% path = preview ? preview_session_path(event[:id], sessions_index_return_params) : event[:url] %>
+    <% data = preview ? { turbo_frame: "session_preview", action: "dialog#open" } : { turbo_frame: "_top" } %>
+    <%= link_to path, data: data, class: "court-line #{event[:classNames].join(' ')}" do %>
+      <strong><%= event[:terrainShort] %></strong>
+      <span>
+        <b><%= event[:title] %></b>
+        <small><%= [event[:coachName], credits_label(event[:price])].compact.join(" · ") %></small>
+        <% if preview %><small><%= event[:levels] %></small><% end %>
+      </span>
+      <span class="club-status">
+        <% if event[:status] == "open" && event[:maxPlayers].present? %>
+          <%= fr_pluralize(event[:maxPlayers] - event[:confirmedCount], "place") %>
+        <% elsif event[:status] == "unavailable" && finish.past? %>
+          Terminée
+        <% elsif !event[:forMe] && event[:status] == "unavailable" %>
+          Hors niveau
+        <% else %>
+          <%= event[:statusText] %>
+        <% end %>
+      </span>
+    <% end %>
+  <% end %>
+</section>

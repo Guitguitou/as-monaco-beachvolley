@@ -29,15 +29,18 @@ RSpec.describe 'Calendar week persistence across terrain and audience switch', t
 
     # Date param should be preserved after switching terrain
     expect(page).to have_current_path(/\?(.+&)?date=#{expected_next_date}(&.+)?$/, url: true)
-    expect(page.current_url).to match(/terrain=#{terrain.id}\b/)
+    expect(page).to have_current_path(/terrain=#{terrain.id}\b/)
 
     # Enable audience filter; the week and terrain should still be preserved
     click_link 'Sessions pour moi'
     expect(page).to have_current_path(/\?(.+&)?date=#{expected_next_date}(&.+)?$/, url: true)
-    expect(page.current_url).to match(/terrain=#{terrain.id}\b/)
-    expect(page.current_url).to match(/for_me=1/)
+    expect(page).to have_current_path(/terrain=#{terrain.id}\b/)
+    expect(page).to have_current_path(/for_me=1/)
 
     # And the calendar should still be present
     expect(page).to have_css('#calendar', visible: :all)
+    click_link 'Grille'
+    expect(page).to have_current_path(/view=grid/)
+    expect(page.current_url).to include("date=#{expected_next_date}", "terrain=#{terrain.id}", "for_me=1")
   end
 end

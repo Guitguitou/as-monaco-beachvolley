@@ -20,7 +20,11 @@ module Sessions
 
     def events = calendar.sessions
 
-    def closures = calendar.closures
+    def closures
+      return calendar.closures if @params[:terrain].blank?
+
+      calendar.closures.select { |closure| closure[:terrain].to_s == @params[:terrain].to_s }
+    end
 
     def agenda
       MobileAgenda.new(events: events, user: @user, date_param: @params[:date])

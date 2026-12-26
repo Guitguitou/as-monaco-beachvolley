@@ -15,27 +15,27 @@
   <%# Bandeau des jours %>
   <div class="bg-white border-y border-gray-200 px-2 pt-2 pb-3">
     <div class="flex items-center justify-between px-2 pb-2">
-      <%= link_to sessions_path(ctx.merge(date: agenda.previous_week.iso8601)), class: "p-2 text-gray-600", aria: { label: "Semaine précédente" } do %>
+      <%= link_to sessions_path(ctx.merge(date: agenda.previous_week.iso8601)), class: "p-3 text-gray-600", aria: { label: "Semaine précédente" } do %>
         <%= lucide_icon("chevron-left", class: "size-5") %>
       <% end %>
       <span class="text-sm font-semibold text-gray-900 first-letter:uppercase">
         <%= l(agenda.day, format: "%B %Y") %>
       </span>
-      <%= link_to sessions_path(ctx.merge(date: agenda.next_week.iso8601)), class: "p-2 text-gray-600", aria: { label: "Semaine suivante" } do %>
+      <%= link_to sessions_path(ctx.merge(date: agenda.next_week.iso8601)), class: "p-3 text-gray-600", aria: { label: "Semaine suivante" } do %>
         <%= lucide_icon("chevron-right", class: "size-5") %>
       <% end %>
     </div>
-    <nav class="grid grid-cols-7 gap-1">
+    <nav class="club-days grid grid-cols-7">
       <% agenda.week.each do |d| %>
         <% selected = d.date == agenda.day %>
         <%= link_to sessions_path(ctx.merge(date: d.date.iso8601)),
               aria: { current: (selected ? "date" : nil), label: l(d.date, format: :long) },
-              class: "flex flex-col items-center rounded-none py-1.5 #{selected ? 'bg-gray-900 text-white' : 'text-gray-900'}" do %>
-          <span class="text-[11px] uppercase <%= selected ? 'text-gray-300' : 'text-gray-500' %>"><%= l(d.date, format: "%a").first %></span>
+              class: "flex flex-col items-center rounded-none py-1.5 #{selected ? 'bg-brand text-white' : 'text-gray-900'}" do %>
+          <span class="text-[11px] uppercase <%= selected ? 'text-white' : 'text-gray-500' %>"><%= l(d.date, format: "%a").first(3) %></span>
           <span class="text-lg font-bold tabular-nums <%= 'text-brand' if d.today? && !selected %>"><%= d.date.day %></span>
           <span class="flex h-1.5 gap-0.5" aria-hidden="true">
             <% d.statuses.first(3).each do |status| %>
-              <span class="size-1.5 rounded-full <%= status.in?(%w[registered waitlisted]) ? 'bg-brand' : (selected ? 'bg-gray-400' : 'bg-gray-300') %>"></span>
+              <span class="size-1.5 rounded-full <%= selected ? 'bg-white' : (status.in?(%w[registered waitlisted]) ? 'bg-brand' : 'bg-gray-300') %>"></span>
             <% end %>
           </span>
         <% end %>
@@ -71,13 +71,18 @@
       <p class="mt-3 text-sm text-gray-500">Aucune session ce jour-là.</p>
     <% else %>
       <ul class="mt-2 space-y-2">
-        <% agenda.events_of_day.each do |event| %>
+        <% agenda.time_slots.each do |events| %>
+          <% if events.many? %>
+            <li><%= render "sessions/simultaneous", events: events, preview: true %></li>
+            <% next %>
+          <% end %>
+          <% event = events.first %>
           <% starts = Time.zone.parse(event[:start]) %>
           <% ends = Time.zone.parse(event[:end]) %>
           <li>
             <%= link_to preview_session_path(event[:id], ctx),
                   data: { turbo_frame: "session_preview", action: "dialog#open" },
-                  class: "grid grid-cols-[3.25rem_1fr_auto] items-center gap-3 rounded-none border bg-white p-3 #{event[:status] == 'unavailable' ? 'border-gray-200 opacity-60' : 'border-gray-200'} #{'border-l-4 border-l-brand' if event[:status] == 'registered'}" do %>
+                  class: "grid grid-cols-[3.25rem_minmax(0,1fr)_auto] items-center gap-3 rounded-none border bg-white p-3 #{event[:status] == 'unavailable' ? 'border-gray-200 bg-gray-50' : 'border-gray-200'} #{'border-l-4 border-l-brand' if event[:status] == 'registered'}" do %>
               <span class="tabular-nums">
                 <span class="block font-bold text-gray-900"><%= l(starts, format: "%H:%M") %></span>
                 <span class="block text-xs text-gray-500"><%= l(ends, format: "%H:%M") %></span>
@@ -92,7 +97,11 @@
                   <span class="truncate"><%= event[:coachName] %></span>
                 </span>
               </span>
-              <span class="rounded-full px-2 py-0.5 text-[11px] font-bold whitespace-nowrap <%= pill_tones[event[:statusTone]] %>"><%= event[:statusText] %></span>
+              <span class="px-2 py-0.5 text-[11px] font-bold whitespace-nowrap <%= pill_tones[event[:statusTone]] %>"><%= event[:statusText] %></span>
+              <span class="col-span-3 flex justify-between gap-2 border-t border-gray-100 pt-2 text-xs">
+                <span class="text-gray-700"><%= event[:levels] %><%= " · Hors niveau" unless event[:forMe] %></span>
+                <strong class="shrink-0"><%= credits_label(event[:price]) %></strong>
+              </span>
             <% end %>
           </li>
         <% end %>
