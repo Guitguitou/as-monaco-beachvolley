@@ -5,8 +5,6 @@ import SessionFormController from 'controllers/session_form_controller';
 application.register('session-form', SessionFormController);
 import CalendarController from "controllers/calendar_controller"
 application.register("calendar", CalendarController)
-import AdminSidebarController from "controllers/admin_sidebar_controller"
-application.register("admin-sidebar", AdminSidebarController)
 import RegistrationsFormController from "controllers/registrations_form_controller"
 application.register("registrations-form", RegistrationsFormController)
 import SelectController from "controllers/select_controller"

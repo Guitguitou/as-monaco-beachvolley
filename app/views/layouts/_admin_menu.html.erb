@@ -1,0 +1,20 @@
+<div class="p-6 flex flex-col h-full space-y-6 overflow-y-auto">
+  <div class="flex items-center gap-2 text-brand text-xl font-bold flex-col">
+    <%= image_tag "logo.png", alt: "AS Monaco Beach Volley", class: "w-14 h-14" %>
+    <span class="club-display">Administration</span>
+  </div>
+
+  <%= render Admin::SidebarComponent.new(
+        navigation: Admin::Navigation.new(user: current_user, routes: self, alerts_count: Reporting::Alerts.new.pending_count),
+        location: Admin::CurrentLocation.new(path: request.path, query: request.query_parameters)
+      ) %>
+
+  <%= nav_link "Retour App", can?(:read, Session) ? home_path : profile_path, icon: "arrow-left" %>
+
+  <div class="border-t border-gray-200 pt-4 mt-auto">
+    <%= link_to destroy_user_session_path, data: { turbo_method: :delete }, class: "flex items-center gap-2 px-3 py-2 rounded-none hover:bg-gray-100 text-gray-800 font-medium" do %>
+      <%= lucide_icon('log-out', class: 'w-5 h-5 text-brand') %>
+      <span>Déconnexion</span>
+    <% end %>
+  </div>
+</div>
