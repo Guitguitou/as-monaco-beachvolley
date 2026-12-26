@@ -22,9 +22,33 @@ RSpec.describe "Trois terrains sur le même créneau", type: :system, js: true d
     find(".parallel-slot button", text: "Partie 3").click
     expect(page).to have_css("#session_preview", text: "Terrain 3")
     page.send_keys(:escape)
+    find(".parallel-slot button", text: "Partie 2").send_keys(:enter)
+    expect(page).to have_css("#session_preview", text: "Terrain 2")
+    page.send_keys(:escape)
     page.current_window.resize_to(390, 844)
     expect(page).to have_css(".court-line", count: 3)
     find(".court-line", text: "Partie 1").click
     expect(page).to have_css("#session_preview", text: "Terrain 1")
+  end
+
+  it "ouvre la semaine sur la soirée, même quand une session se joue le matin" do
+    login_as create(:user), scope: :user
+    day = Date.current.tomorrow.in_time_zone
+    [ 8, 19 ].each do |hour|
+      create(:session, :jeu_libre, title: "À #{hour}h", start_at: day.change(hour: hour), end_at: day.change(hour: hour + 1, min: 30))
+    end
+    page.current_window.resize_to(1400, 900)
+
+    visit sessions_path(date: day.to_date)
+    expect(page).to have_css(".fc-event", text: "À 19h")
+    sleep 0.2
+    visible = page.evaluate_script(<<~JS)
+      (() => {
+        const scroller = [...document.querySelectorAll('.fc-scroller-liquid-absolute')].pop().getBoundingClientRect()
+        const event = [...document.querySelectorAll('.fc-event')].find((e) => e.textContent.includes('À 19h')).getBoundingClientRect()
+        return event.top >= scroller.top && event.top < scroller.bottom
+      })()
+    JS
+    expect(visible).to be(true)
   end
 end

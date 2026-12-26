@@ -51,6 +51,9 @@ export default class extends Controller {
     const { min, max } = this.slotWindowFor(this.visibleEvents(), info.start, info.end)
     if (calendar.getOption('slotMinTime') !== min) calendar.setOption('slotMinTime', min)
     if (calendar.getOption('slotMaxTime') !== max) calendar.setOption('slotMaxTime', max)
+    // Changer la fenêtre remet la grille en haut : on revient sur la soirée,
+    // où se joue l'essentiel.
+    requestAnimationFrame(() => calendar.scrollToTime('17:00:00'))
   }
 
   // Les sessions actuellement retenues par les filtres, ou toutes au premier rendu.
@@ -59,6 +62,8 @@ export default class extends Controller {
   }
 
   // Seules les séances de même durée et de même départ partagent une case.
+  // La case elle-même n'est pas activable (`interactive: false`) : sinon
+  // FullCalendar intercepte Entrée et Espace avant les boutons des terrains.
   parallelSlots(sessions) {
     const slots = new Map()
     for (const event of sessions) {
@@ -69,7 +74,7 @@ export default class extends Controller {
     return Array.from(slots.values(), (courts) => {
       if (courts.length === 1) return courts[0]
       courts.sort((a, b) => a.terrainPosition - b.terrainPosition || a.terrain - b.terrain)
-      return { start: courts[0].start, end: courts[0].end, courts, classNames: ['parallel-slot'] }
+      return { start: courts[0].start, end: courts[0].end, courts, classNames: ['parallel-slot'], interactive: false }
     })
   }
 
@@ -132,7 +137,7 @@ export default class extends Controller {
       slotMaxTime: '22:00:00',
       slotDuration: '00:30:00',
       slotLabelFormat: { hour: 'numeric', minute: '2-digit', meridiem: false, hour12: false },
-      height: isMobile ? 'auto' : 'calc(100vh - 280px)',
+      height: isMobile ? 'auto' : 'max(560px, calc(100vh - 280px))',
       nowIndicator: true,
       stickyHeaderDates: true,
       eventOverlap: true,
