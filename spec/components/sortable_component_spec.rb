@@ -17,6 +17,6 @@ RSpec.describe SortableComponent, type: :component do
   it "fournit une poignée qui démarre le glisser" do
     render_inline(SortableComponent::Handle.new(label: "Déplacer"))
 
-    expect(page).to have_css("button[type='button'][aria-label='Déplacer'][data-action='pointerdown->sortable#start'].touch-none")
+    expect(page).to have_css("button[type='button'][aria-label^='Déplacer'][data-action='pointerdown->sortable#start keydown->sortable#step'].touch-none")
   end
 end

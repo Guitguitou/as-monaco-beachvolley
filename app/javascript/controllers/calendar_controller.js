@@ -78,6 +78,13 @@ export default class extends Controller {
     })
   }
 
+  // « samedi 26 décembre, 18:30 à 20:00 » : la position dans la grille ne se lit pas à l'oreille.
+  spokenTime(start, end) {
+    const day = new Date(start).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })
+    const time = (date) => new Date(date).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })
+    return `${day}, ${time(start)} à ${time(end)}`
+  }
+
   courtRows(courts) {
     const rows = document.createElement('div')
     rows.className = 'court-rows'
@@ -95,7 +102,7 @@ export default class extends Controller {
         court.maxPlayers ? court.confirmedCount + '/' + court.maxPlayers : court.statusText
       row.title = [court.terrainShort, court.title, court.statusText, court.coachName, court.levels,
         court.price ? court.price + ' crédits' : 'Gratuit'].filter(Boolean).join(' · ')
-      row.setAttribute('aria-label', row.title)
+      row.setAttribute('aria-label', `${this.spokenTime(court.start, court.end)} · ${row.title}`)
       row.append(name, title, count)
       row.addEventListener('click', (event) => {
         event.preventDefault()
@@ -261,13 +268,15 @@ export default class extends Controller {
         this.openPreview(id)
       },
 
-      eventDidMount(info) {
+      eventDidMount: (info) => {
         if (info.event.display === 'background') {
           info.el.title = info.event.title
           return
         }
         if (info.view.type.startsWith('list') || info.event.extendedProps.courts) return
 
+        const { terrainShort, statusText } = info.event.extendedProps
+        info.el.setAttribute('aria-label', [this.spokenTime(info.event.start, info.event.end || info.event.start), info.event.title, terrainShort, statusText].filter(Boolean).join(' · '))
         const isMobile = window.matchMedia('(max-width: 640px)').matches
         info.el.style.borderRadius = '0'
         info.el.style.padding = isMobile ? '3px 4px' : '5px 7px'
