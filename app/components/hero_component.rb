@@ -7,7 +7,7 @@ class HeroComponent < ApplicationComponent
   renders_one :actions
 
   WRAPPERS = {
-    red: "bg-brand bg-gradient-to-r from-brand to-brand-dark",
+    red: "bg-brand",
     white: "bg-white border-b border-gray-200"
   }.freeze
 

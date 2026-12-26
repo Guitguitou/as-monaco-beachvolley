@@ -78,10 +78,8 @@ class ButtonComponent < ApplicationComponent
     when :ghost
       "bg-transparent border border-transparent text-gray-900 hover:bg-gray-100 focus:ring-gray-400"
     when :filter
-      # Pastille de filtre : son état actif est porté par `aria-pressed`, pas par
-      # une variante rendue côté serveur — le calendrier filtre sans recharger et
-      # déplace l'attribut, ce que des classes serveur ne suivraient pas.
-      "bg-transparent border border-transparent text-gray-900 hover:bg-gray-100 " \
+      # Un seul état visuel et accessible pour chaque filtre.
+      "min-h-11 bg-transparent border border-transparent text-gray-900 hover:bg-gray-100 " \
         "aria-pressed:bg-brand aria-pressed:border-brand aria-pressed:text-white " \
         "aria-pressed:hover:bg-brand-dark focus:ring-brand"
     when :link, :tertiary

@@ -1,6 +1,6 @@
 <div id="<%= dom_id %>" class="<%= card_classes %>">
   <%# Bandeau de terrain : le joueur reconnaît son terrain à la couleur %>
-  <div class="<%= terrain_bar_classes %> h-2" aria-hidden="true"></div>
+  <div class="<%= terrain_bar_classes %> h-1" aria-hidden="true"></div>
 
   <div class="p-4 flex-1 flex flex-col">
     <div class="flex items-start justify-between gap-3">
@@ -17,7 +17,7 @@
 
     <%= link_to session_path(session, return_params),
                 class: "mt-3 block group focus:outline-none focus-visible:ring-2 focus-visible:ring-brand" do %>
-      <p class="font-anton text-lg uppercase leading-tight tracking-tight text-gray-900 group-hover:text-brand">
+      <p class="font-anton text-2xl uppercase leading-tight tracking-tight text-gray-900 group-hover:text-brand">
         <%= title %>
       </p>
     <% end %>
@@ -86,6 +86,9 @@
           <%= lucide_icon(action_icon, class: "w-4 h-4 shrink-0") %>
           <span><%= action_label %></span>
         <% end %>
+      <% elsif state.open? && !state.conflict? && state.not_enough_credits? %>
+        <%= link_to "Crédits insuffisants · Recharger", packs_path(return_params.merge(resume_session: session.id)),
+                    class: "flex min-h-11 items-center justify-center bg-gray-900 px-3 text-sm font-semibold text-white" %>
       <% else %>
         <span class="<%= action_button_classes %>" aria-disabled="true">
           <%= lucide_icon(action_icon, class: "w-4 h-4 shrink-0") %>

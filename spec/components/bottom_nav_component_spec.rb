@@ -13,7 +13,7 @@ RSpec.describe BottomNavComponent, type: :component do
   it "propose les cinq destinations principales à un compte activé" do
     render_inline(described_class.new(user: activated, current_path: "/mon-terrain"))
 
-    expect(page).to have_link("Terrain", href: "/mon-terrain")
+    expect(page).to have_link("Accueil", href: "/mon-terrain")
     expect(page).to have_link("Calendrier", href: "/sessions")
     expect(page).to have_link("Annonces", href: "/annonces")
     expect(page).to have_link("Boutique", href: "/packs")

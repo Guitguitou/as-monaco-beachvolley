@@ -10,17 +10,17 @@ class BottomNavComponent < ApplicationComponent
 
   # [libellé, route, icône, préfixes d'URL qui gardent l'onglet actif]
   MEMBER_ITEMS = [
-    [ "Terrain", :home_path, "house", %w[/mon-terrain] ],
+    [ "Accueil", :home_path, "house", %w[/mon-terrain] ],
     [ "Calendrier", :sessions_path, "calendar", %w[/sessions] ],
     [ "Annonces", :annonces_path, "megaphone", %w[/annonces] ],
-    [ "Boutique", :packs_path, "credit-card", %w[/packs /stages] ],
-    [ "Profil", :profile_path, "user", %w[/profile] ]
+    [ "Boutique", :packs_path, "credit-card", %w[/packs /equipements /checkout] ],
+    [ "Profil", :profile_path, "user", %w[/profile /me/sessions /users/edit] ]
   ].freeze
   # Un compte pas encore activé n'accède qu'à la boutique, aux stages et à son profil.
   GUEST_ITEMS = [
     [ "Boutique", :packs_path, "credit-card", %w[/packs] ],
     [ "Stages", :stages_path, "flag", %w[/stages] ],
-    [ "Profil", :profile_path, "user", %w[/profile] ]
+    [ "Profil", :profile_path, "user", %w[/profile /me/sessions /users/edit] ]
   ].freeze
 
   def initialize(user:, current_path:)
@@ -29,7 +29,7 @@ class BottomNavComponent < ApplicationComponent
   end
 
   def render?
-    user.present? && items.any?
+    user.present? && !(user.financial_manager? && !user.admin?) && items.any?
   end
 
   private
@@ -37,7 +37,7 @@ class BottomNavComponent < ApplicationComponent
   attr_reader :user, :current_path
 
   def items
-    @items ||= (user.compte_actif? ? MEMBER_ITEMS : GUEST_ITEMS).map do |label, route, icon, match|
+    @items ||= (Ability.new(user).can?(:read, Session) ? MEMBER_ITEMS : GUEST_ITEMS).map do |label, route, icon, match|
       Item.new(label: label, path: helpers.public_send(route), icon: icon, match: match)
     end
   end

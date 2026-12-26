@@ -1,6 +1,6 @@
 <!-- app/views/layouts/application.html.erb -->
 <!DOCTYPE html>
-<html>
+<html lang="fr">
   <head>
     <title><%= content_for(:title) || "AS Monaco Beach Volley App" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -8,12 +8,13 @@
     <%= csp_meta_tag %>
     <%= render "layouts/pwa_tags" %>
 
+    <%= stylesheet_link_tag "https://fonts.googleapis.com/css2?family=Anton&display=swap" %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
     <%= javascript_import_module_tag "admin_charts" %>
   </head>
 
-  <body class="bg-gray-50 min-h-screen admin">
+  <body class="club bg-gray-50 min-h-screen admin">
     <%= render FlashComponent.new(flash: flash) %>
 
     <% if user_signed_in? && (current_user.admin? || current_user.financial_manager?) %>
@@ -28,10 +29,10 @@
         <div class="flex-1 min-w-0 flex flex-col">
           <!-- Topbar (only for mobile toggle) -->
           <header class="bg-white border-b border-gray-200 p-4 flex items-center justify-between lg:hidden">
-            <button type="button" class="text-brand" data-action="click->admin-sidebar#toggle">
+            <button type="button" aria-label="Ouvrir le menu de gestion" class="text-brand min-h-11 min-w-11" data-action="click->admin-sidebar#toggle">
               <%= lucide_icon('menu', class: 'w-6 h-6') %>
             </button>
-            <h1 class="text-lg font-semibold">Admin ASM</h1>
+            <h1 class="club-display text-xl">Admin ASM</h1>
           </header>
 
           <main class="p-4 sm:p-6 flex-1 overflow-y-auto">

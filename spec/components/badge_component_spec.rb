@@ -6,7 +6,7 @@ RSpec.describe BadgeComponent, type: :component do
   it "styles the badge from its variant and size" do
     render_inline(described_class.new(label: "Complet", variant: :danger, size: :md))
 
-    expect(page).to have_css("span.rounded-full.bg-red-600.border-red-700.px-3.text-xs", text: "Complet")
+    expect(page).to have_css("span.rounded-none.bg-red-600.border-red-700.px-3.text-xs", text: "Complet")
   end
 
   it "treats destructive like danger" do
