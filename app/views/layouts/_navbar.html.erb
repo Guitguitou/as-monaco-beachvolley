@@ -17,7 +17,7 @@
   ["Plaquette de présentation", infos_brochure_path], ["Règles d'inscription", infos_registration_rules_path]
 ] %>
 <% staff = [] %>
-<% staff << ["Espace entraîneur", coach_trainings_path] if player && (current_user.coach? || current_user.admin?) %>
+<% staff << ["Espace coach", coach_trainings_path] if player && (current_user.coach? || current_user.admin?) %>
 <% staff << ["Admin", admin_root_path] if current_user&.admin? || current_user&.financial_manager? %>
 <% groups = { "Événements" => events, "Règles & infos" => infos, "Gestion" => staff }.reject { |_, items| items.empty? } %>
 <% row = "flex items-center min-h-12 px-4 py-3 text-sm font-semibold text-gray-900 border-b border-gray-100 hover:text-brand hover:bg-gray-50" %>
