@@ -19,7 +19,7 @@ RSpec.describe "Planning de Mon terrain", type: :request do
   it "ignore les séances annulées" do
     match.update_column(:cancelled_at, Time.current)
     get home_path(date: start.to_date)
-    expect(response.parsed_body.at_css("#club-planning").text).to include("Aucune séance")
+    expect(response.parsed_body.at_css("#club-planning").text).to include("Aucune session")
   end
 
   it "revient à aujourd'hui pour une date invalide" do

@@ -46,7 +46,7 @@
     <% end %>
   <% end %>
   <% if agenda.events_of_day.empty? %>
-    <p class="py-5 text-gray-600">Aucune séance ce jour-là.</p>
+    <p class="py-5 text-gray-600">Aucune session ce jour-là.</p>
   <% end %>
   <%= link_to "Calendrier complet →", sessions_path(date: agenda.day), data: { turbo_frame: "_top" }, class: "club-link" %>
 <% end %>

@@ -78,7 +78,7 @@ export default class extends Controller {
         return true
       } else {
         console.log("Notification permission denied")
-        alert("Les notifications ont été refusées. Vous pouvez les activer plus tard dans les paramètres de votre navigateur.")
+        alert("Les notifications ont été refusées. Tu peux les activer plus tard dans les réglages de ton navigateur.")
         this.updateButtonVisibility()
         return false
       }
