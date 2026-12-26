@@ -94,49 +94,12 @@
       <% end %>
 
       <% if cta.can_unsubscribe? %>
-        <%# Se désinscrire passe en lien secondaire ; la confirmation annonce ce
-            qu'il advient du crédit plutôt que de demander « es-tu sûr ? ». %>
-        <div data-controller="dialog">
-          <button type="button" data-action="dialog#open"
-                  class="text-sm text-gray-500 underline hover:text-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand">
-            <%= cta.kind == :waitlisted ? "Quitter la liste" : "Se désinscrire" %>
-          </button>
-          <%= render ModalComponent.new(title: cta.kind == :waitlisted ? "Quitter la liste d'attente ?" : "Te désinscrire ?",
-                                        data: { dialog_target: "dialog", action: "click->dialog#backdropClose" }) do %>
-              <% if cta.kind == :waitlisted %>
-                <p class="text-sm text-gray-700">Tu perds ta place #<%= cta.waitlist_position %>. Aucun crédit n'a été débité.</p>
-              <% elsif cta.cost.zero? %>
-                <p class="text-sm text-gray-700">Ta place est rendue aux joueurs en attente.</p>
-              <% elsif cta.refundable_now? %>
-                <%= render AlertComponent.new(tone: :success, title: "Ton crédit te sera rendu") do %>
-                  <% if cta.refund_deadline %>
-                    Tu annules avant le <%= l(cta.refund_deadline, format: :long) %>.
-                  <% end %>
-                <% end %>
-              <% else %>
-                <%= render AlertComponent.new(tone: :warning, title: "Ton crédit ne sera pas rendu") do %>
-                  Le délai de remboursement est dépassé.
-                <% end %>
-              <% end %>
-
-              <%= button_to session_registration_path(session, calendar_ctx.merge(id: "current")), method: :delete,
-                            class: "w-full inline-flex items-center justify-center gap-2 rounded-none border border-brand bg-white px-4 py-3 text-sm font-semibold text-brand hover:bg-brand/5" do %>
-                <%= lucide_icon("x-circle", class: "size-5", aria: { hidden: true }) %>
-                <span>
-                  <% if cta.kind == :waitlisted %>
-                    Quitter la liste d'attente
-                  <% elsif cta.cost.positive? && !cta.refundable_now? %>
-                    Me désinscrire sans remboursement
-                  <% else %>
-                    Me désinscrire
-                  <% end %>
-                </span>
-              <% end %>
-              <button type="button" data-action="dialog#close" class="block w-full text-center text-sm text-gray-600 underline">
-                Garder ma place
-              </button>
-          <% end %>
-        </div>
+        <%= render UnregisterDialogComponent.new(
+              session: session, waitlisted: cta.kind == :waitlisted,
+              position: (cta.waitlist_position if cta.kind == :waitlisted),
+              path: session_registration_path(session, calendar_ctx.merge(id: "current")),
+              trigger_label: cta.kind == :waitlisted ? "Quitter la liste" : "Se désinscrire"
+            ) %>
       <% end %>
     </div>
 

@@ -155,6 +155,13 @@
     </div>
   <% end %>
 
+  <%= render layout: "ui_kit/specimen", locals: { component: "UnregisterDialogComponent" } do %>
+    <div class="flex flex-wrap gap-6">
+      <%= render UnregisterDialogComponent.new(session: s.session, waitlisted: false, path: "#", trigger_label: "Je me désinscris") %>
+      <%= render UnregisterDialogComponent.new(session: s.session, waitlisted: true, position: 2, path: "#", trigger_label: "Quitter la liste d'attente") %>
+    </div>
+  <% end %>
+
   <%= render layout: "ui_kit/specimen", locals: { component: "ModalComponent", note: "Ouverte ici par le bouton ; dans l'app, par un contrôleur Stimulus." } do %>
     <%= render ButtonComponent.new(variant: :secondary, onclick: "document.getElementById('ui_kit_modal').showModal()") do %>Ouvrir la modale<% end %>
     <%= render ModalComponent.new(title: "Désinscriptions tardives", id: "ui_kit_modal") do |modal| %>

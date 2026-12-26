@@ -66,16 +66,12 @@ module Sessions
     end
 
     # Le crédit est-il rendu si le joueur se désinscrit maintenant ?
-    # Reprend les règles de Registrations::Cancellation.
     def refundable_now?
-      return false unless registration&.confirmed? && cost.positive?
-      return false if Time.current > session.start_at
-
-      refund_deadline.nil? || Time.current <= refund_deadline
+      registration&.confirmed? && cost.positive? && refund_window.open? || false
     end
 
     def refund_deadline
-      session.cancellation_deadline_at if session.entrainement?
+      refund_window.deadline
     end
 
     def can_unsubscribe?
@@ -85,6 +81,10 @@ module Sessions
     private
 
     attr_reader :rules
+
+    def refund_window
+      @refund_window ||= RefundWindow.new(session)
+    end
 
     def compute_kind
       return registration.waitlisted? ? :waitlisted : :registered if registration

@@ -77,8 +77,6 @@ class SessionCardComponent < ApplicationComponent
 
     if !actionable?
       "#{base} bg-gray-100 text-gray-500 border border-gray-200 cursor-not-allowed"
-    elsif destructive_action?
-      "#{base} bg-white text-brand border border-brand hover:bg-brand/5 focus-visible:ring-brand"
     elsif action == :waitlist
       "#{base} bg-gray-900 text-white hover:bg-gray-800 focus-visible:ring-gray-900"
     else
@@ -88,7 +86,6 @@ class SessionCardComponent < ApplicationComponent
 
   def action_icon
     case action
-    when :unregister, :leave_waitlist then "x-circle"
     when :waitlist then "clock"
     when :register then "check-circle"
     else "lock"
@@ -98,27 +95,15 @@ class SessionCardComponent < ApplicationComponent
   # L'inscription et la désinscription passent par la même route REST.
   # `from: "card"` indique au contrôleur de répondre en Turbo Stream, pour
   # remplacer cette carte au lieu de rediriger vers la fiche session.
-  def action_path
-    if destructive_action?
-      helpers.session_registration_path(session, return_params.merge(id: "current", from: "card"))
-    else
-      helpers.session_registrations_path(session, return_params.merge(from: "card"))
-    end
+  def register_path
+    helpers.session_registrations_path(session, return_params.merge(from: "card"))
   end
 
-  def action_method
-    destructive_action? ? :delete : :post
+  def unregister_path
+    helpers.session_registration_path(session, return_params.merge(id: "current", from: "card"))
   end
 
   def action_params
     action == :waitlist ? { waitlist: true } : {}
-  end
-
-  def confirm_message
-    return nil unless destructive_action?
-    return nil unless session.entrainement? && session.cancellation_deadline_at.present?
-    return nil if Time.current <= session.cancellation_deadline_at
-
-    "Le délai est dépassé : tu ne seras pas remboursé. Confirmer la désinscription ?"
   end
 end
