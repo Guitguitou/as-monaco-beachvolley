@@ -1,4 +1,4 @@
-<%= render PageHeaderComponent.new(title: "Gestion des Packs", icon: "package", variant: :admin) do |header| %>
+<%= render PageHeaderComponent.new(title: "Packs", icon: "package", variant: :admin) do |header| %>
   <% header.with_actions do %>
     <%= button("Nouveau pack", variant: :primary, size: :medium, href: new_admin_pack_path) %>
   <% end %>
@@ -6,9 +6,19 @@
 
 <% type_badges = { "credits" => [ "Crédits", :neutral ], "licence" => [ "Licence", :neutral ], "stage" => [ "Stage", :warning ],
                     "inscription_tournoi" => [ "Inscription tournoi", :danger ], "equipements" => [ "Équipements", :neutral ] } %>
+<div class="md:hidden">
+  <% @packs.each do |pack| %>
+    <%= render MobileRowComponent.new(
+          href: edit_admin_pack_path(pack), title: pack.name,
+          subtitle: [ number_to_currency(pack.amount_eur), ("#{pack.credits} crédits" if pack.credits.present?) ].compact.join(" · "),
+          meta: [ type_badges.fetch(pack.pack_type) { [ pack.pack_type.humanize ] }.first, pack.active? ? "Actif" : "Inactif" ]
+        ) %>
+  <% end %>
+</div>
+<div class="hidden md:block">
 <%= render TableComponent.new(framed: true, fixed: true) do |table| %>
   <% table.with_column("Nom") %>
-  <% table.with_column("Type", class_name: "hidden sm:table-cell") %>
+  <% table.with_column("Type") %>
   <% table.with_column("Montant") %>
   <% table.with_column("Crédits", class_name: "hidden md:table-cell") %>
   <% table.with_column("Stage", class_name: "hidden lg:table-cell") %>
@@ -19,19 +29,19 @@
   <% @packs.each do |pack| %>
     <% table.with_row do |row| %>
       <% row.with_cell(weight: :medium, wrap: true) { pack.name } %>
-      <% row.with_cell(class_name: "hidden sm:table-cell") do %>
+      <% row.with_cell do %>
         <% label, variant = type_badges.fetch(pack.pack_type) { [ pack.pack_type.humanize, :neutral ] } %>
         <%= render BadgeComponent.new(label: label, variant: variant, size: :xs) %>
       <% end %>
       <% row.with_cell(weight: :semibold) { number_to_currency(pack.amount_eur, unit: "€", precision: 2) } %>
-      <% row.with_cell(class_name: "hidden md:table-cell") { pack.credits.present? ? pack.credits.to_s : tag.span("–", class: "text-gray-400") } %>
-      <% row.with_cell(wrap: true, class_name: "hidden lg:table-cell") { pack.stage.present? ? pack.stage.title : tag.span("–", class: "text-gray-400") } %>
+      <% row.with_cell(class_name: "hidden md:table-cell") { pack.credits.present? ? pack.credits.to_s : tag.span("–", class: "text-gray-600") } %>
+      <% row.with_cell(wrap: true, class_name: "hidden lg:table-cell") { pack.stage.present? ? pack.stage.title : tag.span("–", class: "text-gray-600") } %>
       <% row.with_cell(class_name: "hidden xl:table-cell") { pack.position.to_s } %>
       <% row.with_cell(class_name: "hidden lg:table-cell") do %>
         <% if pack.public? %>
           <%= render BadgeComponent.new(label: "Oui", variant: :warning, size: :xs) %>
         <% else %>
-          <span class="text-gray-400">Non</span>
+          <span class="text-gray-600">Non</span>
         <% end %>
       <% end %>
       <% row.with_cell { render BadgeComponent.new(label: pack.active? ? "Actif" : "Inactif", variant: pack.active? ? :success : :neutral, size: :xs) } %>
@@ -41,14 +51,15 @@
           <span class="hidden sm:inline">Modifier</span>
         <% end %>
         <%= button_to admin_pack_path(pack), method: :delete,
-              data: { turbo_confirm: "Êtes-vous sûr de vouloir supprimer ce pack ?" },
+              data: { turbo_confirm: "Supprimer ce pack ?" },
               class: "inline-flex items-center gap-1 text-sm text-gray-600 hover:text-red-600 transition-colors" do %>
-          <%= lucide_icon("trash-2", size: 16) %>
+          <%= lucide_icon("trash-2", size: 16) %><span class="sr-only">Supprimer <%= pack.name %></span>
         <% end %>
       <% end %>
     <% end %>
   <% end %>
 <% end %>
+</div>
 
 <% if @packs.empty? %>
   <div class="mt-6">

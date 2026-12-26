@@ -166,6 +166,11 @@
     <%= render WaitlistShortageComponent.new(missing: 120, path: "#") %>
   <% end %>
 
+  <%= render layout: "ui_kit/specimen", locals: { component: "MobileRowComponent" } do %>
+    <%= render MobileRowComponent.new(href: "#", title: "Alice Martin", subtitle: "alice@exemple.test", meta: [ "Licence payée", "Dossier complet" ]) %>
+    <%= render MobileRowComponent.new(href: "#", title: "Bob Durand", subtitle: "bob@exemple.test", meta: [ "Licence à régler" ]) %>
+  <% end %>
+
   <%= render layout: "ui_kit/specimen", locals: { component: "ModalComponent", note: "Ouverte ici par le bouton ; dans l'app, par un contrôleur Stimulus." } do %>
     <%= render ButtonComponent.new(variant: :secondary, onclick: "document.getElementById('ui_kit_modal').showModal()") do %>Ouvrir la modale<% end %>
     <%= render ModalComponent.new(title: "Désinscriptions tardives", id: "ui_kit_modal") do |modal| %>

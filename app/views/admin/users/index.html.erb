@@ -7,20 +7,13 @@
 <%= render DataTableComponent.new(definition: @table, state: @state, pagination: @page, url: admin_users_path,
                                   export_url: admin_users_path(format: :csv), empty_message: "Aucun joueur.") do |table| %>
   <% table.with_mobile_list do %>
-    <ul class="divide-y divide-gray-200 border border-gray-200 bg-white">
-      <% @page.records.each do |user| %>
-        <li>
-          <%= link_to admin_user_path(user), data: { turbo_frame: "_top" }, class: "flex items-center gap-3 p-4" do %>
-            <div class="min-w-0 flex-1">
-              <p class="truncate font-semibold"><%= user.full_name.strip.presence || user.email %></p>
-              <p class="truncate text-sm text-gray-600"><%= user.email %></p>
-              <p class="mt-1 text-xs font-semibold"><%= user.disabled? ? "Désactivé" : (user.licence_payee? ? "Licence payée" : "Licence à régler") %> · <%= user.dossier_complet? ? "Dossier complet" : "Dossier en attente" %></p>
-            </div>
-            <%= lucide_icon("chevron-right", size: 20) %>
-          <% end %>
-        </li>
-      <% end %>
-    </ul>
+    <% @page.records.each do |user| %>
+      <%= render MobileRowComponent.new(
+            href: admin_user_path(user), title: user.full_name.strip.presence || user.email, subtitle: user.email,
+            meta: [ user.disabled? ? "Désactivé" : (user.licence_payee? ? "Licence payée" : "Licence à régler"),
+                    user.dossier_complet? ? "Dossier complet" : "Dossier en attente" ]
+          ) %>
+    <% end %>
   <% end %>
   <% @page.records.each do |user| %>
     <% table.with_row do |row| %>
