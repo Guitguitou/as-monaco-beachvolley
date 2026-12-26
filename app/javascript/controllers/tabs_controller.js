@@ -1,47 +1,50 @@
 import { Controller } from "@hotwired/stimulus"
 
+// Onglets de la boutique. Le rayon ouvert est gardé dans l'URL (`?rayon=licence`) :
+// il survit au retour arrière et se partage.
 export default class extends Controller {
   static targets = ["tab", "panel"]
+  static ACTIVE = ["border-brand", "text-brand"]
+  static INACTIVE = ["border-transparent", "text-gray-600", "hover:text-gray-900", "hover:border-gray-300"]
 
   connect() {
-    // Show first tab by default
-    const firstTab = this.tabTargets[0]?.dataset?.tab || "all"
-    this.showTab(firstTab)
+    const requested = new URLSearchParams(window.location.search).get("rayon")
+    const first = this.tabTargets[0]?.dataset.tab
+    this.showTab(this.tabTargets.some((tab) => tab.dataset.tab === requested) ? requested : first)
   }
 
   switch(event) {
-    event.preventDefault()
-    event.stopPropagation()
-    
-    const tabName = event.currentTarget?.dataset?.tab
-    if (!tabName) {
-      console.error("No tab name found")
-      return
-    }
-    
-    this.showTab(tabName)
+    this.select(event.currentTarget)
   }
 
-  showTab(tabName) {
-    // Update tab buttons
-    this.tabTargets.forEach(tab => {
-      const isActive = tab.dataset.tab === tabName
-      if (isActive) {
-        tab.classList.add("border-brand", "text-brand")
-        tab.classList.remove("border-transparent", "text-gray-500", "hover:text-gray-700", "hover:border-gray-300")
-      } else {
-        tab.classList.remove("border-brand", "text-brand")
-        tab.classList.add("border-transparent", "text-gray-500", "hover:text-gray-700", "hover:border-gray-300")
-      }
-    })
+  // Flèches, Début et Fin : navigation clavier attendue d'une liste d'onglets.
+  navigate(event) {
+    const index = this.tabTargets.indexOf(event.currentTarget)
+    const count = this.tabTargets.length
+    const target = { ArrowRight: (index + 1) % count, ArrowLeft: (index - 1 + count) % count, Home: 0, End: count - 1 }[event.key]
+    if (target === undefined) return
 
-    // Update panels
-    this.panelTargets.forEach(panel => {
-      if (panel.dataset.panel === tabName) {
-        panel.classList.remove("hidden")
-      } else {
-        panel.classList.add("hidden")
-      }
+    event.preventDefault()
+    this.tabTargets[target].focus()
+    this.select(this.tabTargets[target])
+  }
+
+  select(tab) {
+    this.showTab(tab.dataset.tab)
+    const url = new URL(window.location.href)
+    url.searchParams.set("rayon", tab.dataset.tab)
+    window.history.replaceState(window.history.state, "", url)
+  }
+
+  showTab(name) {
+    const { ACTIVE, INACTIVE } = this.constructor
+    this.tabTargets.forEach((tab) => {
+      const active = tab.dataset.tab === name
+      tab.setAttribute("aria-selected", active)
+      tab.tabIndex = active ? 0 : -1
+      tab.classList.add(...(active ? ACTIVE : INACTIVE))
+      tab.classList.remove(...(active ? INACTIVE : ACTIVE))
     })
+    this.panelTargets.forEach((panel) => panel.classList.toggle("hidden", panel.dataset.panel !== name))
   }
 }

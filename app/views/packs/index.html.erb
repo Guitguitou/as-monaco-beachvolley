@@ -74,24 +74,28 @@
     ["equipment", "Équipements", @equipements_packs.to_a]
   ].reject { |_, _, packs| packs.blank? } %>
   <div class="<%= categories.size < 2 ? 'hidden' : 'mb-6 border-b border-gray-200' %>">
-    <nav class="flex flex-wrap gap-6" aria-label="Catégories boutique">
+    <div class="flex flex-wrap gap-6" role="tablist" aria-label="Rayons de la boutique">
       <% categories.each_with_index do |(key, label, _), index| %>
         <button
           type="button"
+          role="tab"
+          id="rayon-<%= key %>-onglet"
+          aria-controls="rayon-<%= key %>"
+          aria-selected="<%= index.zero? %>"
           data-tabs-target="tab"
-          data-action="click->tabs#switch"
+          data-action="click->tabs#switch keydown->tabs#navigate"
           data-tab="<%= key %>"
-          class="<%= index.zero? ? 'py-4 border-b-2 border-brand text-brand font-semibold uppercase tracking-wide text-sm' : 'py-4 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 font-semibold uppercase tracking-wide text-sm' %>"
+          class="<%= index.zero? ? 'py-4 border-b-2 border-brand text-brand font-semibold uppercase tracking-wide text-sm' : 'py-4 border-b-2 border-transparent text-gray-600 hover:text-gray-900 hover:border-gray-300 font-semibold uppercase tracking-wide text-sm' %>"
         >
           <%= label %>
         </button>
       <% end %>
-    </nav>
+    </div>
   </div>
 
 <%# Packs de crédits %>
 <% if @credits_packs.any? %>
-  <div data-tabs-target="panel" data-panel="credits" class="mb-12">
+  <div id="rayon-credits" role="tabpanel" aria-labelledby="rayon-credits-onglet" data-tabs-target="panel" data-panel="credits" class="mb-12">
     <h2 class="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
       <%= lucide_icon("coins", size: 24, class: "text-brand") %>
       Packs de crédits
@@ -149,7 +153,7 @@
 
 <%# Packs de stage %>
 <% if @stage_packs.any? %>
-  <div data-tabs-target="panel" data-panel="stage" class="mb-12 hidden">
+  <div id="rayon-stage" role="tabpanel" aria-labelledby="rayon-stage-onglet" data-tabs-target="panel" data-panel="stage" class="mb-12 hidden">
     <h2 class="text-xl font-bold text-gray-900 mb-6 flex items-center gap-2">
       <%= lucide_icon("calendar", size: 24, class: "text-brand") %>
       Stages disponibles
@@ -218,7 +222,7 @@
 
 <%# Packs de licence %>
 <% if @licence_packs.any? %>
-  <div data-tabs-target="panel" data-panel="licence" class="mb-12 hidden">
+  <div id="rayon-licence" role="tabpanel" aria-labelledby="rayon-licence-onglet" data-tabs-target="panel" data-panel="licence" class="mb-12 hidden">
     <h2 class="text-xl font-bold text-gray-900 mb-6 flex items-center gap-2">
       <%= lucide_icon("award", size: 24, class: "text-green-600") %>
       Packs de licence
@@ -272,7 +276,7 @@
 
 <%# Packs inscription tournoi %>
 <% if @inscription_tournoi_packs&.any? %>
-  <div data-tabs-target="panel" data-panel="tournament" class="mb-12 hidden">
+  <div id="rayon-tournament" role="tabpanel" aria-labelledby="rayon-tournament-onglet" data-tabs-target="panel" data-panel="tournament" class="mb-12 hidden">
     <h2 class="text-xl font-bold text-gray-900 mb-6 flex items-center gap-2">
       <%= lucide_icon("trophy", size: 24, class: "text-amber-600") %>
       Inscriptions tournoi
@@ -317,7 +321,7 @@
 
 <%# Packs équipements %>
 <% if @equipements_packs&.any? %>
-  <div data-tabs-target="panel" data-panel="equipment" class="mb-12 hidden">
+  <div id="rayon-equipment" role="tabpanel" aria-labelledby="rayon-equipment-onglet" data-tabs-target="panel" data-panel="equipment" class="mb-12 hidden">
     <h2 class="text-xl font-bold text-gray-900 mb-6 flex items-center gap-2">
       <%= lucide_icon("shirt", size: 24, class: "text-slate-600") %>
       Équipements
