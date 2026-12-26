@@ -1,7 +1,7 @@
-<div class="max-w-md mx-auto mt-16">
-  <%= render CardComponent.new(padding: :lg, class_name: "border border-gray-200") do |card| %>
+<div class="max-w-md mx-auto mt-6 sm:mt-12">
+  <%= render CardComponent.new(padding: :lg, class_name: "club-auth") do |card| %>
     <% card.with_header do %>
-      <h2 class="text-2xl font-bold text-center text-gray-900">Mot de passe oublié</h2>
+      <h1 class="club-display">Mot de passe oublié</h1>
     <% end %>
 
   <%= form_with model: resource, 

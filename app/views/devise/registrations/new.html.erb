@@ -1,10 +1,11 @@
 <div class="max-w-md mx-auto mt-10">
-  <%= render CardComponent.new(padding: :lg, class_name: "border border-gray-200") do |card| %>
+  <%= render CardComponent.new(padding: :lg, class_name: "club-auth") do |card| %>
     <% card.with_header do %>
-      <h2 class="text-2xl font-bold text-center text-gray-900">Créer un compte</h2>
+      <h1 class="club-display">Créer un compte</h1>
     <% end %>
 
   <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { class: "space-y-5" }) do |f| %>
+    <p class="text-sm text-gray-600">Créer un compte ne vaut pas adhésion. <%= link_to "Rejoindre le club", root_path(anchor: "adherer"), class: "text-brand underline" %>. Si le club t’a déjà envoyé tes accès, connecte-toi directement.</p>
     <%= render "devise/shared/error_messages", resource: resource %>
 
     <div>

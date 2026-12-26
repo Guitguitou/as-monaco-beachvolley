@@ -21,7 +21,7 @@
               <%= player[:name] %>
             </p>
             <% if me?(player) %>
-              <span class="mt-0.5 rounded-full bg-brand px-1.5 py-px text-[10px] font-bold uppercase tracking-wide text-white">Toi</span>
+              <span class="mt-0.5 rounded-none bg-brand px-1.5 py-px text-[10px] font-bold uppercase tracking-wide text-white">Toi</span>
             <% end %>
             <p class="mt-1 leading-none">
               <span class="font-anton text-xl tabular-nums text-gray-900"><%= score(player).value %></span>
@@ -43,7 +43,7 @@
       <% end %>
     </ol>
   <% else %>
-    <div class="mt-5 flex flex-col items-center justify-center rounded-none bg-gray-50 py-10 text-center">
+    <div class="mt-5 flex flex-col items-center justify-center rounded-none bg-gray-50 py-6 text-center">
       <%= lucide_icon("trophy", class: "w-8 h-8 text-gray-300", aria: { hidden: true }) %>
       <p class="mt-2 text-sm text-gray-400"><%= empty_message %></p>
     </div>

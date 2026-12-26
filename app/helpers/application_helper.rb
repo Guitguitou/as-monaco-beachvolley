@@ -58,16 +58,15 @@ module ApplicationHelper
   end
 
   def nav_link_navbar(name, path, icon: nil)
-    active = current_page?(path)
-    # Pas d'opacité sur le texte : sur le rouge de marque, text-white/90 tombe à
-    # 3.84:1, sous le minimum WCAG AA de 4.5:1. L'état actif est porté par le
-    # filet du dessous, pas par un contraste dégradé.
+    active = current_page?(path) || request.path.start_with?("#{path}/") ||
+             (path == packs_path && request.path.start_with?("/equipements", "/checkout/")) ||
+             (path == profile_path && request.path.start_with?("/me/sessions", "/users/edit"))
     base_classes = [
-      "inline-flex items-center gap-2 px-4 py-5 text-sm font-semibold tracking-wide border-b-2 transition-colors",
-      (active ? "text-white border-white" : "text-white border-transparent hover:border-white/70 hover:bg-white/10")
+      "inline-flex items-center gap-2 px-2 py-5 whitespace-nowrap text-sm font-semibold transition-colors",
+      (active ? "text-brand" : "text-gray-700 hover:text-brand")
     ]
 
-    link_to path, class: base_classes.join(" ") do
+    link_to path, class: base_classes.join(" "), aria: { current: ("page" if active) } do
       concat lucide_icon(icon, class: "w-4 h-4") if icon.present?
       concat content_tag(:span, name)
     end

@@ -18,6 +18,7 @@
 # définition, dans le même ordre. La première colonne reste figée lors du
 # défilement horizontal.
 class DataTableComponent < ApplicationComponent
+  renders_one :mobile_list
   renders_many :rows, "TableComponent::Row"
 
   INPUT = "w-full min-w-24 rounded-none border-gray-300 py-1 text-xs font-normal normal-case tracking-normal " \

@@ -36,7 +36,16 @@
     </div>
   <% end %>
 
-  <div class="relative overflow-x-auto rounded-none border border-gray-200 shadow-sm">
+  <% if mobile_list? && rows? %>
+    <div class="md:hidden">
+      <%= mobile_list %>
+    </div>
+    <input type="checkbox" class="peer sr-only md:hidden" id="<%= frame_id %>-full">
+    <label for="<%= frame_id %>-full" class="block cursor-pointer p-3 text-center font-semibold text-brand peer-focus-visible:ring-2 md:hidden">
+      Afficher / masquer le tableau détaillé et ses filtres
+    </label>
+  <% end %>
+  <div class="<%= 'hidden peer-checked:block md:block' if mobile_list? && rows? %> relative overflow-x-auto rounded-none border border-gray-200 shadow-sm">
     <table class="<%= table_classes %>">
       <thead class="bg-gray-50">
         <tr>

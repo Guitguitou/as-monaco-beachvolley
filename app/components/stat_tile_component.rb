@@ -51,7 +51,7 @@ class StatTileComponent < ApplicationComponent
 
   def classes
     [
-      "block border rounded-none p-5",
+      "block border rounded-none min-w-0 p-4 sm:p-5",
       tone_classes,
       linked? ? "transition-colors hover:border-brand" : nil
     ].compact.join(" ")
@@ -73,7 +73,7 @@ class StatTileComponent < ApplicationComponent
   VALUE_COLORS = { accent: "text-white", positive: "text-green-600", negative: "text-red-600" }.freeze
 
   def value_classes
-    "mt-1 font-anton text-3xl leading-none tabular-nums #{VALUE_COLORS.fetch(tone.to_sym, 'text-gray-900')}"
+    "mt-2 font-anton text-3xl break-words leading-none tabular-nums #{VALUE_COLORS.fetch(tone.to_sym, 'text-gray-900')}"
   end
 
   def hint_classes

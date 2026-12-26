@@ -8,7 +8,7 @@ RSpec.describe Admin::DashboardTabsComponent, type: :component do
   it 'renders the tabs component' do
     render_inline(component)
 
-    expect(page).to have_css('[data-controller="tabs"]')
+    expect(page).to have_css('nav[aria-label="Tableau de bord"] a[aria-current="page"]', text: "Accueil")
     expect(page).to have_link('Accueil')
     expect(page).to have_link('Fréquentation')
     expect(page).not_to have_link('Finances')

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
   <head>
     <title><%= content_for(:title) || "AS Monaco Beach Volley App" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -20,11 +20,12 @@
     <%= yield :head if content_for?(:head) %>
   </head>
 
-  <body class="bg-white min-h-screen text-gray-900">
+  <body class="club bg-white min-h-screen text-gray-900">
     <%= render FlashComponent.new(flash: flash) %>
 
+    <%= render "layouts/navbar" %>
     <%= yield %>
     <%= yield :scripts if content_for?(:scripts) %>
+    <%= render "layouts/footer" %>
   </body>
-  <%= render "layouts/footer" %>
 </html>

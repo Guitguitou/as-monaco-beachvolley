@@ -33,8 +33,8 @@ class SessionCardComponent < ApplicationComponent
            to: :state
 
   def card_classes
-    "flex flex-col bg-white border border-gray-200 rounded-none shadow-sm " \
-      "transition-shadow duration-150 hover:shadow-md" +
+    "flex flex-col bg-white border border-gray-200 rounded-none " \
+      "transition-colors duration-150 hover:border-gray-400" +
       (session.cancelled? ? " opacity-60" : "")
   end
 

@@ -1,7 +1,7 @@
-<div class="max-w-md mx-auto mt-16">
-  <%= render CardComponent.new(padding: :lg, class_name: "border border-gray-200") do |card| %>
+<div class="max-w-md mx-auto mt-6 sm:mt-12">
+  <%= render CardComponent.new(padding: :lg, class_name: "club-auth") do |card| %>
     <% card.with_header do %>
-      <h2 class="text-2xl font-bold text-center text-gray-900">Connexion</h2>
+      <h1 class="club-display">Connexion</h1>
     <% end %>
 
   <%= form_with model: resource, 
@@ -49,7 +49,7 @@
     </div>
   <% end %>
 
-  <!-- Lien mot de passe oublié -->
+  <p class="mt-5 text-center text-sm">Pas encore membre ? <%= link_to "Rejoindre le club", root_path(anchor: "adherer"), class: "text-brand underline" %></p>
   <div class="mt-4 text-center">
     <%= link_to "Mot de passe oublié ?", new_password_path(resource_name), 
           class: "text-sm font-medium text-brand hover:text-brand-dark" %>

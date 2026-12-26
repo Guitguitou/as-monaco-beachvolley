@@ -1,6 +1,6 @@
 <section aria-labelledby="week-title" class="mb-8">
   <h2 id="week-title" class="text-sm font-semibold uppercase tracking-wide text-gray-500 mb-3">Cette semaine</h2>
-  <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-4">
+  <div class="grid grid-cols-2 xl:grid-cols-5 gap-px bg-gray-200 border border-gray-200 max-xl:[&>*:last-child]:col-span-2">
     <% @home.metrics.each do |metric| %>
       <%= render Admin::KpiTileComponent.new(metric: metric) %>
     <% end %>
