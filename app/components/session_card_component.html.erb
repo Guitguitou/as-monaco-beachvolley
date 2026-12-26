@@ -88,13 +88,16 @@
           <span><%= action_label %></span>
         <% end %>
       <% elsif state.open? && !state.conflict? && state.not_enough_credits? %>
-        <%= link_to "Crédits insuffisants · Recharger", packs_path(return_params.merge(resume_session: session.id)),
+        <%= link_to "Il te manque #{credits_label(state.missing_credits)} · Recharger", packs_path(return_params.merge(resume_session: session.id)),
                     class: "flex min-h-11 items-center justify-center bg-gray-900 px-3 text-sm font-semibold text-white" %>
       <% else %>
         <span class="<%= action_button_classes %>" aria-disabled="true">
           <%= lucide_icon(action_icon, class: "w-4 h-4 shrink-0") %>
           <span class="truncate"><%= action_label %></span>
         </span>
+      <% end %>
+      <% if %i[waitlist leave_waitlist].include?(action) %>
+        <%= render WaitlistShortageComponent.new(missing: state.missing_credits, path: packs_path(return_params.merge(resume_session: session.id))) %>
       <% end %>
     </div>
   </div>

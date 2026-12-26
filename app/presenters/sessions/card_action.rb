@@ -41,7 +41,8 @@ module Sessions
       return @closed_reason unless @open
       return "Déjà une session sur ce créneau" if @conflict
 
-      "Crédits insuffisants" if @not_enough_credits
+      # La liste d'attente ne débite rien : elle reste ouverte sans crédits.
+      "Crédits insuffisants" if @not_enough_credits && !@full
     end
 
     def label

@@ -47,6 +47,7 @@
       <p class="<%= hint %>">
         Tu serais <strong>#<%= cta.waitlist_position %></strong> · aucun crédit débité tant que tu n'as pas de place
       </p>
+      <%= render WaitlistShortageComponent.new(missing: cta.missing_credits, path: packs_path(calendar_ctx.merge(resume_session: session.id))) %>
     <% end %>
 
   <% when :not_yet_open %>
@@ -105,8 +106,9 @@
 
     <% if cta.kind == :waitlisted %>
       <p class="<%= hint %>">
-        Si une place se libère, tu es inscrit automatiquement et prévenu par notification<%= cta.cost.positive? ? " ; #{credits_label(cta.cost)} débité à ce moment" : "" %>.
+        Si une place se libère et que c'est ton tour, tu es inscrit automatiquement et prévenu par notification<%= cta.cost.positive? ? " ; #{credits_label(cta.cost)} débité à ce moment" : "" %>.
       </p>
+      <%= render WaitlistShortageComponent.new(missing: cta.missing_credits, path: packs_path(calendar_ctx.merge(resume_session: session.id))) %>
     <% end %>
 
     <% if cta.kind == :registered %>

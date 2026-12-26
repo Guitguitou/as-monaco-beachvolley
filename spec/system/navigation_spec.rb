@@ -13,7 +13,7 @@ RSpec.describe "Navigation mobile", type: :system, js: true do
     page.send_keys(:escape)
     expect(page).to have_no_css("dialog[open]")
     expect(page).to have_css('button[aria-expanded="false"]:focus')
-    click_link "Crédits insuffisants · Recharger"
+    find("a", text: /Il te manque \d+ crédits · Recharger/i).click
     expect(page).to have_text("Plus petit pack suffisant")
     click_link "Retour à la séance"
     expect(page).to have_current_path(session_path(match))
