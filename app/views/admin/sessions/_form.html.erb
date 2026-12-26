@@ -22,9 +22,9 @@
     <%= render FormFieldComponent.new(form: f, attribute: :description, type: :text_area, label: "Description", html_options: { rows: 3 }) %>
   </div>
 
-  <!-- Notes entraîneur (entrainement uniquement, privé coach/admin) -->
+  <!-- Notes du coach (entrainement uniquement, privé coach/admin) -->
   <div>
-    <%= render FormFieldComponent.new(form: f, attribute: :coach_notes, type: :text_area, label: "Notes entraîneur (privé)", html_options: { rows: 4 }) %>
+    <%= render FormFieldComponent.new(form: f, attribute: :coach_notes, type: :text_area, label: "Notes du coach (privé)", html_options: { rows: 4 }) %>
     <p class="text-xs text-gray-500 mt-1">Visible uniquement par les coachs et les admins. Sers-t'en pour le thème, les retours, etc.</p>
   </div>
 

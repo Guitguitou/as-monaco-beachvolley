@@ -81,7 +81,7 @@
             <%= render AvatarComponent.new(user: @session.user, size: :md) %>
             <div class="min-w-0">
               <p class="text-[11px] font-bold uppercase tracking-wide text-gray-500">
-                <%= @session.entrainement? || @session.coaching_prive? ? "Entraîneur" : "Responsable" %>
+                <%= @session.entrainement? || @session.coaching_prive? ? "Coach" : "Responsable" %>
               </p>
               <p class="font-semibold text-gray-900 truncate"><%= @session.user.full_name %></p>
             </div>
@@ -100,7 +100,7 @@
       <% if user_signed_in? && @session.entrainement? && is_admin_or_owner %>
         <%= render CardComponent.new(padding: :lg) do |card| %>
           <% card.with_header do %>
-            <h3 class="font-bebas-neue text-xl tracking-wider uppercase text-gray-900">Notes entraîneur</h3>
+            <h3 class="font-bebas-neue text-xl tracking-wider uppercase text-gray-900">Notes du coach</h3>
           <% end %>
           <div class="mb-3 text-sm text-gray-600">Thème, retours, informations utiles (visible uniquement par les coachs et admins)</div>
           <%= form_with model: @session, url: session_path(@session), method: :put, local: true do |f| %>
@@ -108,7 +108,7 @@
               form: f,
               attribute: :coach_notes,
               type: :text_area,
-              label: "Notes entraîneur",
+              label: "Notes du coach",
               show_label: false,
               html_options: { rows: 6 }
             ) %>
@@ -124,7 +124,7 @@
       <% elsif user_signed_in? && @session.entrainement? && (current_user.admin? || current_user.coach?) && @session.coach_notes.present? %>
         <%= render CardComponent.new(padding: :lg) do |card| %>
           <% card.with_header do %>
-            <h3 class="font-bebas-neue text-xl tracking-wider uppercase text-gray-900">Notes entraîneur</h3>
+            <h3 class="font-bebas-neue text-xl tracking-wider uppercase text-gray-900">Notes du coach</h3>
           <% end %>
           <div class="prose prose-sm max-w-none whitespace-pre-line text-gray-800"><%= @session.coach_notes %></div>
         <% end %>
