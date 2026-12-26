@@ -20,20 +20,30 @@
     <%= render FlashComponent.new(flash: flash) %>
 
     <% if user_signed_in? && (current_user.admin? || current_user.financial_manager?) %>
-      <div data-controller="admin-sidebar" class="flex min-h-screen">
-        <!-- Sidebar -->
-        <%= render "layouts/admin_sidebar" %>
-
-        <!-- Overlay mobile -->
-        <div data-admin-sidebar-target="overlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden lg:hidden" data-action="click->admin-sidebar#close"></div>
+      <%# Le même menu, fixe sur ordinateur et dans une fenêtre sur téléphone. %>
+      <% menu = render("layouts/admin_menu") %>
+      <div class="flex min-h-screen">
+        <aside class="hidden w-56 shrink-0 border-r border-gray-200 bg-white lg:block"><%= menu %></aside>
 
         <!-- Main content -->
         <div class="flex-1 min-w-0 flex flex-col">
           <!-- Topbar (only for mobile toggle) -->
           <header class="bg-white border-b border-gray-200 p-4 flex items-center justify-between lg:hidden">
-            <button type="button" aria-label="Ouvrir le menu de gestion" class="text-brand min-h-11 min-w-11" data-action="click->admin-sidebar#toggle">
-              <%= lucide_icon('menu', class: 'w-6 h-6') %>
-            </button>
+            <div data-controller="dialog" data-action="turbo:before-cache@document->dialog#close">
+              <button type="button" data-action="dialog#open" data-dialog-target="trigger" aria-label="Ouvrir le menu de gestion"
+                      aria-haspopup="dialog" aria-controls="admin-menu-mobile" aria-expanded="false"
+                      class="inline-flex min-h-11 min-w-11 items-center justify-center text-brand">
+                <%= lucide_icon('menu', class: 'w-6 h-6') %>
+              </button>
+              <dialog id="admin-menu-mobile" aria-label="Menu de gestion" data-dialog-target="dialog" data-action="close->dialog#reset click->dialog#backdropClose"
+                      class="fixed inset-0 m-0 h-dvh max-h-none w-72 max-w-[85vw] overflow-y-auto overscroll-contain bg-white text-gray-900 backdrop:bg-gray-950/50">
+                <button type="button" autofocus data-action="dialog#close" aria-label="Fermer le menu"
+                        class="absolute right-2 top-2 inline-flex min-h-11 min-w-11 items-center justify-center text-gray-600">
+                  <%= lucide_icon("x", class: "w-5 h-5") %>
+                </button>
+                <%= menu %>
+              </dialog>
+            </div>
             <p class="club-display text-xl">Admin ASM</p>
           </header>
 
