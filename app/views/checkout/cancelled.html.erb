@@ -1,15 +1,14 @@
 <div class="max-w-2xl mx-auto">
   <%= render CardComponent.new(padding: :none, class_name: "overflow-hidden") do %>
-    <%# Cancel header with gradient %>
-    <div class="bg-gradient-to-r from-brand to-brand-dark p-8 text-white text-center">
-      <p class="text-xs uppercase tracking-widest text-white font-semibold mb-3">Boutique</p>
+    <%# En-tête neutre : le rouge du club reste au paiement réussi. %>
+    <div class="border-b border-gray-200 bg-gray-100 p-8 text-center text-gray-900">
+      <p class="text-xs uppercase tracking-widest text-gray-600 font-semibold mb-3">Boutique</p>
       <div class="flex justify-center mb-4">
-        <div class="p-4 bg-white/20 rounded-none">
-          <%= lucide_icon("x-circle", size: 64) %>
+        <div class="p-4 text-gray-600">
+          <%= lucide_icon("x-circle", size: 48) %>
         </div>
       </div>
       <h1 class="font-bebas-neue text-5xl tracking-wider uppercase mb-2">Paiement annulé</h1>
-      <p class="text-base">Aucun débit n'a été effectué.</p>
     </div>
 
     <%# Content %>

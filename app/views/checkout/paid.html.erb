@@ -57,21 +57,22 @@
       <% end %>
       <%# Actions %>
       <div class="flex flex-col sm:flex-row gap-3">
-        <%= render ButtonComponent.new(href: packs_path, size: :large, class: "flex-1") do %>
-          <%= lucide_icon("package", size: 20) %>
-          Voir les packs
-        <% end %>
-
-        <% if user_signed_in? %>
-          <%= render ButtonComponent.new(href: me_sessions_path, variant: :secondary, size: :large, class: "flex-1") do %>
+        <%# Une seule action primaire : réserver, sauf si la séance quittée pour
+            recharger est déjà proposée au-dessus. %>
+        <% if can?(:read, Session) %>
+          <%= render ButtonComponent.new(href: sessions_path(view: "grid"), variant: @reservation_path ? :secondary : :primary, size: :large, class: "flex-1") do %>
             <%= lucide_icon("calendar", size: 20) %>
-            Mes séances
+            Réserver une session
           <% end %>
-        <% else %>
-          <%= render ButtonComponent.new(href: new_user_session_path, variant: :secondary, size: :large, class: "flex-1") do %>
+        <% elsif !user_signed_in? %>
+          <%= render ButtonComponent.new(href: new_user_session_path, size: :large, class: "flex-1") do %>
             <%= lucide_icon("log-in", size: 20) %>
             Me connecter
           <% end %>
+        <% end %>
+        <%= render ButtonComponent.new(href: packs_path, variant: :secondary, size: :large, class: "flex-1") do %>
+          <%= lucide_icon("package", size: 20) %>
+          Retour à la boutique
         <% end %>
       </div>
     </div>
