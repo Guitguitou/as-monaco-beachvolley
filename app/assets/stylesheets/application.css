@@ -174,3 +174,18 @@ body.club {
 /* Ticket d'entrée : souche noire, bord perforé. */
 .club-ticket {background:white;border:1px solid var(--rule);border-bottom:0;
   mask:radial-gradient(circle 7px at 50% 100%,#0000 98%,#000) 50% 100%/22px 100% repeat-x;padding-bottom:10px}
+/* Terrain vu du ciel : sable, lignes à la couleur du terrain, filet au milieu. */
+.club-court {background:radial-gradient(#d9b98a 1px,#0000 1.5px) 0 0/9px 9px,#efd6ae;padding:16px 16px 8px;margin-bottom:20px}
+.club-court-lines {display:grid;grid-template-columns:1fr 1fr;min-height:190px;border:4px solid var(--terrain-color,var(--color-brand));position:relative}
+.club-court-lines::after {content:"";position:absolute;inset:-12px auto -12px calc(50% - 2px);width:4px;background:repeating-linear-gradient(#161616 0 5px,white 5px 9px)}
+.club-court-side {display:flex;flex-wrap:wrap;align-content:space-evenly;justify-content:space-evenly;gap:10px 6px;padding:12px 10px}
+.club-court-spot {display:flex;flex-direction:column;align-items:center;gap:3px;width:56px}
+.club-court-free {display:flex;align-items:center;justify-content:center;width:36px;height:36px;border:2px dashed #6b5230;border-radius:999px;color:#5c4526;font-weight:700}
+.club-court-name {max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;font-weight:700;color:#3a2b16}
+.club-court-caption {margin-top:8px;text-align:right;font-size:12px;font-weight:700;color:#3a2b16}
+@media(max-width:639px){
+  .club-court {padding:12px 10px 6px}
+  .club-court-spot {width:46px}
+}
+/* Le titre de la carte devient celui de la fiche (cf. morph_controller). */
+.session-hero h1 {view-transition-name:session-title}
