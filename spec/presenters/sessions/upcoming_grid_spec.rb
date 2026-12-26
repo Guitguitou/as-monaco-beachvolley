@@ -32,18 +32,23 @@ RSpec.describe Sessions::UpcomingGrid do
     expect(grid.confirmed_counts_by_session_id).to eq({ session.id => 1 })
   end
 
-  it "leaves out private coachings and full sessions" do
+  it "leaves out private coachings" do
     create(:session, :coaching_prive, user: coach, start_at: day, end_at: day + 1.hour)
-    full = free_play(day + 2.hours, max_players: 1)
-    create(:registration, user: create(:user), session: full, status: :confirmed)
 
     expect(grid.eligible).to be_empty
   end
 
-  it "leaves out the sessions the player cannot afford" do
-    free_play(day)
+  it "keeps full sessions, whose card offers the waitlist" do
+    full = free_play(day, max_players: 1)
+    create(:registration, user: create(:user), session: full, status: :confirmed)
 
-    expect(described_class.new(user: create(:user), sessions: Session.all).eligible).to be_empty
+    expect(grid.eligible).to eq([ full ])
+  end
+
+  it "keeps the sessions the player cannot afford, whose card offers to top up" do
+    session = free_play(day)
+
+    expect(described_class.new(user: create(:user), sessions: Session.all).eligible).to eq([ session ])
   end
 
   it "leaves out trainings reserved to other levels" do
