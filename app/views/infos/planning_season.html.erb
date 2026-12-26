@@ -9,7 +9,8 @@
     <div class="mb-3">
       <a href="https://docs.google.com/spreadsheets/d/1t-fxkse9DWQp7SSWtNY5quTaahZHQV5pRAoO6gOWuSg/edit?usp=sharing" target="_blank" rel="noopener" class="inline-flex min-h-11 items-center font-semibold text-brand underline">Ouvrir le planning complet ↗</a>
     </div>
-    <div class="w-full h-[70vh]">
+    <%# Le tableau est illisible sur téléphone : le lien ci-dessus l'ouvre en entier. %>
+    <div class="hidden h-[70vh] w-full md:block">
       <iframe title="Planning de la saison" class="w-full h-full rounded-none" src="https://docs.google.com/spreadsheets/d/1t-fxkse9DWQp7SSWtNY5quTaahZHQV5pRAoO6gOWuSg/preview"></iframe>
     </div>
   <% end %>

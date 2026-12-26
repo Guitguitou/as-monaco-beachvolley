@@ -75,7 +75,7 @@
       <% end %>
     </div>
     <div>
-      <%= render BackLinkComponent.new(href: sessions_path) %>
+      <%= render BackLinkComponent.new(href: profile_path(tab: "settings"), label: "Retour au profil") %>
     </div>
   </div>
   <% end %>

@@ -35,7 +35,7 @@ class ApplicationController < ActionController::Base
     return stored if stored&.start_with?("/oauth/")
 
     # Reprendre uniquement les écrans de consultation du club.
-    resumable = stored&.match?(%r{\A/(sessions|annonces|stages|tournois|me/sessions|equipements|profile|performances)(/\d+)?(\?|\z)})
+    resumable = stored&.match?(%r{\A/(sessions|annonces|stages|tournois|me/sessions|equipements|equipements/panier|equipements/commandes|profile|performances)(/\d+)?(\?|\z)})
     resumable && can?(:read, Session) ? stored : account_home_path
   end
 
