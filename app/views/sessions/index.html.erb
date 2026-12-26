@@ -1,35 +1,28 @@
-<%# Le titre de la page est porté par le PageHeaderComponent du layout
-    (cf. ApplicationHelper::PAGE_TITLES) — ne pas le redupliquer ici. %>
-<div class="mb-4">
-  <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-    <% current_view = @planning.view %>
-    <div class="flex items-center gap-2" role="group" aria-label="Mode d'affichage">
-      <%= button(
-        "Grille",
-        variant: :filter,
-        size: :small,
-        href: sessions_path(request.query_parameters.merge(view: "grid")),
-        data: { filter_pill: "view" },
-        aria: { current: ("true" if current_view == "grid") }
-      ) %>
-      <%= button(
-        "Calendrier",
-        variant: :filter,
-        size: :small,
-        href: sessions_path(request.query_parameters.merge(view: "calendar")),
-        data: { filter_pill: "view" },
-        aria: { current: ("true" if current_view == "calendar") }
-      ) %>
-    </div>
-
-    <% if can?(:create, Session) %>
-      <%= button("Nouvelle session", variant: :primary, size: :small, href: new_session_path(sessions_index_return_params)) %>
+<% content_for :hero do %>
+  <%= render PageHeaderComponent.new(title: default_page_title) do |header| %>
+    <% header.with_actions do %>
+      <div class="flex border border-gray-300 bg-white" role="group" aria-label="Mode d'affichage">
+        <% [ [ "Grille", "grid", "layout-grid" ], [ "Calendrier", "calendar", "calendar-days" ] ].each do |label, view, icon| %>
+          <%= render ButtonComponent.new(variant: :filter, size: :small, href: sessions_path(request.query_parameters.merge(view: view)),
+                                         title: label, data: { filter_pill: "view" },
+                                         aria: { current: ("true" if @planning.view == view) }) do %>
+            <%= lucide_icon(icon, class: "h-5 w-5 sm:h-4 sm:w-4", aria: { hidden: true }) %>
+            <span class="max-sm:sr-only"><%= label %></span>
+          <% end %>
+        <% end %>
+      </div>
+      <% if can?(:create, Session) %>
+        <%= render ButtonComponent.new(href: new_session_path(sessions_index_return_params), title: "Nouvelle session") do %>
+          <%= lucide_icon("plus", class: "h-4 w-4", aria: { hidden: true }) %>
+          <span class="max-sm:sr-only">Nouvelle session</span>
+        <% end %>
+      <% end %>
     <% end %>
-  </div>
+  <% end %>
+<% end %>
 
-  <!-- Filtres de terrain -->
-  <%= render "terrain_filter" %>
-</div>
+<div class="mx-auto max-w-6xl">
+<%= render "terrain_filter" %>
 
 <% unless @planning.calendar? %>
   <%= render "grid", grid: @planning.grid %>
@@ -46,7 +39,7 @@
       data-initial-date="<%= params[:date] %>"
       data-sessions="<%= json_escape(@planning.events.to_json) %>"
       data-closures="<%= json_escape(@planning.closures.to_json) %>"
-      class="mt-4 bg-white p-2 sm:p-4 rounded-none">
+      class="mt-4 border border-gray-200 bg-white p-2 sm:p-4 rounded-none">
     </div>
   </div>
 
@@ -66,3 +59,4 @@
   </dialog>
 </div>
 <% end %>
+</div>

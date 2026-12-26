@@ -70,7 +70,7 @@ RSpec.describe "Planning du club", type: :system, js: true do
     within "#club-planning" do
       expect(page).to have_css('a[aria-current="date"][href*="' + (Date.current + 7).iso8601 + '"]')
       first(".club-days a").click
-      find(".club-match", text: match.title).click
+      find(".court-line", text: match.title).click
     end
     expect(page).to have_current_path(session_path(match, date: start.to_date, view: "calendar"))
     click_link "Retour aux sessions"

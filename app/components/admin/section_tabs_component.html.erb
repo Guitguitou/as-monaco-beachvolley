@@ -2,5 +2,5 @@
   <% header.with_actions { actions.to_s } if actions? %>
 <% end %>
 <div class="mb-6">
-  <%= render TabsComponent.new(tabs: tabs) %>
+  <%= render TabsComponent.new(tabs: tabs, label: title) %>
 </div>

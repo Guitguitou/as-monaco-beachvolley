@@ -1,0 +1,13 @@
+<div class="<%= compact ? "flex flex-col items-end gap-1.5" : "grid gap-2" %>">
+  <p class="flex items-baseline justify-between gap-3 text-sm <%= "text-right" if compact %>">
+    <span class="font-semibold text-gray-900"><%= label %></span>
+    <% if limited? && !compact %>
+      <span class="tabular-nums text-gray-600"><%= confirmed %>/<%= max %><span class="sr-only"> joueurs</span></span>
+    <% end %>
+  </p>
+  <% if limited? %>
+    <div class="spots-cells <%= "is-compact" if compact %>" aria-hidden="true">
+      <% cells.times do |index| %><i class="<%= "is-taken" if index < taken %>"></i><% end %>
+    </div>
+  <% end %>
+</div>

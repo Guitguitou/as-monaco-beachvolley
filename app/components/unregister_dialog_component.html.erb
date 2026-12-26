@@ -1,6 +1,6 @@
 <div data-controller="dialog">
-  <button type="button" data-action="dialog#open" aria-haspopup="dialog"
-          class="min-h-11 text-sm text-gray-600 underline hover:text-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand <%= trigger_class %>">
+  <button type="button" data-action="dialog#open" aria-haspopup="dialog" aria-label="<%= trigger_label %> : <%= Sessions::Schedule.new(session).full_label %>"
+          class="min-h-11 text-sm text-gray-600 underline underline-offset-4 hover:text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand <%= trigger_class %>">
     <%= trigger_label %>
   </button>
   <%= render ModalComponent.new(title: title, data: { dialog_target: "dialog", action: "click->dialog#backdropClose" }) do %>

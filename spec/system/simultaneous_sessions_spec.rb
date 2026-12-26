@@ -10,7 +10,7 @@ RSpec.describe "Trois terrains sur le même créneau", type: :system, js: true d
     end
 
     visit home_path(date: start.to_date)
-    expect(page).to have_css(".court-slot h3", text: "18h30 – 20h00", count: 1)
+    expect(page).to have_css(".court-slot h3", text: /18:30\s+– 20:00/, count: 1)
     courts.each do |match|
       expect(page).to have_link(match.title, href: session_path(match, date: start.to_date, view: "calendar"))
     end
@@ -20,15 +20,15 @@ RSpec.describe "Trois terrains sur le même créneau", type: :system, js: true d
     expect(page).to have_css(".parallel-slot", count: 1)
     expect(page).to have_css(".parallel-slot button", count: 3)
     find(".parallel-slot button", text: "Partie 3").click
-    expect(page).to have_css("#session_preview", text: "Terrain 3")
+    expect(page).to have_css("#session_preview", text: /terrain 3/i)
     page.send_keys(:escape)
     find(".parallel-slot button", text: "Partie 2").send_keys(:enter)
-    expect(page).to have_css("#session_preview", text: "Terrain 2")
+    expect(page).to have_css("#session_preview", text: /terrain 2/i)
     page.send_keys(:escape)
     page.current_window.resize_to(390, 844)
     expect(page).to have_css(".court-line", count: 3)
     find(".court-line", text: "Partie 1").click
-    expect(page).to have_css("#session_preview", text: "Terrain 1")
+    expect(page).to have_css("#session_preview", text: /terrain 1/i)
   end
 
   it "ouvre la semaine sur la soirée, même quand une session se joue le matin" do

@@ -8,6 +8,6 @@ RSpec.describe Admin::ShopTabsComponent, type: :component do
 
     expect(page).to have_css("h1", text: "Boutique équipements")
     expect(page).to have_link("Articles", href: "/admin/equipements/articles")
-    expect(page).to have_css("a.border-brand", text: "Guides des tailles")
+    expect(page).to have_css("a.border-gray-900", text: "Guides des tailles")
   end
 end

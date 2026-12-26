@@ -4,7 +4,7 @@ import { Controller } from "@hotwired/stimulus"
 // il survit au retour arrière et se partage.
 export default class extends Controller {
   static targets = ["tab", "panel"]
-  static ACTIVE = ["border-brand", "text-brand"]
+  static ACTIVE = ["border-gray-900", "text-gray-900"]
   static INACTIVE = ["border-transparent", "text-gray-600", "hover:text-gray-900", "hover:border-gray-300"]
 
   connect() {

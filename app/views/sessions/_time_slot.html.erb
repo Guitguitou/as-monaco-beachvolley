@@ -1,0 +1,16 @@
+<%# locals: events:, preview:
+    Les sessions qui partagent un créneau (événements de Sessions::CalendarEvents).
+    `preview: true` ouvre l'aperçu en feuille au lieu de la fiche. %>
+<%= render CourtSlotComponent.new(starts_at: Time.zone.parse(events.first[:start]), ends_at: Time.zone.parse(events.first[:end])) do %>
+  <% events.each do |event| %>
+    <%= render CourtLineComponent.new(
+          href: preview ? preview_session_path(event[:id], sessions_index_return_params) : event[:url],
+          data: preview ? { turbo_frame: "session_preview", action: "dialog#open" } : { turbo_frame: "_top" },
+          title: event[:title],
+          terrain: TerrainTagComponent.new(name: event[:terrainShort], color: event[:terrainColor]),
+          details: [ credits_label(event[:price]), (event[:levels] if preview), (event[:coachName] if preview) ]
+        ) do %>
+      <%= render EventStatusComponent.new(event: event) %>
+    <% end %>
+  <% end %>
+<% end %>

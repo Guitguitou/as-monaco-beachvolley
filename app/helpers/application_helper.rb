@@ -62,8 +62,8 @@ module ApplicationHelper
              (path == packs_path && request.path.start_with?("/equipements", "/checkout/")) ||
              (path == profile_path && request.path.start_with?("/me/sessions", "/users/edit"))
     base_classes = [
-      "inline-flex items-center gap-2 px-2 py-5 whitespace-nowrap text-sm font-semibold transition-colors",
-      (active ? "text-brand" : "text-gray-700 hover:text-brand")
+      "inline-flex h-20 items-center gap-2 border-y-[3px] border-transparent px-2.5 whitespace-nowrap text-sm font-semibold transition-colors",
+      (active ? "border-b-gray-900 text-gray-900" : "text-gray-600 hover:text-gray-900")
     ]
 
     link_to path, class: base_classes.join(" "), aria: { current: ("page" if active) } do
@@ -136,8 +136,8 @@ module ApplicationHelper
 
   # Helper pour le composant Tabs (barre d'onglets « underline »).
   # Voir TabsComponent pour la structure attendue de chaque onglet.
-  def tab_bar(tabs, turbo_frame: nil)
-    render TabsComponent.new(tabs: tabs, turbo_frame: turbo_frame)
+  def tab_bar(tabs, **options)
+    render TabsComponent.new(tabs: tabs, **options)
   end
 
   # Get VAPID public key for push notifications

@@ -60,7 +60,7 @@ class CardComponent < ApplicationComponent
       "border border-gray-200",
       "rounded-none",
       "bg-white",
-      ("transition-colors hover:border-brand" if href.present?),
+      ("transition-colors hover:border-gray-900" if href.present?),
       (padding_classes unless title),
       ACCENTS[accent&.to_sym],
       class_name

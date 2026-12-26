@@ -9,7 +9,7 @@
 <% primary = "w-full inline-flex items-center justify-center gap-2 rounded-none px-4 py-3 text-sm font-semibold bg-brand text-white hover:bg-brand-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-brand" %>
 <% dark = "w-full inline-flex items-center justify-center gap-2 rounded-none px-4 py-3 text-sm font-semibold bg-gray-900 text-white hover:bg-gray-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-gray-900" %>
 <% ghost = "w-full inline-flex items-center justify-center gap-2 rounded-none px-4 py-3 text-sm font-semibold border border-gray-300 bg-white text-gray-900 hover:bg-gray-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-gray-900" %>
-<% locked = "w-full inline-flex items-center justify-center gap-2 rounded-none px-4 py-3 text-sm font-semibold bg-gray-100 text-gray-500 border border-gray-200" %>
+<% locked = "w-full inline-flex items-center justify-center gap-2 rounded-none px-4 py-3 text-sm font-semibold bg-gray-100 text-gray-600 border border-gray-200" %>
 <% hint = "mt-2 text-center text-xs text-gray-600" %>
 
 <% if user_signed_in? %>
@@ -20,7 +20,7 @@
     <%# Le 2e entraînement de la semaine n'est pas refusé : il est déclassé.
         Une ligne visible avant le clic, le détail se déplie. %>
     <% if cta.weekly_secondary? %>
-      <details class="mb-3 border-l-4 border-orange-500 bg-orange-50 px-3 py-2 text-sm text-gray-700">
+      <details class="mb-3 border border-amber-700 bg-amber-50 px-3 py-2 text-sm text-gray-700">
         <summary class="cursor-pointer font-semibold text-gray-900">Ce serait ton 2e entraînement de la semaine</summary>
         <p class="mt-1">Tu passes après les joueurs qui n'en ont pas encore : si l'un d'eux s'inscrit et que la session est pleine, tu bascules en liste d'attente et ton crédit t'est rendu.</p>
       </details>
@@ -85,13 +85,9 @@
   <% when :registered, :waitlisted %>
     <div class="flex items-center justify-between gap-3">
       <% if cta.kind == :registered %>
-        <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-green-700">
-          <%= lucide_icon("check-circle", class: "size-5", aria: { hidden: true }) %> Tu es inscrit
-        </span>
+        <%= render PlayerStatusComponent.new(status: :registered, label: "Tu es inscrit", size: :md) %>
       <% else %>
-        <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-orange-700">
-          <%= lucide_icon("clock", class: "size-5", aria: { hidden: true }) %> En liste d'attente · #<%= cta.waitlist_position %>
-        </span>
+        <%= render PlayerStatusComponent.new(status: :waitlisted, label: "En liste d'attente · ##{cta.waitlist_position}", size: :md) %>
       <% end %>
 
       <% if cta.can_unsubscribe? %>

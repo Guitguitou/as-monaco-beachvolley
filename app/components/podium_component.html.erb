@@ -12,7 +12,7 @@
                 <%= lucide_icon("crown", class: "absolute -top-5 left-1/2 w-5 h-5 -translate-x-1/2 text-gold", aria: { hidden: true }) %>
               <% end %>
               <span class="inline-flex rounded-full <%= me?(player) ? 'ring-2 ring-brand ring-offset-2' : '' %>">
-                <%= render AvatarComponent.new(user: player[:user], size: avatar_size(position), variant: position == 1 ? :solid : :dark) %>
+                <%= render AvatarComponent.new(user: player[:user], size: avatar_size(position), variant: me?(player) ? :solid : :dark) %>
               </span>
               <span class="absolute -bottom-1 -right-1 text-base leading-none" aria-label="<%= position %>e place"><%= medal_emoji(position) %></span>
             </div>
@@ -24,7 +24,7 @@
               <span class="mt-0.5 rounded-none bg-brand px-1.5 py-px text-[10px] font-bold uppercase tracking-wide text-white">Toi</span>
             <% end %>
             <p class="mt-1 leading-none">
-              <span class="font-anton text-xl tabular-nums text-gray-900"><%= score(player).value %></span>
+              <span class="font-display text-xl tabular-nums text-gray-900"><%= score(player).value %></span>
               <span class="text-[11px] text-gray-500"><%= score(player).unit %></span>
             </p>
             <% if score(player).detail %>
@@ -32,11 +32,11 @@
             <% end %>
 
             <div class="mt-2 w-full <%= step[:height] %> <%= step[:tone] %> <%= step[:delay] %> rounded-none origin-bottom animate-rise motion-reduce:animate-none flex items-start justify-center pt-1.5">
-              <span class="font-anton text-2xl leading-none"><%= position %></span>
+              <span class="font-display text-2xl leading-none"><%= position %></span>
             </div>
           <% else %>
             <div class="mt-2 w-full <%= step[:height] %> rounded-none border-2 border-dashed border-gray-200 flex items-start justify-center pt-1.5">
-              <span class="font-anton text-2xl leading-none text-gray-200"><%= position %></span>
+              <span class="font-display text-2xl leading-none text-gray-200"><%= position %></span>
             </div>
           <% end %>
         </li>

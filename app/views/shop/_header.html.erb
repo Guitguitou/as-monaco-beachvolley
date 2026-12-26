@@ -1,5 +1,5 @@
 <% content_for :hero do %>
-  <%= render HeroComponent.new(title: title, subtitle: local_assigns[:subtitle], variant: :white, flush_title: true, title_font: :anton) do |hero| %>
+  <%= render HeroComponent.new(title: title, subtitle: local_assigns[:subtitle], variant: :white, flush_title: true) do |hero| %>
     <% hero.with_eyebrow do %>
       <%= render BadgeComponent.new(label: campaign ? "Commandes jusqu'au #{l(campaign.closes_on, format: :long)}" : "Commandes fermées", variant: :neutral, size: :sm) %>
     <% end %>

@@ -20,7 +20,7 @@ RSpec.describe StatTileComponent, type: :component do
 
     link = page.find("a")
     expect(link[:href]).to eq("/packs")
-    expect(link[:class]).to include("hover:border-brand")
+    expect(link[:class]).to include("hover:border-gray-900")
   end
 
   # Les onglets du profil vivent dans un turbo_frame : un lien sortant doit
@@ -58,7 +58,7 @@ RSpec.describe StatTileComponent, type: :component do
   it "utilise la typographie display pour la valeur" do
     render_inline(described_class.new(value: 42, label: "Total"))
 
-    expect(page).to have_css("p.font-anton.tabular-nums", text: "42")
+    expect(page).to have_css("p.font-display.tabular-nums", text: "42")
   end
 
   context "avec le ton accent" do

@@ -1,20 +1,38 @@
-<div class="club-court terrain-<%= session.terrain&.color %>" aria-hidden="true">
-  <div class="club-court-lines">
-    <% sides.each do |side| %>
-      <div class="club-court-side">
-        <% side.each do |player| %>
-          <span class="club-court-spot">
-            <% if player %>
-              <%= render AvatarComponent.new(user: player, size: :sm, variant: me?(player) ? :solid : :dark, ring: true) %>
-              <span class="club-court-name"><%= short_name(player) %></span>
-            <% else %>
-              <span class="club-court-free">+</span>
-              <span class="club-court-name">Libre</span>
-            <% end %>
-          </span>
-        <% end %>
-      </div>
-    <% end %>
-  </div>
+<div class="club-court terrain-<%= session.terrain&.color %> <%= "is-sparse" if sparse? %>" aria-hidden="true">
+  <svg class="club-court-ground" viewBox="0 0 100 100" preserveAspectRatio="none">
+    <% anchors.each do |points| %><polyline class="is-rope" points="<%= points %>" /><% end %>
+    <g class="is-strap-shadow"><% straps.each do |points| %><polyline points="<%= points %>" /><% end %></g>
+    <g class="is-strap"><% straps.each do |points| %><polyline points="<%= points %>" /><% end %></g>
+    <polygon class="is-net-shadow" points="<%= net_shadow %>" />
+    <% post_shadows.each do |points| %><polyline class="is-post-shadow" points="<%= points %>" /><% end %>
+  </svg>
+
+  <% sides.each do |side, spots| %>
+    <div class="club-court-side is-<%= side %>">
+      <% spots.each do |spot| %>
+        <span class="club-court-spot <%= "is-me" if spot.player && me?(spot.player) %>" style="<%= spot.style %>">
+          <% if spot.player %>
+            <span class="club-court-player">
+              <%= render AvatarComponent.new(user: spot.player, size: me?(spot.player) ? :md : :sm, variant: me?(spot.player) ? :solid : :dark, ring: true) %>
+            </span>
+            <span class="club-court-name"><%= short_name(spot.player) %></span>
+          <% else %>
+            <span class="club-court-free">+</span>
+            <span class="club-court-name">Libre</span>
+          <% end %>
+        </span>
+      <% end %>
+    </div>
+    <% if side == :far %><div class="club-court-net" style="<%= net_style %>"><i></i></div><% end %>
+  <% end %>
+
+  <div class="club-court-ball" style="<%= ball_style %>"><i><svg viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="11.5" fill="#fbf6e6" />
+    <path fill="#f2b705" d="M12 .5A11.5 11.5 0 0 1 23 8.6C18.6 6.7 14.7 7.3 11.6 10.2 9.8 7.1 9.8 3.7 12 .5Z" />
+    <path fill="#1c4f9c" d="M23.3 13.700A11.5 11.5 0 0 1 10.3 23.400C14.2 20.7 15.7 17 14.7 12.9 18 11.8 21 12 23.3 13.700Z" />
+    <path fill="#1c4f9c" d="M5.5 21.500A11.5 11.5 0 0 1 2.2 6.200C2.6 10.9 5.1 14 9.2 15.1 8.6 18.2 7.5 20.2 5.5 21.500Z" />
+    <circle cx="12" cy="12" r="11" fill="none" stroke="#5b3a14" stroke-opacity=".35" />
+  </svg></i></div>
+
   <p class="club-court-caption"><%= session.terrain&.name %><%= " · et #{overflow} de plus" if overflow.positive? %></p>
 </div>

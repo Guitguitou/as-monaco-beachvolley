@@ -235,7 +235,7 @@ export default class extends Controller {
         root.appendChild(titleEl)
         if (props.coachName) {
           const coachEl = document.createElement('div')
-          coachEl.className = 'text-[11px] opacity-80 truncate'
+          coachEl.className = 'text-[11px] truncate'
           coachEl.textContent = props.coachName
           root.appendChild(coachEl)
         }

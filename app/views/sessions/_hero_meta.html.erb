@@ -2,28 +2,28 @@
     Quatre tuiles qui répondent avant tout scroll aux questions qui décident
     d'une inscription : quand, où, avec qui, combien. %>
 <% balance = current_user&.balance&.amount %>
+<% schedule = Sessions::Schedule.new(session) %>
 <% tiles = [
      { label: "Quand", icon: "calendar",
-       main: l(session.start_at.to_date, format: :long).upcase_first,
-       sub: "#{l(session.start_at, format: :time)} – #{l(session.end_at, format: :time)}" },
-     { label: "Où", icon: "map-pin", main: session.terrain&.name.to_s, sub: session_duration(session.start_at, session.end_at) },
+       main: schedule.time_range, sub: schedule.day_label.upcase_first },
+     { label: "Où", icon: "map-pin", main: schedule.terrain_label.to_s, sub: session_duration(session.start_at, session.end_at) },
      { label: "Avec qui", icon: "user",
-       main: session.user&.full_name || "—",
+       main: session.user&.full_name || "Sans encadrant",
        sub: session.levels.any? ? session_levels_label(session.levels) : "Tous niveaux" },
      { label: "Combien", icon: "banknote-arrow-down",
        main: credits_label(session.price),
        sub: (balance.nil? || session.price.to_i.zero?) ? nil : "Il t'en reste #{balance.to_i}" }
    ] %>
-<dl class="grid grid-cols-2 <%= "lg:grid-cols-4" unless local_assigns[:compact] %> gap-2 sm:gap-3">
+<dl class="grid grid-cols-2 <%= "lg:grid-cols-4" unless local_assigns[:compact] %> gap-x-5 border-b border-gray-200">
   <% tiles.each do |tile| %>
     <div class="min-w-0 border-t border-gray-200 py-3">
-      <dt class="flex items-center gap-1.5 text-xs font-bold tracking-wider uppercase text-gray-600">
+      <dt class="flex items-center gap-1.5 text-[13px] font-medium text-gray-600">
         <%= lucide_icon(tile[:icon], class: "w-3.5 h-3.5 shrink-0", aria: { hidden: true }) %>
         <%= tile[:label] %>
       </dt>
-      <dd class="mt-0.5 text-sm font-semibold text-gray-900 break-words"><%= tile[:main] %></dd>
+      <dd class="mt-1.5 font-display text-2xl leading-none tabular-nums text-gray-900 break-words"><%= tile[:main] %></dd>
       <% if tile[:sub].present? %>
-        <dd class="text-xs text-gray-600 break-words"><%= tile[:sub] %></dd>
+        <dd class="mt-1 text-[13px] text-gray-600 break-words"><%= tile[:sub] %></dd>
       <% end %>
     </div>
   <% end %>

@@ -73,17 +73,19 @@ class ButtonComponent < ApplicationComponent
     case variant
     when :primary
       "bg-brand hover:bg-brand-dark text-white focus:ring-brand"
+    when :dark
+      "bg-gray-900 hover:bg-gray-700 text-white focus:ring-gray-900"
     when :secondary
-      "bg-gray-100 border border-gray-200 text-gray-900 hover:bg-gray-200 focus:ring-brand"
+      "bg-white border border-gray-300 text-gray-900 hover:border-gray-900 focus:ring-gray-900"
     when :ghost
       "bg-transparent border border-transparent text-gray-900 hover:bg-gray-100 focus:ring-gray-400"
     when :filter
-      # Un seul état visuel et accessible pour chaque filtre.
+      # Un seul état visuel et accessible pour chaque filtre : sélectionné = encre.
       "min-h-11 bg-transparent border border-transparent text-gray-900 hover:bg-gray-100 " \
-        "aria-[current=true]:bg-brand aria-[current=true]:border-brand aria-[current=true]:text-white " \
-        "aria-[current=true]:hover:bg-brand-dark focus:ring-brand"
+        "aria-[current=true]:bg-gray-900 aria-[current=true]:border-gray-900 aria-[current=true]:text-white " \
+        "aria-[current=true]:hover:bg-gray-800 focus:ring-gray-900"
     when :link, :tertiary
-      "bg-transparent border border-transparent text-brand hover:text-brand-dark hover:underline focus:ring-brand"
+      "bg-transparent border border-transparent text-gray-900 underline decoration-gray-400 underline-offset-4 hover:decoration-gray-900 focus:ring-gray-900"
     when :destructive, :danger
       "bg-red-600 hover:bg-red-700 text-white focus:ring-red-600"
     when :success
@@ -113,13 +115,13 @@ class ButtonComponent < ApplicationComponent
     when :small
       icon_only ? "h-9 w-9 text-sm" : "px-3 py-2 text-sm"
     when :medium
-      icon_only ? "h-10 w-10 text-sm" : "px-4 py-2 text-sm"
+      icon_only ? "h-11 w-11 text-sm" : "min-h-11 px-4 py-2 text-sm"
     when :large
       icon_only ? "h-11 w-11 text-base" : "px-5 py-3 text-base"
     when :xl
       icon_only ? "h-12 w-12 text-lg" : "px-6 py-4 text-lg"
     else
-      icon_only ? "h-10 w-10 text-sm" : "px-4 py-2 text-sm"
+      icon_only ? "h-11 w-11 text-sm" : "min-h-11 px-4 py-2 text-sm"
     end
   end
 end

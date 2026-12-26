@@ -2,7 +2,7 @@
 
 # En-tête de section : titre display, sous-titre optionnel, action à droite.
 #
-# Le triptyque titre Anton + sous-titre + lien « Tout voir » apparaît trois fois
+# Le triptyque titre display + sous-titre + lien « Tout voir » apparaît trois fois
 # dans home/show et une fois par section du profil.
 #
 #   render SectionHeaderComponent.new(title: "Mes stats",

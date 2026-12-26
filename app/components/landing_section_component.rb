@@ -2,7 +2,7 @@
 
 # Section de la page d'accueil publique : étiquette rouge, titre display,
 # chapeau optionnel, puis le contenu. Reprend la grammaire de la plaquette
-# du club (étiquette + grand titre Anton) sur fond clair ou sombre.
+# du club (étiquette + grand titre display) sur fond clair ou sombre.
 #
 #   render LandingSectionComponent.new(eyebrow: "Accès", title: "Venir à La Turbie",
 #                                      tone: :dark) do

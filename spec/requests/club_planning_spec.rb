@@ -12,7 +12,7 @@ RSpec.describe "Planning de Mon terrain", type: :request do
     expect(response).to have_http_status(:ok)
     frame = response.parsed_body.at_css("turbo-frame#club-planning")
     expect(frame.at_css('[aria-current="date"]').text).to include(start.day.to_s)
-    expect(frame.at_css(".club-match")["href"]).to eq(session_path(match, date: start.to_date, view: "calendar"))
+    expect(frame.at_css(".court-line")["href"]).to eq(session_path(match, date: start.to_date, view: "calendar"))
     expect(response.body).not_to include("club-cover")
   end
 

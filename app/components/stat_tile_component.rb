@@ -2,7 +2,7 @@
 
 # Tuile de chiffre clé.
 #
-# Le même bloc (eyebrow en petites capitales + valeur en Anton tabulaire) était
+# Le même bloc (eyebrow en petites capitales + valeur display tabulaire) était
 # recopié dans users/_profile_tab (4 tuiles), coach/trainings/_my_trainings_tab
 # (3 cartes de revenus) et home/show (bloc solde). La langue visuelle retenue
 # est celle de home/show, la plus récente.
@@ -53,7 +53,7 @@ class StatTileComponent < ApplicationComponent
     [
       "block border rounded-none min-w-0 p-4 sm:p-5",
       tone_classes,
-      linked? ? "transition-colors hover:border-brand" : nil
+      linked? ? "transition-colors hover:border-gray-900" : nil
     ].compact.join(" ")
   end
 
@@ -65,15 +65,15 @@ class StatTileComponent < ApplicationComponent
   end
 
   def label_classes
-    base = "text-[11px] font-bold uppercase tracking-widest"
-    "#{base} #{tone.to_sym == :accent ? 'text-gray-400' : 'text-gray-500'}"
+    base = "text-[13px] font-medium"
+    "#{base} #{tone.to_sym == :accent ? 'text-gray-300' : 'text-gray-500'}"
   end
 
   # :positive / :negative colorent la valeur (un bénéfice, une perte).
   VALUE_COLORS = { accent: "text-white", positive: "text-green-700", negative: "text-red-600" }.freeze
 
   def value_classes
-    "mt-2 font-anton text-3xl break-words leading-none tabular-nums #{VALUE_COLORS.fetch(tone.to_sym, 'text-gray-900')}"
+    "mt-2 font-display text-4xl break-words leading-none tabular-nums #{VALUE_COLORS.fetch(tone.to_sym, 'text-gray-900')}"
   end
 
   def hint_classes
@@ -81,6 +81,6 @@ class StatTileComponent < ApplicationComponent
   end
 
   def icon_classes
-    "w-5 h-5 shrink-0 #{tone.to_sym == :accent ? 'text-brand' : 'text-gray-400'}"
+    "w-5 h-5 shrink-0 #{tone.to_sym == :accent ? 'text-gray-300' : 'text-gray-400'}"
   end
 end

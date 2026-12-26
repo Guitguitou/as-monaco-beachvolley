@@ -11,7 +11,7 @@ class BackLinkComponent < ApplicationComponent
   end
 
   def call
-    link_to @href, class: "inline-flex min-h-11 items-center gap-1 text-sm text-brand hover:underline" do
+    link_to @href, class: "inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-gray-700 hover:text-gray-900 hover:underline" do
       safe_join([ lucide_icon("arrow-left", class: "w-4 h-4", aria: { hidden: true }), @label ])
     end
   end

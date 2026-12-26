@@ -31,7 +31,7 @@
           AS Monaco Volley-Ball · Saison 2026-2027
         </div>
 
-        <h1 class="mt-6 font-anton text-6xl uppercase leading-[0.9] text-white sm:text-7xl lg:text-8xl">
+        <h1 class="mt-6 font-display text-6xl uppercase leading-[0.9] text-white sm:text-7xl lg:text-8xl">
           Monaco
           <span class="block text-white">Beach</span>
           <span class="block">Volley</span>
@@ -40,7 +40,7 @@
         <p class="mt-6 max-w-xl text-base text-white/90 sm:text-lg">
           Depuis 2023, le beach-volley est de retour en Principauté. Entraînements, jeu libre et tournois sur les terrains du Centre de Loisirs Albert II, à La Turbie.
         </p>
-        <p class="mt-4 font-anton text-lg uppercase tracking-widest text-white/80">Daghe Munegu</p>
+        <p class="mt-4 font-display text-lg uppercase tracking-widest text-white/80">Daghe Munegu</p>
 
         <div class="mt-8 flex flex-wrap items-center gap-3">
           <% if user_signed_in? %>
@@ -63,7 +63,7 @@
           ["Or", "JPEE 2025"]
         ].each do |value, label| %>
           <div class="text-center">
-            <p class="font-anton text-3xl leading-none text-white sm:text-4xl" data-controller="count-up"><%= value %></p>
+            <p class="font-display text-3xl leading-none text-white sm:text-4xl" data-controller="count-up"><%= value %></p>
             <p class="mt-1 text-[10px] font-semibold uppercase tracking-[0.24em] text-white/70 sm:text-xs"><%= label %></p>
           </div>
         <% end %>
@@ -76,9 +76,9 @@
       <ul class="border-t border-gray-900">
         <% @open_day.slots.each do |slot| %>
           <li class="grid grid-cols-[5rem_minmax(0,1fr)_auto] items-center gap-4 border-b border-gray-200 py-5 sm:grid-cols-[8rem_minmax(0,1fr)_auto]">
-            <p class="font-anton text-2xl sm:text-4xl"><%= l(slot.time, format: "%Hh%M") %></p>
+            <p class="font-display text-2xl sm:text-4xl"><%= l(slot.time, format: "%Hh%M") %></p>
             <div class="min-w-0">
-              <p class="font-anton text-xl uppercase sm:text-2xl"><%= slot.label %></p>
+              <p class="font-display text-xl uppercase sm:text-2xl"><%= slot.label %></p>
               <p class="flex flex-wrap items-center gap-2 text-sm text-gray-600">
                 <span class="h-3 w-3 <%= slot.terrain&.palette_color&.swatch_class %>" aria-hidden="true"></span>
                 <%= slot.terrain&.name %> · <%= slot.levels %>
@@ -102,9 +102,9 @@
         <div class="flex items-start justify-between gap-4">
           <div>
             <p class="text-[11px] font-bold uppercase tracking-widest text-gray-500">Entraînements</p>
-            <h3 class="mt-2 font-anton text-3xl uppercase leading-none text-gray-900">Encadrés par un coach</h3>
+            <h3 class="mt-2 font-display text-3xl uppercase leading-none text-gray-900">Encadrés par un coach</h3>
           </div>
-          <p class="shrink-0 font-anton text-4xl leading-none text-brand">4 €</p>
+          <p class="shrink-0 font-display text-4xl leading-none text-brand">4 €</p>
         </div>
         <p class="mt-4 text-sm text-gray-600">Par groupe de niveau, 6 personnes max par terrain et par coach. Session maintenue dès 2 inscrits.</p>
         <p class="mt-4 text-sm font-semibold text-brand">S'inscrire à une session →</p>
@@ -114,9 +114,9 @@
         <div class="flex items-start justify-between gap-4">
           <div>
             <p class="text-[11px] font-bold uppercase tracking-widest text-gray-500">Jeu libre</p>
-            <h3 class="mt-2 font-anton text-3xl uppercase leading-none text-gray-900">Jouer entre amis</h3>
+            <h3 class="mt-2 font-display text-3xl uppercase leading-none text-gray-900">Jouer entre amis</h3>
           </div>
-          <p class="shrink-0 font-anton text-4xl leading-none text-blue-700">3 €</p>
+          <p class="shrink-0 font-display text-4xl leading-none text-blue-700">3 €</p>
         </div>
         <p class="mt-4 text-sm text-gray-600">Créneaux de 1h30 réservés par un responsable de réservation, présent sur place. Contacte-en un ou rejoins un créneau existant.</p>
         <p class="mt-4 text-sm font-semibold text-blue-700">Trouver un créneau →</p>
@@ -140,8 +140,8 @@
         ["G1", "Élite", "Par genre · tournois de plus haut niveau national"]
       ].each do |code, name, detail| %>
         <article class="<%= card_dark %>">
-          <span class="inline-flex h-12 w-12 items-center justify-center rounded-none bg-brand font-anton text-xl text-white"><%= code %></span>
-          <h3 class="mt-5 font-anton text-2xl uppercase leading-none"><%= name %></h3>
+          <span class="inline-flex h-12 w-12 items-center justify-center rounded-none bg-brand font-display text-xl text-white"><%= code %></span>
+          <h3 class="mt-5 font-display text-2xl uppercase leading-none"><%= name %></h3>
           <p class="mt-2 text-sm text-white/70"><%= detail %></p>
         </article>
       <% end %>
@@ -150,12 +150,12 @@
     <div class="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2">
       <article class="<%= card_dark %>">
         <p class="text-[11px] font-bold uppercase tracking-widest text-[var(--color-brand-on-dark)]">Fin mars → début novembre</p>
-        <h3 class="mt-2 font-anton text-2xl uppercase">Période estivale</h3>
+        <h3 class="mt-2 font-display text-2xl uppercase">Période estivale</h3>
         <p class="mt-3 text-sm text-white/80"><span class="font-semibold text-white">2 soirs par semaine</span> · 18h–19h30 ou 19h30–21h</p>
       </article>
       <article class="<%= card_dark %>">
         <p class="text-[11px] font-bold uppercase tracking-widest text-[var(--color-brand-on-dark)]">À partir de début novembre</p>
-        <h3 class="mt-2 font-anton text-2xl uppercase">Période hivernale</h3>
+        <h3 class="mt-2 font-display text-2xl uppercase">Période hivernale</h3>
         <p class="mt-3 text-sm text-white/80"><span class="font-semibold text-white">1 soir par semaine</span> · 18h15–19h45, <span class="font-semibold text-white">+ le samedi</span> entre 10h et 13h</p>
       </article>
     </div>
@@ -173,8 +173,8 @@
     <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
       <%= render CardComponent.new(padding: :lg) do %>
         <p class="text-[11px] font-bold uppercase tracking-widest text-gray-500">Licence interne</p>
-        <h3 class="mt-1 font-anton text-3xl uppercase text-brand">« Libre »</h3>
-        <p class="mt-3 font-anton text-5xl leading-none text-gray-900">50 € <span class="text-base text-gray-500">/an</span></p>
+        <h3 class="mt-1 font-display text-3xl uppercase text-brand">« Libre »</h3>
+        <p class="mt-3 font-display text-5xl leading-none text-gray-900">50 € <span class="text-base text-gray-500">/an</span></p>
         <p class="mt-2 text-xs text-gray-500">Gratuite pour les licenciés indoor à Monaco</p>
         <ul class="mt-5 space-y-2 text-sm text-gray-700">
           <li class="flex gap-2"><%= lucide_icon("check", class: "h-4 w-4 shrink-0 text-brand") %>Accès aux terrains et aux entraînements</li>
@@ -185,8 +185,8 @@
 
       <%= render CardComponent.new(padding: :lg, class_name: "ring-2 ring-brand") do %>
         <p class="text-[11px] font-bold uppercase tracking-widest text-gray-500">Licence FFVB</p>
-        <h3 class="mt-1 font-anton text-3xl uppercase text-brand">« Compétition »</h3>
-        <p class="mt-3 font-anton text-5xl leading-none text-gray-900">100 € <span class="text-base text-gray-500">/an</span></p>
+        <h3 class="mt-1 font-display text-3xl uppercase text-brand">« Compétition »</h3>
+        <p class="mt-3 font-display text-5xl leading-none text-gray-900">100 € <span class="text-base text-gray-500">/an</span></p>
         <p class="mt-2 text-xs text-gray-500">15 €/an pour les licenciés indoor compétition à Monaco · +50 € en cas de mutation</p>
         <ul class="mt-5 space-y-2 text-sm text-gray-700">
           <li class="flex gap-2"><%= lucide_icon("check", class: "h-4 w-4 shrink-0 text-brand") %>Accès aux terrains et aux entraînements</li>
@@ -204,8 +204,8 @@
         ["WhatsApp", "Rejoins la communauté qui regroupe les différents groupes.", "https://chat.whatsapp.com/J05V2o3sPhdAwoPto5DiVo", "Rejoindre la communauté"]
       ].each_with_index do |(title, text, url, label), index| %>
         <li class="rounded-none border border-gray-200 border-t-4 border-t-brand bg-white p-5">
-          <p class="font-anton text-4xl leading-none text-brand"><%= index + 1 %></p>
-          <h3 class="mt-3 font-anton text-xl uppercase text-gray-900"><%= title %></h3>
+          <p class="font-display text-4xl leading-none text-brand"><%= index + 1 %></p>
+          <h3 class="mt-3 font-display text-xl uppercase text-gray-900"><%= title %></h3>
           <p class="mt-2 text-sm text-gray-600"><%= text %></p>
           <% if url %>
             <%= link_to "#{label} →", url, target: "_blank", rel: "noopener", class: "mt-3 inline-block text-sm font-semibold text-brand hover:underline" %>
@@ -237,7 +237,7 @@
         <li class="relative">
           <span class="absolute -left-[31px] top-1 h-3 w-3 rounded-full border-2 border-brand bg-white lg:-top-[31px] lg:left-0"></span>
           <p class="text-[11px] font-bold uppercase tracking-widest text-brand"><%= date %></p>
-          <h3 class="mt-1 font-anton text-xl uppercase leading-tight text-gray-900"><%= name %></h3>
+          <h3 class="mt-1 font-display text-xl uppercase leading-tight text-gray-900"><%= name %></h3>
           <% if detail %><p class="mt-1 text-sm text-gray-600"><%= detail %></p><% end %>
         </li>
       <% end %>
@@ -256,12 +256,12 @@
       </article>
       <article class="<%= card_dark %>">
         <%= lucide_icon("footprints", class: "h-6 w-6 text-[var(--color-brand-on-dark)]") %>
-        <h3 class="mt-4 font-anton text-xl uppercase">Accès à pied uniquement</h3>
+        <h3 class="mt-4 font-display text-xl uppercase">Accès à pied uniquement</h3>
         <p class="mt-2 text-sm text-white/70">Par le chemin entre le parking de la compagnie des autobus et l'entrée du centre de loisirs, jusqu'au portail vert. Aucun véhicule autorisé par ce chemin.</p>
       </article>
       <article class="<%= card_dark %>">
         <%= lucide_icon("car", class: "h-6 w-6 text-[var(--color-brand-on-dark)]") %>
-        <h3 class="mt-4 font-anton text-xl uppercase">Stationnement</h3>
+        <h3 class="mt-4 font-display text-xl uppercase">Stationnement</h3>
         <p class="mt-2 text-sm text-white/70">Petit parking réservé aux licenciés juste à droite du chemin (cadenas à code, voir le groupe WhatsApp). Gare-toi en épi côté « route » : risque de chutes de pierres côté falaise.</p>
       </article>
     </div>

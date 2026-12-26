@@ -1,0 +1,10 @@
+<%= link_to href, data: data, class: "court-line" do %>
+  <span class="court-line-body">
+    <span class="court-line-title"><%= title %></span>
+    <span class="court-line-details">
+      <%= render terrain %>
+      <% details.each do |detail| %><span><%= detail %></span><% end %>
+    </span>
+  </span>
+  <span class="shrink-0"><%= content %></span>
+<% end %>

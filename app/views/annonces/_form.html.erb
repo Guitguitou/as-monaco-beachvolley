@@ -17,7 +17,7 @@
     <label class="block text-sm font-semibold text-gray-700 mb-2">Niveaux ciblés <span class="font-normal text-gray-600">(aucun = ouvert à tous)</span></label>
     <div class="flex flex-wrap gap-2">
       <% Level.all.each do |level| %>
-        <label class="inline-flex items-center gap-2 border border-gray-200 px-3 py-2 text-sm cursor-pointer hover:border-brand">
+        <label class="inline-flex items-center gap-2 border border-gray-200 px-3 py-2 text-sm cursor-pointer hover:border-gray-900">
           <%= check_box_tag "annonce[level_ids][]", level.id, annonce.level_ids.include?(level.id), id: "annonce_level_#{level.id}" %>
           <%= level.display_name %>
         </label>
@@ -29,7 +29,7 @@
     <div class="flex items-center justify-between mb-2">
       <label class="block text-sm font-semibold text-gray-700">Créneaux proposés</label>
       <button type="button" data-action="nested-slots#add"
-              class="inline-flex items-center gap-1 text-sm font-semibold text-brand hover:text-brand-dark">
+              class="inline-flex items-center gap-1 min-h-11 text-sm font-semibold text-gray-900 underline decoration-gray-400 underline-offset-4 hover:decoration-gray-900">
         <%= lucide_icon("plus", class: "size-4") %> Ajouter un créneau
       </button>
     </div>

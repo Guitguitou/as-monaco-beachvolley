@@ -3,7 +3,7 @@
 <%= render BackLinkComponent.new(href: can?(:read, Session) ? home_path : packs_path, label: can?(:read, Session) ? "Mon terrain" : "Boutique") %>
 <div class="max-w-6xl mx-auto space-y-10">
   <section>
-    <h2 class="font-anton text-xl uppercase tracking-tight text-gray-900">À venir</h2>
+    <h2 class="font-display text-xl uppercase tracking-tight text-gray-900">À venir</h2>
     <% if @upcoming_tournaments.any? %>
       <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         <% @upcoming_tournaments.each do |tournament| %>
@@ -17,7 +17,7 @@
 
   <% if @past_tournaments.any? %>
     <section>
-      <h2 class="font-anton text-xl uppercase tracking-tight text-gray-900">Passés</h2>
+      <h2 class="font-display text-xl uppercase tracking-tight text-gray-900">Passés</h2>
       <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         <% @past_tournaments.each do |tournament| %>
           <%= render "tournaments/card", tournament: tournament %>

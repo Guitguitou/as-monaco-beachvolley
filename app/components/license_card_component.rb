@@ -71,7 +71,7 @@ class LicenseCardComponent < ApplicationComponent
 
   def wrapper_classes
     base = "border rounded-none p-5 sm:p-6"
-    user.compte_actif? ? "#{base} border-gray-200 bg-white" : "#{base} border-brand bg-brand-light"
+    user.compte_actif? ? "#{base} border-gray-200 bg-white" : "#{base} border-amber-700 bg-amber-50"
   end
 
   def icon_name
@@ -79,6 +79,6 @@ class LicenseCardComponent < ApplicationComponent
   end
 
   def icon_classes
-    "w-6 h-6 shrink-0 text-brand"
+    "w-6 h-6 shrink-0 text-gray-900"
   end
 end

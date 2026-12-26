@@ -11,25 +11,23 @@ class HeroComponent < ApplicationComponent
     white: "bg-white border-b border-gray-200"
   }.freeze
 
-  def initialize(title:, subtitle: nil, variant: :red, flush_title: false, title_font: :bebas)
+  def initialize(title:, subtitle: nil, variant: :red, flush_title: false)
     @title = title
     @subtitle = subtitle
     @variant = variant
     @flush_title = flush_title
-    @title_font = title_font
   end
 
   private
 
-  attr_reader :title, :subtitle, :variant, :flush_title, :title_font
+  attr_reader :title, :subtitle, :variant, :flush_title
 
   def wrapper_classes
     WRAPPERS.fetch(variant.to_sym, "bg-gray-900")
   end
 
   def title_classes
-    font_class = title_font.to_sym == :anton ? "font-anton" : "font-bebas-neue"
-    base = "text-3xl sm:text-4xl lg:text-5xl #{font_class} tracking-tight leading-tight #{light? ? 'text-gray-900' : 'text-white'}"
+    base = "text-3xl sm:text-4xl lg:text-5xl font-display tracking-tight leading-tight #{light? ? 'text-gray-900' : 'text-white'}"
     flush_title ? base : "mt-3 #{base}"
   end
 

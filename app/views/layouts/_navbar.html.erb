@@ -20,7 +20,7 @@
 <% staff << ["Espace coach", coach_trainings_path] if player && (current_user.coach? || current_user.admin?) %>
 <% staff << ["Admin", admin_root_path] if current_user&.admin? || current_user&.financial_manager? %>
 <% groups = { "Événements" => events, "Règles & infos" => infos, "Gestion" => staff }.reject { |_, items| items.empty? } %>
-<% row = "flex items-center min-h-12 px-4 py-3 text-sm font-semibold text-gray-900 border-b border-gray-100 hover:text-brand hover:bg-gray-50" %>
+<% row = "flex items-center min-h-12 px-4 py-3 text-sm font-semibold text-gray-900 border-b border-gray-100 hover:bg-gray-50" %>
 <header class="club-header sticky top-0 z-50 bg-white text-ink border-b border-gray-200">
   <div class="mx-auto flex h-16 xl:h-20 max-w-[1320px] items-center justify-between gap-2 px-4 sm:px-6">
     <%= link_to account_home_path, class: "club-wordmark" do %>
@@ -33,7 +33,7 @@
       <% end %>
       <% groups.each do |title, items| %>
         <details class="relative" name="club-menu" data-controller="disclosure" data-action="keydown.esc->disclosure#close click@window->disclosure#outside turbo:before-cache@document->disclosure#close">
-          <summary class="flex items-center gap-1 px-3 py-5 cursor-pointer text-sm font-semibold hover:bg-gray-100">
+          <summary class="flex items-center gap-1 h-20 px-3 cursor-pointer text-sm font-semibold text-gray-600 hover:text-gray-900">
             <%= title %><%= lucide_icon("chevron-down", size: 14) %>
           </summary>
           <div class="absolute right-0 top-full max-h-[75dvh] overflow-y-auto w-64 bg-white shadow-lg">
@@ -48,7 +48,7 @@
       <%= link_to packs_path, class: "club-balance", title: "Recharger" do %>
         <span class="sr-only">Tes crédits</span>
         <strong><%= number_with_delimiter(current_user.balance&.amount.to_i, delimiter: " ") %></strong>
-        <span class="hidden sm:inline">crédits</span><%= lucide_icon("plus", size: 18, class: "text-brand") %>
+        <span class="hidden sm:inline">crédits</span><%= lucide_icon("plus", size: 18) %>
       <% end %>
     <% end %>
     <% if user_signed_in? && vapid_public_key.present? %>
@@ -64,7 +64,7 @@
       <dialog id="club-menu-mobile" aria-label="Menu du club" data-dialog-target="dialog" data-action="close->dialog#reset click->dialog#backdropClose"
               class="fixed inset-0 m-0 ml-auto h-dvh max-h-none w-full max-w-sm overflow-y-auto overscroll-contain bg-white text-gray-900 backdrop:bg-gray-950/50">
         <div class="sticky top-0 flex h-16 items-center justify-between bg-gray-900 px-4 text-white">
-          <span class="font-anton text-xl uppercase">Menu</span>
+          <span class="font-display text-2xl">Menu</span>
           <button type="button" autofocus data-action="dialog#close" class="flex min-h-11 items-center gap-2 px-3">
             <%= lucide_icon("x", size: 20) %> Fermer
           </button>
@@ -74,7 +74,7 @@
             <%= link_to label, path, class: row %>
           <% end %>
           <% groups.each do |title, items| %>
-            <h2 class="mt-4 bg-gray-100 px-4 py-2 text-xs font-bold uppercase tracking-widest"><%= title %></h2>
+            <h2 class="mt-6 px-4 pb-1 text-sm font-medium text-gray-500"><%= title %></h2>
             <% items.each do |label, path| %>
               <%= link_to label, path, class: row %>
             <% end %>

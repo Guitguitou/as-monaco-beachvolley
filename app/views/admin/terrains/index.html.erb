@@ -10,7 +10,7 @@
 
 <% { "Terrains actifs" => @active_terrains, "Terrains archivés" => @archived_terrains }.each do |title, terrains| %>
   <% next if terrains.empty? && title == "Terrains archivés" %>
-  <h2 class="font-bebas-neue text-lg tracking-widest text-gray-500 mt-6 mb-2"><%= title %></h2>
+  <h2 class="font-display text-lg tracking-widest text-gray-500 mt-6 mb-2"><%= title %></h2>
   <%= render TableComponent.new(framed: true) do |table| %>
     <% table.with_column("Terrain") %>
     <% table.with_column("Couleur", class_name: "hidden sm:table-cell") %>

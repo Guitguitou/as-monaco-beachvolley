@@ -9,7 +9,7 @@
     <%= csp_meta_tag %>
     <%= render "layouts/pwa_tags" %>
 
-    <%= stylesheet_link_tag "https://fonts.googleapis.com/css2?family=Anton&display=swap" %>
+    <%= render "layouts/fonts" %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
     <%= javascript_import_module_tag "admin_charts" %>
