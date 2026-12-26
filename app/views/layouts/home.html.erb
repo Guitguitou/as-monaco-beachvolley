@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
   <head>
-    <title><%= content_for(:title) || "AS Monaco Beach Volley App" %></title>
+    <title><%= document_title %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="view-transition" content="same-origin">
     <%= csrf_meta_tags %>
@@ -22,10 +22,14 @@
   </head>
 
   <body class="club bg-white min-h-screen text-gray-900" data-controller="scroll-reveal">
+    <%= render "layouts/skip_link" %>
     <%= render FlashComponent.new(flash: flash) %>
 
     <%= render "layouts/navbar" %>
-    <%= yield %>
+    <%# role et non <main> : la feuille du club réduit les titres placés dans `main`. %>
+    <div id="contenu" role="main" tabindex="-1" class="focus:outline-none">
+      <%= yield %>
+    </div>
     <%= yield :scripts if content_for?(:scripts) %>
     <%= render "layouts/footer" %>
   </body>

@@ -107,6 +107,14 @@ module ApplicationHelper
     PAGE_TITLES["#{controller_path}##{action_name}"]
   end
 
+  # Titre de l'onglet : celui de la page, sinon son premier <h1>. Chaque page a
+  # ainsi un titre distinct sans avoir à le déclarer.
+  def document_title
+    heading = content_for(:title).presence || default_page_title ||
+              CGI.unescape_html(strip_tags([ content_for(:hero), content_for(:layout) ].join[%r{<h1.*?</h1>}m].to_s)).squish.presence
+    safe_join([ heading, "AS Monaco Beach Volley" ].compact, " - ")
+  end
+
   # Helper pour le composant Button
   def button(label, variant: :primary, size: :medium, href: nil, url: nil, icon: nil, **options)
     render ButtonComponent.new(

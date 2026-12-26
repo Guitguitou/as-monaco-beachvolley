@@ -2,7 +2,7 @@
 <!DOCTYPE html>
 <html lang="fr">
   <head>
-    <title><%= content_for(:title) || "AS Monaco Beach Volley App" %></title>
+    <title><%= document_title %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="view-transition" content="same-origin">
     <%= csrf_meta_tags %>
@@ -16,6 +16,7 @@
   </head>
 
   <body class="club bg-gray-50 min-h-screen admin">
+    <%= render "layouts/skip_link" %>
     <%= render FlashComponent.new(flash: flash) %>
 
     <% if user_signed_in? && (current_user.admin? || current_user.financial_manager?) %>
@@ -33,10 +34,10 @@
             <button type="button" aria-label="Ouvrir le menu de gestion" class="text-brand min-h-11 min-w-11" data-action="click->admin-sidebar#toggle">
               <%= lucide_icon('menu', class: 'w-6 h-6') %>
             </button>
-            <h1 class="club-display text-xl">Admin ASM</h1>
+            <p class="club-display text-xl">Admin ASM</p>
           </header>
 
-          <main class="p-4 sm:p-6 flex-1 overflow-y-auto">
+          <main id="contenu" tabindex="-1" class="p-4 sm:p-6 flex-1 overflow-y-auto focus:outline-none">
             <%= yield %>
           </main>
         </div>
