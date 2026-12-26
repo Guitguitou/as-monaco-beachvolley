@@ -12,7 +12,7 @@ module Me
       # Volontairement sur les registrations et non sur `sessions_registered` :
       # une session où le joueur est en liste d'attente doit rester ouvrable.
       registration = Registration.find_by!(user_id: current_user.id, session_id: params[:id])
-      @session = registration.session
+      redirect_to session_path(registration.session)
     end
   end
 end
