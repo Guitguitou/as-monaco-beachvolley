@@ -44,7 +44,7 @@ RSpec.describe "Navigation du club", type: :request do
     expect(match.registrations).to be_empty
     match.update_column(:cancelled_at, Time.current)
     get receipt
-    expect(response.body).not_to include("Revoir la séance")
+    expect(response.body).not_to include("Revoir la session")
   end
 end
 

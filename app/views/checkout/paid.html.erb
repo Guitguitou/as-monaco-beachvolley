@@ -52,12 +52,12 @@
       <% if @reservation_path %>
         <div class="mb-6 border-l-4 border-brand bg-gray-50 p-4">
           <p class="mb-3">Tes crédits sont disponibles. Ta place reste à confirmer selon les disponibilités.</p>
-          <%= link_to "Revoir la séance et les places", @reservation_path, class: "inline-flex bg-brand px-4 py-3 font-semibold text-white" %>
+          <%= link_to "Revoir la session et les places", @reservation_path, class: "inline-flex bg-brand px-4 py-3 font-semibold text-white" %>
         </div>
       <% end %>
       <%# Actions %>
       <div class="flex flex-col sm:flex-row gap-3">
-        <%# Une seule action primaire : réserver, sauf si la séance quittée pour
+        <%# Une seule action primaire : réserver, sauf si la session quittée pour
             recharger est déjà proposée au-dessus. %>
         <% if can?(:read, Session) %>
           <%= render ButtonComponent.new(href: sessions_path(view: "grid"), variant: @reservation_path ? :secondary : :primary, size: :large, class: "flex-1") do %>

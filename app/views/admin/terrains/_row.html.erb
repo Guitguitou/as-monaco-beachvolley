@@ -33,8 +33,8 @@
               class: "text-sm text-gray-600 hover:text-brand-dark transition-colors" %>
       <% end %>
       <% if terrain.history? %>
-        <span class="text-xs text-gray-400" title="Ce terrain a un historique : archivez-le plutôt que de le supprimer">
-          a un historique : archivez-le
+        <span class="text-xs text-gray-400" title="Ce terrain a un historique : archive-le plutôt que de le supprimer">
+          a un historique : archive-le
         </span>
       <% else %>
         <%= button_to admin_terrain_path(terrain), method: :delete,

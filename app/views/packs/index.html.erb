@@ -3,7 +3,7 @@
     <div class="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
       <% if @resume_session %>
         <%= link_to session_path(@resume_session, sessions_index_return_params), class: "inline-flex min-h-11 items-center gap-2 text-sm font-semibold hover:underline" do %>
-          <%= lucide_icon("arrow-left", size: 16) %> Retour à la séance
+          <%= lucide_icon("arrow-left", size: 16) %> Retour à la session
         <% end %>
         <p class="mt-2 text-sm text-gray-200"><%= @resume_session.title.presence || @resume_session.display_name %> · <%= l(@resume_session.start_at, format: "%d/%m à %H h %M") %></p>
         <h1 class="my-2 text-2xl font-bold sm:text-3xl"><%= @missing.positive? ? "Il te manque #{credits_label(@missing)}" : "Ton solde est suffisant" %></h1>
