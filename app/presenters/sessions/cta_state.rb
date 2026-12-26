@@ -52,13 +52,13 @@ module Sessions
 
     # Position estimée si le joueur rejoint (ou a rejoint) la liste d'attente.
     def waitlist_position
-      if registration&.waitlisted?
-        ids = Sessions::WaitlistOrder.call(session: session).map(&:user_id)
-        (ids.index(user.id) || ids.size) + 1
-      else
-        session.registrations.waitlisted.count + 1
-      end
+      return waitlist_size + 1 unless registration&.waitlisted?
+
+      ids = waitlist.map(&:user_id)
+      (ids.index(user.id) || ids.size) + 1
     end
+
+    def waitlist_size = waitlist.size
 
     def weekly_secondary?
       Registrations::UserWeeklyPriorityMap.call(user: user, sessions: [ session ])[session.id] ==
@@ -81,6 +81,11 @@ module Sessions
     private
 
     attr_reader :rules
+
+    # Dans l'ordre réel de promotion.
+    def waitlist
+      @waitlist ||= Sessions::WaitlistOrder.call(session: session)
+    end
 
     def refund_window
       @refund_window ||= RefundWindow.new(session)

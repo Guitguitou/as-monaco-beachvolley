@@ -105,9 +105,7 @@
     </div>
 
     <% if cta.kind == :waitlisted %>
-      <p class="<%= hint %>">
-        Si une place se libère et que c'est ton tour, tu es inscrit automatiquement et prévenu par notification<%= cta.cost.positive? ? " ; #{credits_label(cta.cost)} débité à ce moment" : "" %>.
-      </p>
+      <%= render WaitlistQueueComponent.new(position: cta.waitlist_position, size: cta.waitlist_size, cost: cta.cost, missing: cta.missing_credits) %>
       <%= render WaitlistShortageComponent.new(missing: cta.missing_credits, path: packs_path(calendar_ctx.merge(resume_session: session.id))) %>
     <% end %>
 
