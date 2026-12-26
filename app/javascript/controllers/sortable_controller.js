@@ -42,6 +42,21 @@ export default class extends Controller {
     if (order.join() !== this.initialOrder.join()) this.save(order)
   }
 
+  // Au clavier : les flèches échangent l'élément avec son voisin.
+  step(event) {
+    const offset = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[event.key]
+    if (!offset) return
+
+    event.preventDefault()
+    const item = event.target.closest("[data-sortable-target='item']")
+    const neighbour = offset < 0 ? item.previousElementSibling : item.nextElementSibling
+    if (!neighbour) return
+
+    offset < 0 ? neighbour.before(item) : neighbour.after(item)
+    event.target.focus()
+    this.save(this.order())
+  }
+
   order() {
     return this.itemTargets.map((item) => item.dataset.sortableId)
   }

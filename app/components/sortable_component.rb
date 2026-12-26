@@ -32,7 +32,7 @@ class SortableComponent < ApplicationComponent
 
   # Poignée à placer dans chaque élément.
   class Handle < ApplicationComponent
-    def initialize(label: "Déplacer", class_name: nil)
+    def initialize(label: "Déplacer (flèches du clavier)", class_name: nil)
       @label = label
       @class_name = class_name
     end
@@ -43,7 +43,7 @@ class SortableComponent < ApplicationComponent
                  title: @label,
                  "aria-label": @label,
                  class: [ "cursor-grab active:cursor-grabbing touch-none rounded-none border border-gray-300 bg-white p-1.5 text-gray-600 hover:text-gray-900", @class_name ].compact.join(" "),
-                 data: { sortable_target: "handle", action: "pointerdown->sortable#start" })
+                 data: { sortable_target: "handle", action: "pointerdown->sortable#start keydown->sortable#step" })
     end
   end
 end
