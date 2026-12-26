@@ -28,29 +28,7 @@
 <% end %>
 
 <div class="mx-auto max-w-6xl">
-<%= render DossierPendingComponent.new(user: current_user) %>
-
-<!-- Notice pour les licences non payées -->
-<% if @show_activation_notice %>
-  <div class="mb-6 border-l-4 border-brand bg-white p-4 rounded-none">
-    <div class="flex items-start">
-      <div class="flex-shrink-0">
-        <%= lucide_icon("info", size: 20, class: "text-brand") %>
-      </div>
-      <div class="ml-3">
-        <h3 class="text-sm font-medium text-gray-900">Activer mon compte</h3>
-        <div class="mt-2 text-sm text-gray-700">
-          <p>Pour réserver un entraînement ou accéder aux commandes groupées, il faut une licence et un dossier validé par le club.</p>
-          <% if @licence_packs.any? %>
-            <p class="mt-2 font-medium">Prends ta licence ci-dessous. Le club validera ensuite ton dossier.</p>
-          <% else %>
-            <p class="mt-2">Les licences ne sont pas en vente actuellement. <%= mail_to "asm.beachvolley@gmail.com", "Contacter le club", class: "underline" %></p>
-          <% end %>
-        </div>
-      </div>
-    </div>
-  </div>
-<% end %>
+<%= render EntryTicketComponent.new(user: current_user, licence_available: @licence_packs.any?) %>
 
 <% if !@resume_session && (shop_campaign = Shop::Campaign.for_member(current_user)) %>
   <%= link_to shop_products_path, class: "mb-6 flex items-center justify-between gap-4 border border-gray-900 bg-white p-4 rounded-none hover:bg-gray-50" do %>

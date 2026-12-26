@@ -171,3 +171,6 @@ body.club {
 @container (max-width:130px) {
   .court-rows button:not(.status-registered,.status-waitlisted) small {display:none}
 }
+/* Ticket d'entrée : souche noire, bord perforé. */
+.club-ticket {background:white;border:1px solid var(--rule);border-bottom:0;
+  mask:radial-gradient(circle 7px at 50% 100%,#0000 98%,#000) 50% 100%/22px 100% repeat-x;padding-bottom:10px}
