@@ -1,6 +1,6 @@
 // Import and register all your controllers from the importmap via controllers/**/*_controller
 import { application } from "controllers/application"
-import { eagerLoadControllersFrom } from "@hotwired/stimulus-loading"
+import { lazyLoadControllersFrom } from "@hotwired/stimulus-loading"
 import SessionFormController from 'controllers/session_form_controller';
 application.register('session-form', SessionFormController);
 import CalendarController from "controllers/calendar_controller"
@@ -21,4 +21,5 @@ import TabsController from "controllers/tabs_controller"
 application.register("tabs", TabsController)
 import FlashController from "controllers/flash_controller"
 application.register("flash", FlashController)
-eagerLoadControllersFrom("controllers", application)
+// Les autres contrôleurs ne sont chargés que sur les pages qui les utilisent.
+lazyLoadControllersFrom("controllers", application)
