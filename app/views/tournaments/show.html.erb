@@ -1,10 +1,13 @@
 <% content_for :page_title, @tournament.title %>
+<% images = @tournament.ordered_images %>
 
-<div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8">
+<div class="max-w-5xl mx-auto">
+  <%= render BackLinkComponent.new(href: tournaments_path, label: "Retour aux tournois") %>
+</div>
+<div class="<%= images.any? ? "max-w-5xl lg:grid-cols-2" : "max-w-2xl" %> mx-auto mt-2 grid grid-cols-1 gap-8">
   <%# Images : carrousel qui défile au doigt %>
-  <div>
-    <% images = @tournament.ordered_images %>
-    <% if images.any? %>
+  <% if images.any? %>
+    <div>
       <div class="flex overflow-x-auto snap-x snap-mandatory gap-3 rounded-none">
         <% images.each do |image| %>
           <%= image_tag image, alt: @tournament.title, class: "snap-center shrink-0 w-full object-contain bg-gray-900 rounded-none" %>
@@ -13,18 +16,11 @@
       <% if images.size > 1 %>
         <p class="mt-2 text-xs text-gray-500 text-center"><%= images.size %> images · fais défiler</p>
       <% end %>
-    <% else %>
-      <div class="aspect-[4/5] bg-gray-900 rounded-none flex items-center justify-center">
-        <%= lucide_icon("trophy", class: "w-16 h-16 text-gray-600") %>
-      </div>
-    <% end %>
-  </div>
+    </div>
+  <% end %>
 
   <div class="space-y-6">
-    <div>
-      <%= render BadgeComponent.new(label: @tournament.level_label, variant: :type_tournament, size: :md) %>
-      <h1 class="mt-3 font-anton text-3xl uppercase tracking-tight text-gray-900"><%= @tournament.title %></h1>
-    </div>
+    <%= render BadgeComponent.new(label: @tournament.level_label, variant: :type_tournament, size: :md) %>
 
     <dl class="space-y-3 text-gray-900">
       <div class="flex items-center gap-3">
