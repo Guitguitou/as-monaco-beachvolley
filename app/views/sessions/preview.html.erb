@@ -21,7 +21,7 @@
       <% confirmed = @session.registrations.confirmed.includes(:user).to_a %>
       <% if confirmed.any? || @session.max_players.present? %>
         <div class="flex items-center justify-between gap-3">
-          <div class="flex -space-x-2">
+          <div class="flex -space-x-1">
             <% confirmed.first(5).each do |registration| %>
               <%= render AvatarComponent.new(user: registration.user, size: :xs, variant: :light, ring: true) %>
             <% end %>

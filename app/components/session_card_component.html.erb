@@ -34,7 +34,7 @@
     <%# Qui vient : premier critère de décision d'un joueur %>
     <div class="mt-4 flex items-center gap-3 min-h-[2.25rem]">
       <% if confirmed_participants.any? %>
-        <div class="flex -space-x-2">
+        <div class="flex -space-x-1">
           <% confirmed_participants.first(SessionCardComponent::MAX_AVATARS).each do |participant| %>
             <%= render AvatarComponent.new(user: participant, size: :xs, variant: :light, ring: true) %>
           <% end %>

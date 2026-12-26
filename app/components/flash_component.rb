@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
-# Affiche les messages flash sous forme de toasts ancrés en haut de l'écran.
+# Affiche les messages flash sous forme de toasts : en bas sur mobile, pour ne
+# pas couvrir le titre de la page, en haut à partir de la tablette.
 #
 # Rendu une seule fois par layout, au-dessus du contenu :
 #

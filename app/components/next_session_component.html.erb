@@ -10,7 +10,7 @@
       <span class="club-cover-link">Voir ma séance <%= lucide_icon("arrow-right", size: 18) %></span>
       <div class="flex items-center gap-3">
         <% if teammates.any? %>
-          <div class="flex -space-x-2">
+          <div class="flex -space-x-1">
             <% teammates.first(NextSessionComponent::MAX_AVATARS).each do |teammate| %>
               <%= render AvatarComponent.new(user: teammate, size: :xs, variant: :dark, ring: true) %>
             <% end %>
