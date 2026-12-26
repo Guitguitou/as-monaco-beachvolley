@@ -28,9 +28,10 @@ RSpec.describe "Annonces views smoke", type: :request do
     annonce = create(:annonce, user: user, min_players: 1,
                      slots: [build(:annonce_slot, start_at: start_at, end_at: start_at + 2.hours)])
     create(:annonce_availability, annonce_slot: annonce.slots.first, user: create(:user))
+    terrain = create(:terrain)
     get confirm_annonce_path(annonce)
     expect(response).to have_http_status(:ok)
-    expect(response.body).to include("Terrain")
+    expect(response.parsed_body.css("select[name=terrain] option").map(&:text)).to include(terrain.name)
   end
 
   it "renders show with WhatsApp button when confirmed" do

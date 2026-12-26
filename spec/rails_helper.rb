@@ -113,6 +113,9 @@ RSpec.configure do |config|
   end
 
   config.after(type: :system) do
+    # Chrome 159 refuse le nettoyage CDP avec origine "*" de Capybara 3.40.
+    # Chaque scénario démarre ainsi avec un profil vierge.
+    page.driver.quit
     Warden.test_reset!
   end
 
@@ -129,5 +132,4 @@ end
 
 # Increase Capybara wait time for JS to settle a bit
 Capybara.default_max_wait_time = 5
-Capybara.app_host = 'http://test.host'
-Capybara.server_host = 'test.host'
+Capybara.server_host = '127.0.0.1'
