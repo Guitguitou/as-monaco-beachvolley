@@ -1,55 +1,58 @@
 <% content_for :hero do %>
-  <%= render HeroComponent.new(
-        title: "Boutique",
-        subtitle: "Tes crédits, ta licence, tes packs d'entraînement et l'équipement du club",
-        variant: :white,
-        flush_title: true,
-        title_font: :anton
-      ) do |hero| %>
-    <% hero.with_eyebrow do %>
-      <%= render BadgeComponent.new(label: "Crédits & Équipements", variant: :neutral, size: :sm) %>
-    <% end %>
-    <% hero.with_actions do %>
-      <% if current_user&.compte_actif? %>
-        <div class="w-full lg:w-auto flex justify-start">
-          <div class="w-[170px] rounded-none border border-gray-200 bg-gray-50 px-3 py-3 text-gray-900">
-            <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-gray-500 text-center leading-none">Tes crédits</p>
-            <div class="mt-1.5 flex items-center justify-center gap-2.5">
-              <div class="min-w-0">
-                <span class="text-[46px] font-anton leading-[0.95] tabular-nums"><%= number_with_delimiter(@current_balance, delimiter: " ") %></span>
-              </div>
-            </div>
+  <section class="club-hero bg-gray-900 text-white">
+    <div class="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
+      <% if @resume_session %>
+        <%= link_to session_path(@resume_session, sessions_index_return_params), class: "inline-flex min-h-11 items-center gap-2 text-sm font-semibold hover:underline" do %>
+          <%= lucide_icon("arrow-left", size: 16) %> Retour à la séance
+        <% end %>
+        <p class="mt-2 text-sm text-gray-200"><%= @resume_session.title.presence || @resume_session.display_name %> · <%= l(@resume_session.start_at, format: "%d/%m à %H h %M") %></p>
+        <h1 class="my-2 text-2xl font-bold sm:text-3xl"><%= @missing.positive? ? "Il te manque #{credits_label(@missing)}" : "Ton solde est suffisant" %></h1>
+        <p class="text-sm text-gray-200">Solde actuel · <%= pluralize(@current_balance, "crédit", "crédits") %></p>
+        <p class="mt-4 max-w-xl border-l-4 border-brand pl-3 text-sm">L’achat ne réserve pas de place. Confirme ton inscription sur la fiche après paiement.</p>
+      <% else %>
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h1 class="font-anton text-3xl uppercase sm:text-4xl">Boutique</h1>
+            <p class="mt-2 text-sm text-gray-200"><%= current_user&.compte_actif? ? "Crédits, stages et équipements du club" : "Licences, stages et offres disponibles" %></p>
           </div>
+          <% if current_user&.compte_actif? %>
+            <div class="border-l-4 border-brand pl-4">
+              <p class="text-xs font-bold uppercase tracking-widest">Tes crédits</p>
+              <p class="mt-1 font-anton text-3xl tabular-nums"><%= number_with_delimiter(@current_balance, delimiter: " ") %></p>
+            </div>
+          <% end %>
         </div>
       <% end %>
-    <% end %>
-  <% end %>
+    </div>
+  </section>
 <% end %>
 
+<div class="mx-auto max-w-6xl">
 <%= render DossierPendingComponent.new(user: current_user) %>
 
 <!-- Notice pour les licences non payées -->
 <% if @show_activation_notice %>
-  <div class="mb-6 border-l-4 border-blue-500 bg-blue-50 p-4 rounded-none">
+  <div class="mb-6 border-l-4 border-brand bg-white p-4 rounded-none">
     <div class="flex items-start">
       <div class="flex-shrink-0">
-        <%= lucide_icon("info", size: 20, class: "text-blue-600") %>
+        <%= lucide_icon("info", size: 20, class: "text-brand") %>
       </div>
       <div class="ml-3">
-        <h3 class="text-sm font-medium text-blue-900">Bienvenue ! 👋</h3>
-        <div class="mt-2 text-sm text-blue-800">
-          <p>
-            Ton compte n'est pas encore actif : tu peux acheter ta licence, t'inscrire aux stages
-            et commander de l'équipement, mais pas encore t'inscrire aux entraînements.
-          </p>
-          <p class="mt-2 font-medium">Prends ta licence ci-dessous : ton compte sera actif dès que le Staff aura validé ton dossier.</p>
+        <h3 class="text-sm font-medium text-gray-900">Activer mon compte</h3>
+        <div class="mt-2 text-sm text-gray-700">
+          <p>Pour réserver un entraînement ou accéder aux commandes groupées, il faut une licence et un dossier validé par le club.</p>
+          <% if @licence_packs.any? %>
+            <p class="mt-2 font-medium">Prends ta licence ci-dessous. Le club validera ensuite ton dossier.</p>
+          <% else %>
+            <p class="mt-2">Les licences ne sont pas en vente actuellement. <%= mail_to "asm.beachvolley@gmail.com", "Contacter le club", class: "underline" %></p>
+          <% end %>
         </div>
       </div>
     </div>
   </div>
 <% end %>
 
-<% if (shop_campaign = Shop::Campaign.for_member(current_user)) %>
+<% if !@resume_session && (shop_campaign = Shop::Campaign.for_member(current_user)) %>
   <%= link_to shop_products_path, class: "mb-6 flex items-center justify-between gap-4 border border-gray-900 bg-white p-4 rounded-none hover:bg-gray-50" do %>
     <span class="flex items-center gap-3">
       <%= lucide_icon("shirt", size: 24, class: "text-brand shrink-0") %>
@@ -63,17 +66,16 @@
 <% end %>
 
 <div data-controller="tabs">
-  <div class="mb-8 border-b border-gray-200">
+  <% categories = [
+    ["credits", "Crédits", @credits_packs],
+    ["licence", "Licence", @licence_packs],
+    ["stage", "Stages", @stage_packs],
+    ["tournament", "Tournois", @inscription_tournoi_packs.to_a],
+    ["equipment", "Équipements", @equipements_packs.to_a]
+  ].reject { |_, _, packs| packs.blank? } %>
+  <div class="<%= categories.size < 2 ? 'hidden' : 'mb-6 border-b border-gray-200' %>">
     <nav class="flex flex-wrap gap-6" aria-label="Catégories boutique">
-      <% categories = [
-        ["credits", "Crédits", @credits_packs],
-        ["licence", "Licence", @licence_packs],
-        ["stage", "Stages", @stage_packs],
-        ["tournament", "Tournois", @inscription_tournoi_packs.to_a],
-        ["equipment", "Équipements", @equipements_packs.to_a]
-      ] %>
-      <% categories.each_with_index do |(key, label, packs), index| %>
-        <% next if packs.blank? %>
+      <% categories.each_with_index do |(key, label, _), index| %>
         <button
           type="button"
           data-tabs-target="tab"
@@ -90,14 +92,17 @@
 <%# Packs de crédits %>
 <% if @credits_packs.any? %>
   <div data-tabs-target="panel" data-panel="credits" class="mb-12">
-    <h2 class="text-xl font-bold text-gray-900 mb-6 flex items-center gap-2">
+    <h2 class="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
       <%= lucide_icon("coins", size: 24, class: "text-brand") %>
       Packs de crédits
     </h2>
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <% purchase_context = @resume_session ? sessions_index_return_params.merge(resume_session: @resume_session.id) : {} %>
       <% @credits_packs.each do |pack| %>
         <%= render CardComponent.new(padding: :none, class_name: "overflow-hidden flex flex-col") do %>
-          <%# Header épuré %>
+          <% if pack == @suggestion %>
+            <p class="bg-gray-900 p-3 text-sm font-semibold text-white">Plus petit pack suffisant · Solde après inscription : <%= pluralize(pack.credits - @missing, "crédit", "crédits") %></p>
+          <% end %>
           <div class="p-4 border-b border-gray-100">
             <div class="flex items-start justify-between mb-3">
               <div>
@@ -108,13 +113,9 @@
               </div>
               <%= lucide_icon("coins", size: 24, class: "text-gray-400") %>
             </div>
-            <div class="flex items-baseline gap-1">
-              <span class="text-2xl font-bold text-gray-900"><%= pack.amount_eur.to_i %></span>
-              <span class="text-lg text-gray-600">€</span>
-              <% if pack.amount_eur != pack.amount_eur.to_i %>
-                <span class="text-sm text-gray-500"><%= sprintf("%.2f", pack.amount_eur).split('.')[1] %></span>
-              <% end %>
-            </div>
+            <p class="text-2xl font-bold tabular-nums text-gray-900">
+              <%= number_to_currency(pack.amount_eur, unit: "€", format: "%n %u", separator: ",", precision: pack.amount_cents % 100 == 0 ? 0 : 2) %>
+            </p>
           </div>
 
           <%# Content %>
@@ -135,7 +136,7 @@
             </div>
 
             <%# Bouton d'achat %>
-            <%= render ButtonComponent.new(href: buy_pack_path(pack), method: :post, data: { turbo: false }, full_width: true, class: "mt-auto") do %>
+            <%= render ButtonComponent.new(href: buy_pack_path(pack, purchase_context), method: :post, data: { turbo: false }, full_width: true, class: "mt-auto") do %>
               <%= lucide_icon("shopping-cart", size: 16) %>
               Acheter
             <% end %>
@@ -150,7 +151,7 @@
 <% if @stage_packs.any? %>
   <div data-tabs-target="panel" data-panel="stage" class="mb-12 hidden">
     <h2 class="text-xl font-bold text-gray-900 mb-6 flex items-center gap-2">
-      <%= lucide_icon("calendar", size: 24, class: "text-blue-600") %>
+      <%= lucide_icon("calendar", size: 24, class: "text-brand") %>
       Stages disponibles
     </h2>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -225,7 +226,6 @@
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
       <% @licence_packs.each do |pack| %>
         <%= render CardComponent.new(padding: :none, class_name: "overflow-hidden flex flex-col") do %>
-          <%# Header épuré %>
           <div class="p-4 border-b border-gray-100">
             <div class="flex items-start justify-between mb-3">
               <div>
@@ -372,4 +372,6 @@
     </div>
   <% end %>
 <% end %>
+</div>
+
 </div>

@@ -36,6 +36,12 @@ class CheckoutController < ApplicationController
     @credit_purchase = CreditPurchase.find_signed!(params[:id], purpose: SIGNED_ID_PURPOSE)
     return redirect_to(*ShopCheckoutReturn.new(@credit_purchase, routes: self).destination) if @credit_purchase.shop_order
 
+    context = session[:reservation_return]&.with_indifferent_access
+    if context && context[:purchase_id] == @credit_purchase.id && current_user == @credit_purchase.user && can?(:read, Session)
+      match = Session.held.upcoming.find_by(id: context[:session_id])
+      @reservation_path = session_path(match, context[:filters]) if match
+    end
+
     render STATUS_TEMPLATES.fetch(@credit_purchase.status, :pending)
   rescue ActiveSupport::MessageVerifier::InvalidSignature, ActiveRecord::RecordNotFound
     redirect_to packs_path, alert: "Ce récapitulatif de paiement n'est plus valable."

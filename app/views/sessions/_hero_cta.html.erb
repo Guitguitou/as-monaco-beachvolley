@@ -61,7 +61,7 @@
       <%= lucide_icon("lock", class: "size-5 shrink-0", aria: { hidden: true }) %>
       <span>Il te manque <%= credits_label(cta.missing_credits) %></span>
     </div>
-    <%= link_to packs_path, class: "#{primary} mt-2" do %>
+    <%= link_to packs_path(calendar_ctx.merge(resume_session: session.id)), class: "#{primary} mt-2" do %>
       <%= lucide_icon("shopping-cart", class: "size-5", aria: { hidden: true }) %>
       <span>Acheter des crédits</span>
     <% end %>

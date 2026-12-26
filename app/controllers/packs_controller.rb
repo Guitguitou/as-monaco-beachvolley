@@ -11,6 +11,14 @@ class PacksController < ApplicationController
     # Bienvenue tant que la licence n'est pas payée ; ensuite DossierPendingComponent prend le relais.
     @show_activation_notice = user_signed_in? && !current_user.licence_payee?
     @current_balance = current_user&.balance&.amount || 0
+    @resume_session = resume_session
+    return unless @resume_session
+
+    @missing = Sessions::CtaState.new(session: @resume_session, user: current_user).missing_credits
+    return unless @missing.positive?
+
+    @suggestion = @credits_packs.select { |pack| pack.credits >= @missing }.min_by { |pack| [ pack.credits, pack.amount_cents ] }
+    @credits_packs.unshift(@credits_packs.delete(@suggestion)) if @suggestion
   end
 
   def buy
@@ -35,6 +43,12 @@ class PacksController < ApplicationController
 
     # Page de transition aux couleurs du club, qui poste vers Sherlock's.
     @credit_purchase, @payment_request = CreditPurchases::Start.new(user: buyer, pack: @pack).call
+    if @pack.pack_type_credits? && (match = resume_session)
+      # Le POST bancaire est externe. La session sera relue sur le GET du reçu.
+      session[:reservation_return] = {
+        purchase_id: @credit_purchase.id, session_id: match.id, filters: Sessions::ReturnParams.from(params)
+      }
+    end
     render :redirect
   rescue StandardError => e
     Rails.logger.error("Payment creation failed: #{e.message}")
@@ -43,6 +57,12 @@ class PacksController < ApplicationController
 
   # CanCanCan gère les permissions via app/models/ability.rb
   private
+
+  def resume_session
+    return unless can?(:read, Session) && params[:resume_session].to_s.match?(/\A[0-9]+\z/)
+
+    Session.held.upcoming.find_by(id: params[:resume_session])
+  end
 
   def ensure_guest_user!
     if params[:guest].blank?

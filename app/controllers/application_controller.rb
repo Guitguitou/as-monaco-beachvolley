@@ -28,15 +28,13 @@ class ApplicationController < ActionController::Base
     stored = stored_location_for(resource)
     return stored if stored&.start_with?("/oauth/")
 
-    # Redirect non-activated users to packs
-    if Users::ActivationGate.restricted?(resource)
-      packs_path
-    else
-      # « Mon terrain » : sa prochaine session et les sessions ouvertes pour lui.
-      # On atterrissait auparavant sur les classements, qui ne disent pas au
-      # joueur quand il joue.
-      home_path
-    end
+    return packs_path if Users::ActivationGate.restricted?(resource)
+    return admin_root_path if resource.financial_manager? && !resource.admin?
+
+    # Reprendre uniquement les écrans de consultation du club.
+    return stored if stored&.match?(%r{\A/(sessions|annonces|stages|tournois|me/sessions|equipements|profile|performances)(/\d+)?(\?|\z)})
+
+    home_path
   end
 
   def configure_permitted_parameters
@@ -59,7 +57,7 @@ class ApplicationController < ActionController::Base
     alert = if current_user.licence_payee?
       "Ton dossier n'est pas encore complet : le club doit le valider avant que tu puisses t'inscrire aux sessions."
     else
-      "Ton compte n'est pas encore activé. Prends une licence ou un pack stage pour accéder à tout."
+      "Ton compte n'est pas encore activé. Le club doit valider ta licence et ton dossier avant les entraînements."
     end
     redirect_to packs_path, alert:
   end
