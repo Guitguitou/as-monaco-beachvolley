@@ -68,11 +68,14 @@ module Sessions
       @weekly ||= WeeklyNotice.new(session: session, rank: @weekly_rank, registration: registration)
     end
 
-    def not_enough_credits?
-      return false if session.coaching_prive?
-      return false if registered? || waitlisted?
+    def missing_credits
+      return 0 if session.coaching_prive? || registered?
 
-      balance < session.price.to_i
+      [ session.price.to_i - balance, 0 ].max
+    end
+
+    def not_enough_credits?
+      !waitlisted? && missing_credits.positive?
     end
 
     def open_state

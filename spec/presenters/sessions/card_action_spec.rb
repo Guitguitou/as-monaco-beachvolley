@@ -14,6 +14,10 @@ RSpec.describe Sessions::CardAction do
     expect([ action(full: true).name, action(full: true).label ]).to eq([ :waitlist, "Rejoindre la liste d'attente" ])
   end
 
+  it "keeps the waitlist open without credits, since nothing is debited yet" do
+    expect(action(full: true, not_enough_credits: true).name).to eq(:waitlist)
+  end
+
   it "offers to leave for a player already in" do
     expect(action(registered: true).name).to eq(:unregister)
     expect(action(waitlisted: true).label).to eq("Quitter la liste d'attente")

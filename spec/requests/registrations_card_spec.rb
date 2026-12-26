@@ -47,6 +47,19 @@ RSpec.describe "Registrations depuis une carte", type: :request do
     end
   end
 
+  it "prévient un joueur en liste d'attente dont le solde ne suffit pas" do
+    session_record.update!(max_players: 1)
+    create(:registration, user: create(:user, level: level), session: session_record, status: :confirmed)
+    poor = create(:user, level: level, activated_at: Time.current)
+    sign_in poor, scope: :user
+
+    post session_registrations_path(session_record), params: { from: "card", waitlist: true }, as: :turbo_stream
+
+    expect(response.body).to include("la place passera au joueur suivant", "resume_session=#{session_record.id}")
+    get session_path(session_record)
+    expect(response.body).to include("la place passera au joueur suivant")
+  end
+
   describe "DELETE avec from=card" do
     before { post session_registrations_path(session_record), params: { from: "card" }, as: :turbo_stream }
 
