@@ -80,8 +80,9 @@
 
         <% if stats.last_session_at.present? %>
           <%= render StatTileComponent.new(
-                value: l(stats.last_session_at.to_date, format: :default),
+                value: l(stats.last_session_at.to_date, format: "%-d %b"),
                 label: "Dernière session",
+                hint: stats.last_session_at.year,
                 icon: "history"
               ) %>
         <% end %>
