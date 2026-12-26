@@ -56,7 +56,7 @@ RSpec.describe Terrain, type: :model do
       create(:session, terrain: terrain)
 
       expect(terrain.destroy).to be(false)
-      expect(terrain.errors[:base].join).to include("archivez-le")
+      expect(terrain.errors[:base].join).to include("archive-le")
     end
 
     it "refuse de supprimer un terrain qui a des fermetures" do

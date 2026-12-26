@@ -78,7 +78,7 @@ RSpec.describe "Admin::Terrains", type: :request do
     expect(response.body).to include("a un historique : archive-le")
 
     expect { delete admin_terrain_path(second) }.not_to change(Terrain, :count)
-    expect(flash[:alert]).to include("archivez-le")
+    expect(flash[:alert]).to include("archive-le")
   end
 
   it "refuse un joueur" do

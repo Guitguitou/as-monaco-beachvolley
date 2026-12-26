@@ -70,7 +70,7 @@ class Terrain < ApplicationRecord
   def prevent_destroy_with_history
     return unless history?
 
-    errors.add(:base, "Ce terrain a un historique : archivez-le plutôt que de le supprimer")
+    errors.add(:base, "Ce terrain a un historique : archive-le plutôt que de le supprimer")
     throw :abort
   end
 end

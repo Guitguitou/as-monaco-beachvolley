@@ -1,4 +1,4 @@
-<%# locals: stage: — carte de la liste des stages, à venir ou passés. %>
+<%# locals: stage: carte de la liste des stages, à venir ou passés. %>
 <%= render CardComponent.new(padding: :none, class_name: "overflow-hidden flex flex-col #{"opacity-75" unless stage.current_or_upcoming?}") do %>
   <%# Image du stage %>
   <% if stage.image.attached? %>
