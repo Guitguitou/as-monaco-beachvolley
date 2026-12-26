@@ -8,6 +8,17 @@
 
 <%= render DataTableComponent.new(definition: @table, state: @state, pagination: @page, url: admin_sessions_path,
                                   empty_message: "Aucune séance.") do |table| %>
+  <% table.with_mobile_list do %>
+    <% @page.records.each do |session| %>
+      <%= render MobileRowComponent.new(
+            href: admin_session_path(session), title: session.title.presence || "(Sans titre)",
+            subtitle: [ l(session.start_at, format: "%a %-d %b · %H:%M"), session.terrain&.name, session.user&.full_name ].compact.join(" · "),
+            meta: [ Sessions::SessionType.for(session.session_type).label,
+                    "#{[ @confirmed_counts[session.id].to_i, session.max_players ].compact.join("/")} inscrits",
+                    ("Annulée" if session.cancelled?) ]
+          ) %>
+    <% end %>
+  <% end %>
   <% @page.records.each do |session| %>
     <% session_type = Sessions::SessionType.for(session.session_type) %>
     <% table.with_row do |row| %>
@@ -28,7 +39,7 @@
           <%= lucide_icon("edit", size: 16) %><span class="sr-only">Modifier</span>
         <% end %>
         <%= link_to admin_session_path(session),
-              data: { turbo_method: :delete, turbo_frame: "_top", turbo_confirm: "Êtes-vous sûr de vouloir supprimer cette séance ?" },
+              data: { turbo_method: :delete, turbo_frame: "_top", turbo_confirm: "Supprimer cette séance ?" },
               class: "inline-flex text-gray-600 hover:text-red-600" do %>
           <%= lucide_icon("trash", size: 16) %><span class="sr-only">Supprimer</span>
         <% end %>
