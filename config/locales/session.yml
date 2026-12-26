@@ -23,22 +23,8 @@ fr:
       models:
         session:
           attributes:
-            title:
-              blank: "Le titre est obligatoire"
-            description:
-              blank: "La description est obligatoire"
-            start_at:
-              blank: "La date de début est obligatoire"
             end_at:
-              blank: "La date de fin est obligatoire"
               must_be_after_start: "doit être après la date de début"
-            session_type:
-              blank: "Le type de session est obligatoire"
-            user_id:
-              blank: "L'organisateur est obligatoire"
-            terrain:
-              blank: "Le terrain est obligatoire"
-              required: "Le terrain est obligatoire"
             registrations:
               too_many_participants: "le nombre de participants ne peut pas dépasser %{max_players}"
               duplicate_participant: "ne peut participer qu'une seule fois à une session"

@@ -11,15 +11,6 @@ fr:
         user: "Utilisateur"
         created_at: "Date de création"
         updated_at: "Date de mise à jour"
-    errors:
-      models:
-        balance:
-          attributes:
-            user_id:
-              blank: "L'utilisateur est obligatoire"
-            amount:
-              blank: "Le montant est obligatoire"
-              not_a_number: "Le montant doit être un nombre"
   balances:
     messages:
       created: "Solde créé avec succès"

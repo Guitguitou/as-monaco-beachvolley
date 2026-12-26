@@ -13,17 +13,6 @@ fr:
         session_levels: "Niveaux de session"
         sessions: "Sessions"
         display_name: "Nom d'affichage"
-    errors:
-      models:
-        level:
-          attributes:
-            name:
-              blank: "Le nom est obligatoire"
-            gender:
-              blank: "Le genre est obligatoire"
-              inclusion: "Le genre doit être male, female ou mixed"
-            color:
-              blank: "La couleur est obligatoire"
   levels:
     genders:
       male: "Masculin"

@@ -15,10 +15,6 @@ fr:
       models:
         registration:
           attributes:
-            user_id:
-              blank: "L'utilisateur est obligatoire"
-            session_id:
-              blank: "La session est obligatoire"
             base:
               coaching_private_closed: "Les coachings privés ne sont pas ouverts à l'inscription"
               wrong_level: "Ce n'est pas ton niveau d'entrainement"

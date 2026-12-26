@@ -47,10 +47,10 @@ fr:
   errors:
     messages:
       not_saved:
-        one: "1 erreur a empêché l'enregistrement de ce(tte) %{resource} :"
-        other: "%{count} erreurs ont empêché l'enregistrement de ce(tte) %{resource} :"
+        one: "1 erreur a empêché l'enregistrement (%{resource}) :"
+        other: "%{count} erreurs ont empêché l'enregistrement (%{resource}) :"
 
   activerecord:
     errors:
       messages:
-        record_invalid: "Validation échouée: %{errors}"
+        record_invalid: "Validation échouée : %{errors}"
