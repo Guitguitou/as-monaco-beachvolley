@@ -20,6 +20,19 @@ RSpec.describe "Navigation mobile", type: :system, js: true do
   end
 end
 
+RSpec.describe "Rayons de la boutique", type: :system, js: true do
+  it "garde le rayon dans l'adresse et se parcourt au clavier" do
+    login_as create(:user), scope: :user
+    create(:pack)
+    create(:pack, :licence)
+    visit packs_path(rayon: "licence")
+    expect(page).to have_css('[role="tab"][aria-selected="true"]', text: /licence/i)
+    find('[role="tab"][aria-selected="true"]').send_keys(:left)
+    expect(page).to have_css('[role="tab"][aria-selected="true"]:focus', text: /crédits/i)
+    expect(page).to have_current_path(packs_path(rayon: "credits"))
+  end
+end
+
 RSpec.describe "Navigation du staff", type: :system, js: true do
   it "propose le menu compact sur tablette et la gestion sur ordinateur" do
     login_as create(:user, :admin, :coach), scope: :user
@@ -28,7 +41,7 @@ RSpec.describe "Navigation du staff", type: :system, js: true do
     expect(page).to have_css('button[aria-label="Ouvrir le menu"]', text: "Menu")
     page.current_window.resize_to(1440, 900)
     find("summary", text: "Gestion").click
-    expect(page).to have_link("Espace entraîneur")
+    expect(page).to have_link("Espace coach")
     click_link "Admin"
     expect(page).to have_current_path(admin_root_path)
   end
