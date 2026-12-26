@@ -37,13 +37,7 @@
               </div>
               <%= lucide_icon("star", size: 32, class: "text-yellow-500") %>
             </div>
-            <div class="flex items-baseline gap-1">
-              <span class="text-3xl font-bold text-gray-900"><%= @next_stage.price.to_i %></span>
-              <span class="text-xl text-gray-600">€</span>
-              <% if @next_stage.price != @next_stage.price.to_i %>
-                <span class="text-lg text-gray-500"><%= sprintf("%.2f", @next_stage.price).split('.')[1] %></span>
-              <% end %>
-            </div>
+            <p class="text-3xl font-bold text-gray-900"><%= number_to_currency(@next_stage.display_price, strip_insignificant_zeros: true) %></p>
           </div>
 
           <%# Content %>
@@ -98,74 +92,7 @@
           Autres stages à venir
         </h2>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <% @other_upcoming_stages.each do |stage| %>
-            <%= render CardComponent.new(padding: :none, class_name: "overflow-hidden flex flex-col") do %>
-              <%# Image du stage %>
-              <% if stage.image.attached? %>
-                <div class="h-48 overflow-hidden">
-                  <%= image_tag stage.image, 
-                        class: "w-full h-full object-cover hover:scale-105 transition-transform duration-300",
-                        alt: stage.title %>
-                </div>
-              <% else %>
-                <div class="h-48 club-poster flex items-center justify-center" style="--courts: url('<%= asset_path("beach-volley-monaco.webp") %>')">
-                  <%= lucide_icon("calendar", size: 48, class: "text-white") %>
-                </div>
-              <% end %>
-
-              <%# Header épuré %>
-              <div class="p-4 border-b border-gray-100">
-                <div class="flex items-start justify-between mb-3">
-                  <div class="flex-1">
-                    <h3 class="text-lg font-semibold text-gray-900">
-                      <%= link_to stage.title, stage_path(stage), class: "hover:text-brand transition-colors" %>
-                    </h3>
-                    <% if stage.description.present? %>
-                      <p class="text-sm text-gray-600 mt-1"><%= stage.description %></p>
-                    <% end %>
-                  </div>
-                  <%= lucide_icon("calendar", size: 24, class: "text-gray-500") %>
-                </div>
-                <div class="flex items-baseline gap-1">
-                  <span class="club-display text-gray-900"><%= stage.price.to_i %></span>
-                  <span class="text-lg text-gray-600">€</span>
-                  <% if stage.price != stage.price.to_i %>
-                    <span class="text-sm text-gray-500"><%= sprintf("%.2f", stage.price).split('.')[1] %></span>
-                  <% end %>
-                </div>
-              </div>
-
-              <%# Content %>
-              <div class="flex-1 p-4 flex flex-col">
-                <%# Dates du stage %>
-                <%= render DetailRowComponent.new(icon: "calendar-days", label: "Dates") do %>
-                  <%= stage.starts_on.strftime("%d/%m") %> - <%= stage.ends_on.strftime("%d/%m") %>
-                <% end %>
-
-                <%# Coachs %>
-                <% if stage.main_coach || stage.assistant_coach %>
-                  <%= render DetailRowComponent.new(icon: "users", label: "Coachs") do %>
-                    <%= [stage.main_coach&.full_name, stage.assistant_coach&.full_name].compact.join(" / ") %>
-                  <% end %>
-                <% end %>
-
-                <%# Durée du stage %>
-                <div class="flex items-center gap-2 text-xs text-gray-500 mb-4">
-                  <%= lucide_icon("clock", size: 14, class: "text-gray-500") %>
-                  <span><%= (stage.ends_on - stage.starts_on + 1).to_i %> jour(s)</span>
-                </div>
-
-                <%# Boutons d'action %>
-                <div class="flex flex-col gap-2 mt-auto">
-                  <%= link_to stage_path(stage),
-                        class: "w-full inline-flex items-center justify-center gap-2 rounded-none bg-gray-100 px-4 py-2 text-sm font-semibold text-gray-700 shadow-sm hover:bg-gray-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-500 transition-all" do %>
-                    <%= lucide_icon("info", size: 16) %>
-                    Voir les détails
-                  <% end %>
-                </div>
-              </div>
-            <% end %>
-          <% end %>
+          <%= render partial: "stages/card", collection: @other_upcoming_stages, as: :stage %>
         </div>
       </div>
     <% end %>
@@ -178,74 +105,7 @@
           Stages passés
         </h2>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <% @past_stages.each do |stage| %>
-            <%= render CardComponent.new(padding: :none, class_name: "overflow-hidden flex flex-col opacity-75") do %>
-              <%# Image du stage %>
-              <% if stage.image.attached? %>
-                <div class="h-48 overflow-hidden">
-                  <%= image_tag stage.image, 
-                        class: "w-full h-full object-cover hover:scale-105 transition-transform duration-300 grayscale",
-                        alt: stage.title %>
-                </div>
-              <% else %>
-                <div class="h-48 club-poster flex items-center justify-center" style="--courts: url('<%= asset_path("beach-volley-monaco.webp") %>')">
-                  <%= lucide_icon("calendar", size: 48, class: "text-white") %>
-                </div>
-              <% end %>
-
-              <%# Header épuré %>
-              <div class="p-4 border-b border-gray-100">
-                <div class="flex items-start justify-between mb-3">
-                  <div class="flex-1">
-                    <h3 class="text-lg font-semibold text-gray-900">
-                      <%= link_to stage.title, stage_path(stage), class: "hover:text-brand transition-colors" %>
-                    </h3>
-                    <% if stage.description.present? %>
-                      <p class="text-sm text-gray-600 mt-1"><%= stage.description %></p>
-                    <% end %>
-                  </div>
-                  <%= lucide_icon("calendar", size: 24, class: "text-gray-500") %>
-                </div>
-                <div class="flex items-baseline gap-1">
-                  <span class="club-display text-gray-900"><%= stage.price.to_i %></span>
-                  <span class="text-lg text-gray-600">€</span>
-                  <% if stage.price != stage.price.to_i %>
-                    <span class="text-sm text-gray-500"><%= sprintf("%.2f", stage.price).split('.')[1] %></span>
-                  <% end %>
-                </div>
-              </div>
-
-              <%# Content %>
-              <div class="flex-1 p-4 flex flex-col">
-                <%# Dates du stage %>
-                <%= render DetailRowComponent.new(icon: "calendar-days", label: "Dates") do %>
-                  <%= stage.starts_on.strftime("%d/%m") %> - <%= stage.ends_on.strftime("%d/%m") %>
-                <% end %>
-
-                <%# Coachs %>
-                <% if stage.main_coach || stage.assistant_coach %>
-                  <%= render DetailRowComponent.new(icon: "users", label: "Coachs") do %>
-                    <%= [stage.main_coach&.full_name, stage.assistant_coach&.full_name].compact.join(" / ") %>
-                  <% end %>
-                <% end %>
-
-                <%# Durée du stage %>
-                <div class="flex items-center gap-2 text-xs text-gray-500 mb-4">
-                  <%= lucide_icon("clock", size: 14, class: "text-gray-500") %>
-                  <span><%= (stage.ends_on - stage.starts_on + 1).to_i %> jour(s)</span>
-                </div>
-
-                <%# Boutons d'action %>
-                <div class="flex flex-col gap-2 mt-auto">
-                  <%= link_to stage_path(stage),
-                        class: "w-full inline-flex items-center justify-center gap-2 rounded-none bg-gray-100 px-4 py-2 text-sm font-semibold text-gray-700 shadow-sm hover:bg-gray-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-500 transition-all" do %>
-                    <%= lucide_icon("info", size: 16) %>
-                    Voir les détails
-                  <% end %>
-                </div>
-              </div>
-            <% end %>
-          <% end %>
+          <%= render partial: "stages/card", collection: @past_stages, as: :stage %>
         </div>
       </div>
     <% end %>

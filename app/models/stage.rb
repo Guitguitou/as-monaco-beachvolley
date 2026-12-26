@@ -18,8 +18,8 @@ class Stage < ApplicationRecord
   # Scopes
   scope :ordered_for_players, -> do
     today = Date.current
-    upcoming_or_current = where("ends_on >= ?", today).order(:starts_on)
-    past = where("ends_on < ?", today).order(starts_on: :desc)
+    upcoming_or_current = includes(:packs).where("ends_on >= ?", today).order(:starts_on)
+    past = includes(:packs).where("ends_on < ?", today).order(starts_on: :desc)
     # Combine using to_a since AR union would reorder; we want custom ordering
     upcoming_or_current.to_a + past.to_a
   end
@@ -30,6 +30,12 @@ class Stage < ApplicationRecord
 
   def price
     (price_cents || 0) / 100.0
+  end
+
+  # Ce que le joueur paie vraiment : le pack d'inscription le moins cher, ou le
+  # prix de base tant qu'aucun pack n'est en vente.
+  def display_price
+    packs.select(&:active?).map(&:amount_eur).min || price
   end
 
   def price=(euros)
