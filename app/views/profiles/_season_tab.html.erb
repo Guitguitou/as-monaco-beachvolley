@@ -118,6 +118,11 @@
     <% end %>
   </section>
 
+  <%# Affiche à partager : dessinée dans le navigateur, rien n'est publié. %>
+  <% if stats.any_session? %>
+    <%= render PlayerPosterComponent.new(user: @user, stats: stats) %>
+  <% end %>
+
   <%# 4. Mon argent — crédits ET achats réels, ces derniers jamais montrés
       au joueur jusqu'ici. %>
   <section>
