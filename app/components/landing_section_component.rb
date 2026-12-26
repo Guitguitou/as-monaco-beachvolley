@@ -32,7 +32,7 @@ class LandingSectionComponent < ApplicationComponent
   end
 
   def section_classes
-    "py-16 sm:py-20 #{TONES.fetch(tone.to_sym)}"
+    "scroll-mt-16 py-16 sm:py-20 #{TONES.fetch(tone.to_sym)}"
   end
 
   def subtitle_classes

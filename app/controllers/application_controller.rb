@@ -23,6 +23,8 @@ class ApplicationController < ActionController::Base
     @terrains_count = Terrain.active.count
     @sessions_per_month = Session.held.in_current_month.count
 
+    @open_day = Sessions::PublicDay.new
+
     render layout: "home"
   end
 

@@ -49,7 +49,7 @@
             <%= link_to "Rejoindre le club", "#adherer", class: btn_primary %>
             <%= link_to "Déjà membre ? Se connecter", new_user_session_path, class: "inline-flex min-h-11 items-center font-semibold text-white underline underline-offset-4" %>
           <% end %>
-          <%= link_to "Voir les sessions", sessions_path, class: btn_outline_light %>
+          <%= link_to "Voir les sessions", (user_signed_in? || !@open_day.any? ? sessions_path : "#prochaines-sessions"), class: btn_outline_light %>
         </div>
       </div>
     </div>
@@ -70,6 +70,29 @@
       </div>
     </div>
   </section>
+
+  <% if @open_day.any? %>
+    <%= render LandingSectionComponent.new(id: "prochaines-sessions", eyebrow: "Sur le sable", title: @open_day.title) do %>
+      <ul class="border-t border-gray-900">
+        <% @open_day.slots.each do |slot| %>
+          <li class="grid grid-cols-[5rem_minmax(0,1fr)_auto] items-center gap-4 border-b border-gray-200 py-5 sm:grid-cols-[8rem_minmax(0,1fr)_auto]">
+            <p class="font-anton text-2xl sm:text-4xl"><%= l(slot.time, format: "%Hh%M") %></p>
+            <div class="min-w-0">
+              <p class="font-anton text-xl uppercase sm:text-2xl"><%= slot.label %></p>
+              <p class="flex flex-wrap items-center gap-2 text-sm text-gray-600">
+                <span class="h-3 w-3 <%= slot.terrain&.palette_color&.swatch_class %>" aria-hidden="true"></span>
+                <%= slot.terrain&.name %> · <%= slot.levels %>
+              </p>
+            </div>
+            <% if slot.spots %>
+              <p class="text-right text-sm font-semibold <%= slot.spots.zero? ? "text-gray-600" : "text-green-700" %>"><%= slot.spots.zero? ? "Complet" : fr_pluralize(slot.spots, "place") %></p>
+            <% end %>
+          </li>
+        <% end %>
+      </ul>
+      <p class="mt-6"><%= link_to(user_signed_in? ? "Ouvrir le calendrier" : "Se connecter pour réserver", sessions_path, class: btn_outline_dark) %></p>
+    <% end %>
+  <% end %>
 
   <%# ——— Comment jouer ——— %>
   <%= render LandingSectionComponent.new(eyebrow: "Fonctionnement", title: "Comment jouer ?",
