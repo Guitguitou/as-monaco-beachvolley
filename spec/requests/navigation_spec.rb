@@ -69,6 +69,25 @@ RSpec.describe "Repères du joueur", type: :request do
 end
 
 RSpec.describe "Accès au club", type: :request do
+  it "ne propose à un compte en attente aucun lien réservé aux comptes actifs" do
+    sign_in create(:user, activated_at: nil)
+    get profile_path(tab: "season")
+    expect(response).to have_http_status(:ok)
+    hrefs = response.parsed_body.css("a").map { |link| link["href"].to_s }
+    expect(hrefs.grep(%r{\A/(performances|me/sessions|sessions)})).to be_empty
+  end
+
+  it "reprend le panier après connexion" do
+    get shop_cart_path
+    post user_session_path, params: { user: { email: create(:user).email, password: "password123" } }
+    expect(response).to redirect_to(shop_cart_path)
+  end
+
+  it "ouvre l'app installée sur Mon terrain" do
+    get "/manifest.json"
+    expect(response.parsed_body["start_url"]).to eq(home_path)
+  end
+
   it "donne un accès direct à la connexion et ramène le visiteur à l'accueil" do
     get root_path
     expect(response.parsed_body.at_css('a[href="/users/sign_in"]')).to be_present

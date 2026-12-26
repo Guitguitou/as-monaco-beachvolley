@@ -1,3 +1,5 @@
+<%# Un compte en attente ne peut pas encore ouvrir les pages de sessions. %>
+<% player = can?(:read, Session) %>
 <div class="space-y-10">
 
   <%# 1. Ma licence — invisible jusqu'ici, alors qu'elle conditionne l'accès
@@ -25,7 +27,7 @@
     <%= render StatTileComponent.new(
           value: @tabs.upcoming_count,
           label: "Sessions à venir",
-          href: me_sessions_path,
+          href: (me_sessions_path if player),
           external: true,
           icon: "calendar-clock"
         ) %>
@@ -33,7 +35,7 @@
     <%= render StatTileComponent.new(
           value: @tabs.past_count,
           label: "Sessions jouées",
-          href: me_sessions_path,
+          href: (me_sessions_path if player),
           external: true,
           icon: "calendar-check"
         ) %>
@@ -51,10 +53,12 @@
           title: "Mes stats",
           subtitle: "Sur toutes tes sessions passées."
         ) do |header| %>
-      <% header.with_action do %>
-        <%= link_to "Classements", performances_path,
-                    data: { turbo_frame: "_top" },
-                    class: "text-sm font-semibold text-brand hover:underline shrink-0" %>
+      <% if player %>
+        <% header.with_action do %>
+          <%= link_to "Performances", performances_path,
+                      data: { turbo_frame: "_top" },
+                      class: "text-sm font-semibold text-brand hover:underline shrink-0" %>
+        <% end %>
       <% end %>
     <% end %>
 
@@ -103,9 +107,11 @@
               title: "Pas encore joué",
               description: "Tes stats apparaîtront après ta première session."
             ) do |empty| %>
-          <% empty.with_action do %>
-            <%= button("Voir les sessions ouvertes", variant: :primary, size: :medium,
-                       href: sessions_path(view: "grid"), data: { turbo_frame: "_top" }) %>
+          <% if player %>
+            <% empty.with_action do %>
+              <%= button("Voir les sessions ouvertes", variant: :primary, size: :medium,
+                         href: sessions_path(view: "grid"), data: { turbo_frame: "_top" }) %>
+            <% end %>
           <% end %>
         <% end %>
       </div>

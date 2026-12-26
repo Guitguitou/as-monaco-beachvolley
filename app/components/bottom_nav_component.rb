@@ -14,11 +14,11 @@ class BottomNavComponent < ApplicationComponent
     [ "Calendrier", :sessions_path, "calendar", %w[/sessions] ],
     [ "Annonces", :annonces_path, "megaphone", %w[/annonces] ],
     [ "Boutique", :packs_path, "credit-card", %w[/packs /equipements /checkout] ],
-    [ "Profil", :profile_path, "user", %w[/profile /me/sessions /users/edit] ]
+    [ "Profil", :profile_path, "user", %w[/profile /me/sessions /users/edit /performances] ]
   ].freeze
   # Un compte pas encore activé n'accède qu'à la boutique, aux stages et à son profil.
   GUEST_ITEMS = [
-    [ "Boutique", :packs_path, "credit-card", %w[/packs] ],
+    [ "Boutique", :packs_path, "credit-card", %w[/packs /checkout] ],
     [ "Stages", :stages_path, "flag", %w[/stages] ],
     [ "Profil", :profile_path, "user", %w[/profile /me/sessions /users/edit] ]
   ].freeze
