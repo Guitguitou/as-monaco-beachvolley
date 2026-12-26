@@ -77,9 +77,9 @@ module Home
     def agenda
       @agenda ||= user.registrations
         .joins(:session)
-        .where("sessions.start_at >= ?", Time.current)
+        .where("sessions.end_at >= ?", Time.current)
         .order("sessions.start_at ASC")
-        .includes(session: [ :levels, :user, { registrations: :user } ])
+        .includes(session: [ :levels, :user, :terrain, { registrations: :user } ])
         .limit(AGENDA_LIMIT)
         .to_a
     end

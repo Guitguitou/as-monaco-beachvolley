@@ -107,6 +107,11 @@ module ApplicationHelper
     PAGE_TITLES["#{controller_path}##{action_name}"]
   end
 
+  # Les terrains du Centre de Loisirs Albert II, dans l'application de cartes.
+  def club_map_url
+    "https://www.google.com/maps/search/?api=1&query=AS+Monaco+Beach-Volley+La+Turbie"
+  end
+
   # Titre de l'onglet : celui de la page, sinon son premier <h1>. Chaque page a
   # ainsi un titre distinct sans avoir à le déclarer.
   def document_title
