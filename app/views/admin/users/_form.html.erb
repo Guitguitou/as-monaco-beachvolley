@@ -99,7 +99,7 @@
   <div>
     <%= f.label :level_ids, "Niveaux", class: "block text-sm font-medium text-gray-900" %>
     <div class="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-2">
-      <%= f.collection_check_boxes :level_ids, Level.all, :id, :name do |b| %>
+      <%= f.collection_check_boxes :level_ids, Level.all, :id, :display_name do |b| %>
         <label class="flex items-center gap-2">
           <%= b.check_box(class: "h-4 w-4 text-brand border-gray-300 rounded-none focus:ring-brand") %>
           <span class="text-sm text-gray-700"><%= b.text %></span>
