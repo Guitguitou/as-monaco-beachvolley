@@ -77,11 +77,12 @@
       <% if weekly_notice %>
         <p class="mb-2 text-xs leading-snug text-orange-700"><%= weekly_notice %></p>
       <% end %>
-      <% if actionable? %>
-        <%= button_to action_path,
-                      method: action_method,
+      <% if destructive_action? %>
+        <%= render UnregisterDialogComponent.new(session: session, waitlisted: waitlisted?, path: unregister_path,
+                                                 trigger_label: action_label, trigger_class: "w-full") %>
+      <% elsif actionable? %>
+        <%= button_to register_path,
                       params: action_params,
-                      form: { data: { turbo_confirm: confirm_message }.compact },
                       class: action_button_classes do %>
           <%= lucide_icon(action_icon, class: "w-4 h-4 shrink-0") %>
           <span><%= action_label %></span>

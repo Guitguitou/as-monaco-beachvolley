@@ -30,7 +30,7 @@ module Registrations
 
     # Désinscription tardive : le joueur perdrait ses crédits.
     def late?
-      paid? && (started? || past_deadline?)
+      paid? && !refund_window.open?
     end
 
     # Le joueur récupère ses crédits (désinscription dans les délais ou excusée).
@@ -44,15 +44,10 @@ module Registrations
       @amount.positive?
     end
 
-    # Une session déjà commencée n'est jamais remboursée, quel que soit son type.
-    def started?
-      Time.current > @session.start_at
-    end
+    delegate :started?, :past_deadline?, to: :refund_window
 
-    # Pour les entraînements, le délai d'annulation coupe aussi le remboursement.
-    def past_deadline?
-      @session.entrainement? && @session.cancellation_deadline_at.present? &&
-        Time.current > @session.cancellation_deadline_at
+    def refund_window
+      @refund_window ||= Sessions::RefundWindow.new(@session)
     end
 
     def message
