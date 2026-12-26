@@ -3,6 +3,7 @@
   <head>
     <title><%= content_for(:title) || "AS Monaco Beach Volley App" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="view-transition" content="same-origin">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
     <%= favicon_link_tag "logo.png", type: "image/png" %>
@@ -20,7 +21,7 @@
     <%= yield :head if content_for?(:head) %>
   </head>
 
-  <body class="club bg-white min-h-screen text-gray-900">
+  <body class="club bg-white min-h-screen text-gray-900" data-controller="scroll-reveal">
     <%= render FlashComponent.new(flash: flash) %>
 
     <%= render "layouts/navbar" %>

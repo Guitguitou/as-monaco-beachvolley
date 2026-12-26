@@ -11,7 +11,7 @@
 
   <%# ——— Hero ——— %>
   <section class="relative flex min-h-[80vh] flex-col overflow-hidden bg-black text-white">
-    <div class="club-landing-photo absolute inset-0" style="background-image: url('<%= asset_path('beach-volley-monaco.webp') %>');"></div>
+    <div class="club-landing-photo absolute inset-0" data-controller="parallax" style="background-image: url('<%= asset_path('beach-volley-monaco.webp') %>');"></div>
     <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-black/10"></div>
 
     <% if stage %>
@@ -26,7 +26,7 @@
     <% end %>
 
     <div class="relative z-10 mx-auto flex w-full max-w-7xl flex-1 px-4 sm:px-6 lg:px-8">
-      <div class="w-full pt-14 pb-14 sm:pt-28 sm:pb-24 lg:pt-36 lg:pb-32">
+      <div class="motion-hero w-full pt-14 pb-14 sm:pt-28 sm:pb-24 lg:pt-36 lg:pb-32">
         <div class="inline-flex items-center text-xs font-semibold uppercase tracking-wider sm:tracking-[0.22em] text-white">
           AS Monaco Volley-Ball · Saison 2026-2027
         </div>
@@ -63,7 +63,7 @@
           ["Or", "JPEE 2025"]
         ].each do |value, label| %>
           <div class="text-center">
-            <p class="font-anton text-3xl leading-none text-brand sm:text-4xl"><%= value %></p>
+            <p class="font-anton text-3xl leading-none text-white sm:text-4xl" data-controller="count-up"><%= value %></p>
             <p class="mt-1 text-[10px] font-semibold uppercase tracking-[0.24em] text-white/70 sm:text-xs"><%= label %></p>
           </div>
         <% end %>

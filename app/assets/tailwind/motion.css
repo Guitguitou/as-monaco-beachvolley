@@ -1,0 +1,78 @@
+/* ---------------------------------------------------------------------------
+   Motion design
+   ---------------------------------------------------------------------------
+   Uniquement `transform` et `opacity` (fluide sur mobile). Tout est coupé
+   pour `prefers-reduced-motion: reduce`.
+--------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    --ease-out-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
+    /* Ressort léger : petit dépassement puis stabilisation. */
+    --ease-spring: linear(0, 0.36 12%, 0.82 28%, 1.04 42%, 1.06 50%, 1.01 66%, 1);
+  }
+
+  /* Transitions de page Turbo (View Transitions API, <meta> dans le head). */
+  ::view-transition-old(root) {
+    animation: motion-fade-out 160ms ease-in both;
+  }
+  ::view-transition-new(root) {
+    animation: motion-fade-up 320ms var(--ease-out-soft) both;
+  }
+
+  /* Hero de l'accueil : ses éléments arrivent l'un après l'autre. */
+  .motion-hero > * { animation: motion-fade-up 700ms var(--ease-out-soft) backwards; }
+  .motion-hero > :nth-child(2) { animation-delay: 90ms; }
+  .motion-hero > :nth-child(3) { animation-delay: 180ms; }
+  .motion-hero > :nth-child(4) { animation-delay: 240ms; }
+  .motion-hero > :nth-child(5) { animation-delay: 300ms; }
+
+  /* Messages flash : entrée en ressort depuis le haut. */
+  [data-controller~="flash"] {
+    animation: motion-drop-in 420ms var(--ease-spring) backwards; /* backwards : laisse la sortie du contrôleur agir */
+  }
+  [data-controller~="flash"]:nth-child(2) { animation-delay: 60ms; }
+  [data-controller~="flash"]:nth-child(3) { animation-delay: 120ms; }
+
+  /* Modales <dialog> : ouverture et fermeture animées. */
+  dialog {
+    transition:
+      opacity 200ms ease-out,
+      transform 320ms var(--ease-spring),
+      overlay 320ms allow-discrete,
+      display 320ms allow-discrete;
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  dialog[open] {
+    opacity: 1;
+    transform: none;
+  }
+  @starting-style {
+    dialog[open] {
+      opacity: 0;
+      transform: translateY(12px) scale(0.97);
+    }
+  }
+  dialog::backdrop {
+    transition: opacity 250ms ease-out, overlay 250ms allow-discrete, display 250ms allow-discrete;
+    opacity: 0;
+  }
+  dialog[open]::backdrop { opacity: 1; }
+  @starting-style {
+    dialog[open]::backdrop { opacity: 0; }
+  }
+}
+
+@keyframes motion-fade-out {
+  to { opacity: 0; }
+}
+
+@keyframes motion-fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes motion-drop-in {
+  from { opacity: 0; transform: translateY(-16px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
