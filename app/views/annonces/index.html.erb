@@ -1,14 +1,17 @@
-<div class="max-w-5xl mx-auto px-4 py-8">
+<div class="max-w-5xl mx-auto">
   <%# Titre porté par le PageHeaderComponent du layout. %>
-  <div class="flex items-center justify-between gap-4 mb-6">
-    <p class="text-sm text-gray-600">Trouve des joueurs pour monter une session, ou réponds aux annonces des autres.</p>
-    <%= link_to new_annonce_path, class: "inline-flex items-center gap-2 px-4 py-2.5 font-semibold text-white bg-brand hover:bg-brand-dark shrink-0" do %>
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 border-b border-gray-200 pb-6">
+    <div>
+      <h2 class="club-display">Trouve des partenaires</h2>
+      <p class="mt-1 text-gray-600">Propose tes horaires ou rejoins un groupe.</p>
+    </div>
+    <%= link_to new_annonce_path, class: "inline-flex min-h-11 items-center justify-center gap-2 px-4 py-2.5 font-semibold text-white bg-brand hover:bg-brand-dark shrink-0" do %>
       <%= lucide_icon("plus", class: "size-5") %> Créer une annonce
     <% end %>
   </div>
 
   <section class="mb-10">
-    <h2 class="text-sm font-semibold uppercase tracking-wide text-gray-500 mb-3">Annonces pour toi</h2>
+    <h2 class="club-kicker text-brand mb-3">Annonces pour toi</h2>
     <% if @eligible_annonces.any? %>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         <% @eligible_annonces.each do |annonce| %>
@@ -16,12 +19,12 @@
         <% end %>
       </div>
     <% else %>
-      <p class="text-sm text-gray-500 border border-dashed border-gray-200 p-6 text-center">Aucune annonce ne correspond à ton niveau et à tes disponibilités pour le moment.</p>
+      <p class="text-sm text-gray-500 border-t border-gray-200 py-5">Aucune annonce ne correspond à ton niveau et à tes disponibilités pour le moment.</p>
     <% end %>
   </section>
 
   <section>
-    <h2 class="text-sm font-semibold uppercase tracking-wide text-gray-500 mb-3">Mes annonces</h2>
+    <h2 class="club-kicker text-brand mb-3">Mes annonces</h2>
     <% if @my_annonces.any? %>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         <% @my_annonces.each do |annonce| %>
@@ -29,7 +32,7 @@
         <% end %>
       </div>
     <% else %>
-      <p class="text-sm text-gray-500 border border-dashed border-gray-200 p-6 text-center">Tu n'as pas encore créé d'annonce.</p>
+      <p class="text-sm text-gray-500 border-t border-gray-200 py-5">Tu n'as pas encore créé d'annonce.</p>
     <% end %>
   </section>
 </div>

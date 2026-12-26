@@ -1,4 +1,5 @@
-<div class="container mx-auto px-4 py-8">
+<div class="container mx-auto">
+  <%= render BackLinkComponent.new(href: can?(:read, Session) ? home_path : packs_path, label: can?(:read, Session) ? "Mon terrain" : "Boutique") %>
   <div class="max-w-6xl mx-auto">
     <%# Titre porté par le PageHeaderComponent du layout. %>
 
@@ -18,8 +19,8 @@
                     alt: @next_stage.title %>
             </div>
           <% else %>
-            <div class="h-64 bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center">
-              <%= lucide_icon("calendar", size: 64, class: "text-gray-400") %>
+            <div class="h-64 club-poster flex items-center justify-center" style="--courts: url('<%= asset_path("beach-volley-monaco.webp") %>')">
+              <%= lucide_icon("calendar", size: 64, class: "text-white") %>
             </div>
           <% end %>
 
@@ -27,7 +28,7 @@
           <div class="p-6 border-b border-gray-100">
             <div class="flex items-start justify-between mb-4">
               <div class="flex-1">
-                <h3 class="text-2xl font-bold text-gray-900">
+                <h3 class="club-display text-gray-900">
                   <%= link_to @next_stage.title, stage_path(@next_stage), class: "hover:text-brand transition-colors" %>
                 </h3>
                 <% if @next_stage.description.present? %>
@@ -73,7 +74,7 @@
 
             <%# Durée du stage %>
             <div class="flex items-center gap-2 text-sm text-gray-500 mb-6">
-              <%= lucide_icon("clock", size: 16, class: "text-gray-400") %>
+              <%= lucide_icon("clock", size: 16, class: "text-gray-500") %>
               <span><%= (@next_stage.ends_on - @next_stage.starts_on + 1).to_i %> jour(s)</span>
             </div>
 
@@ -107,8 +108,8 @@
                         alt: stage.title %>
                 </div>
               <% else %>
-                <div class="h-48 bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center">
-                  <%= lucide_icon("calendar", size: 48, class: "text-gray-400") %>
+                <div class="h-48 club-poster flex items-center justify-center" style="--courts: url('<%= asset_path("beach-volley-monaco.webp") %>')">
+                  <%= lucide_icon("calendar", size: 48, class: "text-white") %>
                 </div>
               <% end %>
 
@@ -123,10 +124,10 @@
                       <p class="text-sm text-gray-600 mt-1"><%= stage.description %></p>
                     <% end %>
                   </div>
-                  <%= lucide_icon("calendar", size: 24, class: "text-gray-400") %>
+                  <%= lucide_icon("calendar", size: 24, class: "text-gray-500") %>
                 </div>
                 <div class="flex items-baseline gap-1">
-                  <span class="text-2xl font-bold text-gray-900"><%= stage.price.to_i %></span>
+                  <span class="club-display text-gray-900"><%= stage.price.to_i %></span>
                   <span class="text-lg text-gray-600">€</span>
                   <% if stage.price != stage.price.to_i %>
                     <span class="text-sm text-gray-500"><%= sprintf("%.2f", stage.price).split('.')[1] %></span>
@@ -150,7 +151,7 @@
 
                 <%# Durée du stage %>
                 <div class="flex items-center gap-2 text-xs text-gray-500 mb-4">
-                  <%= lucide_icon("clock", size: 14, class: "text-gray-400") %>
+                  <%= lucide_icon("clock", size: 14, class: "text-gray-500") %>
                   <span><%= (stage.ends_on - stage.starts_on + 1).to_i %> jour(s)</span>
                 </div>
 
@@ -187,8 +188,8 @@
                         alt: stage.title %>
                 </div>
               <% else %>
-                <div class="h-48 bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center">
-                  <%= lucide_icon("calendar", size: 48, class: "text-gray-400") %>
+                <div class="h-48 club-poster flex items-center justify-center" style="--courts: url('<%= asset_path("beach-volley-monaco.webp") %>')">
+                  <%= lucide_icon("calendar", size: 48, class: "text-white") %>
                 </div>
               <% end %>
 
@@ -203,10 +204,10 @@
                       <p class="text-sm text-gray-600 mt-1"><%= stage.description %></p>
                     <% end %>
                   </div>
-                  <%= lucide_icon("calendar", size: 24, class: "text-gray-400") %>
+                  <%= lucide_icon("calendar", size: 24, class: "text-gray-500") %>
                 </div>
                 <div class="flex items-baseline gap-1">
-                  <span class="text-2xl font-bold text-gray-900"><%= stage.price.to_i %></span>
+                  <span class="club-display text-gray-900"><%= stage.price.to_i %></span>
                   <span class="text-lg text-gray-600">€</span>
                   <% if stage.price != stage.price.to_i %>
                     <span class="text-sm text-gray-500"><%= sprintf("%.2f", stage.price).split('.')[1] %></span>
@@ -230,7 +231,7 @@
 
                 <%# Durée du stage %>
                 <div class="flex items-center gap-2 text-xs text-gray-500 mb-4">
-                  <%= lucide_icon("clock", size: 14, class: "text-gray-400") %>
+                  <%= lucide_icon("clock", size: 14, class: "text-gray-500") %>
                   <span><%= (stage.ends_on - stage.starts_on + 1).to_i %> jour(s)</span>
                 </div>
 

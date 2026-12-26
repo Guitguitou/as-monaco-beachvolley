@@ -10,9 +10,9 @@
   <% stage = @next_stage %>
 
   <%# ——— Hero ——— %>
-  <section class="relative flex min-h-screen flex-col overflow-hidden bg-black text-white">
-    <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('<%= asset_path('beach-volley-monaco.webp') %>');"></div>
-    <div class="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-black/30"></div>
+  <section class="relative flex min-h-[80vh] flex-col overflow-hidden bg-black text-white">
+    <div class="club-landing-photo absolute inset-0" style="background-image: url('<%= asset_path('beach-volley-monaco.webp') %>');"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-black/10"></div>
 
     <% if stage %>
       <div class="relative z-20 border-b border-white/15 bg-black/50">
@@ -26,14 +26,14 @@
     <% end %>
 
     <div class="relative z-10 mx-auto flex w-full max-w-7xl flex-1 px-4 sm:px-6 lg:px-8">
-      <div class="w-full pt-24 pb-20 sm:pt-28 sm:pb-24 lg:pt-36 lg:pb-32">
-        <div class="inline-flex items-center bg-brand px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-white">
+      <div class="w-full pt-14 pb-14 sm:pt-28 sm:pb-24 lg:pt-36 lg:pb-32">
+        <div class="inline-flex items-center text-xs font-semibold uppercase tracking-wider sm:tracking-[0.22em] text-white">
           AS Monaco Volley-Ball · Saison 2026-2027
         </div>
 
         <h1 class="mt-6 font-anton text-6xl uppercase leading-[0.9] text-white sm:text-7xl lg:text-8xl">
           Monaco
-          <span class="block text-brand">Beach</span>
+          <span class="block text-white">Beach</span>
           <span class="block">Volley</span>
         </h1>
 
@@ -47,6 +47,7 @@
             <%= link_to "Mon espace", home_path, class: btn_primary %>
           <% else %>
             <%= link_to "Rejoindre le club", "#adherer", class: btn_primary %>
+            <%= link_to "Déjà membre ? Se connecter", new_user_session_path, class: "inline-flex min-h-11 items-center font-semibold text-white underline underline-offset-4" %>
           <% end %>
           <%= link_to "Voir les sessions", sessions_path, class: btn_outline_light %>
         </div>
@@ -176,7 +177,7 @@
       <% [
         ["Formulaire", "Remplis le formulaire d'adhésion en ligne.", "https://forms.gle/rVGTYtAmFm952C8aA", "Remplir le formulaire"],
         ["Compte", "L'admin crée ton compte (identifiant : ton e-mail) et t'envoie un mot de passe provisoire.", nil, nil],
-        ["Cotisation", "Une fois connecté, règle ta cotisation pour activer ton compte.", nil, nil],
+        ["Cotisation", "Règle ta cotisation. Le club vérifie ensuite ton dossier pour activer ton compte.", nil, nil],
         ["WhatsApp", "Rejoins la communauté qui regroupe les différents groupes.", "https://chat.whatsapp.com/J05V2o3sPhdAwoPto5DiVo", "Rejoindre la communauté"]
       ].each_with_index do |(title, text, url, label), index| %>
         <li class="rounded-none border border-gray-200 border-t-4 border-t-brand bg-white p-5">

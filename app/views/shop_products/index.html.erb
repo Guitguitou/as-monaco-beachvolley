@@ -9,11 +9,11 @@
   <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
     <% @entries.each do |entry| %>
       <% prices = entry.cuts.map(&:price_eur).uniq %>
-      <%= link_to shop_product_path(entry.product), class: "group flex flex-col bg-white border border-gray-200 rounded-none hover:border-gray-900 transition-colors" do %>
+      <%= link_to shop_product_path(entry.product), class: "group flex flex-col border-b border-gray-200 hover:border-brand transition-colors" do %>
         <%= render "shop/photo", color: entry.colors.first, size: "w-full aspect-square" %>
-        <div class="flex flex-col gap-1 p-3">
+        <div class="flex flex-col gap-1 py-4">
           <span class="text-[11px] font-semibold uppercase tracking-wider text-gray-500"><%= entry.product.brand %></span>
-          <span class="text-sm font-semibold text-gray-900 leading-snug group-hover:text-brand"><%= entry.product.name %></span>
+          <span class="font-anton text-xl text-gray-900 leading-snug group-hover:text-brand"><%= entry.product.name %></span>
           <div class="mt-1 flex items-center justify-between gap-2">
             <span class="text-sm font-bold text-gray-900">
               <%= "dès " if prices.many? %><%= number_to_currency(prices.min, unit: "€", precision: 2) %>
