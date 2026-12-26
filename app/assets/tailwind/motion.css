@@ -63,6 +63,13 @@
   }
 }
 
+/* Le titre qui glisse de la carte à la fiche est un déplacement : coupé aussi. */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
+}
+
 @keyframes motion-fade-out {
   to { opacity: 0; }
 }
