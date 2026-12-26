@@ -10,16 +10,16 @@
   <div role="tablist" aria-label="Groupe" class="-mx-4 px-4 sm:mx-0 sm:px-0 flex gap-2 overflow-x-auto pb-2 [scrollbar-width:none]">
     <% scope_chip = "group shrink-0 inline-flex items-center gap-2 rounded-none border px-3 py-2 text-sm font-semibold transition-colors " \
                     "border-gray-200 bg-white text-gray-600 hover:border-gray-300 hover:text-gray-900 " \
-                    "aria-selected:border-(--chip) aria-selected:bg-(--chip) aria-selected:text-white" %>
+                    "aria-selected:border-gray-900 aria-selected:bg-gray-900 aria-selected:text-white" %>
     <button type="button" role="tab" aria-selected="true" data-switch-target="option" data-key="club" data-action="switch#select"
-            class="<%= scope_chip %>" style="--chip: var(--color-ink)">
+            class="<%= scope_chip %>">
       <%= lucide_icon("users", class: "w-4 h-4", aria: { hidden: true }) %>
       Tout le club
     </button>
     <% @stats_by_group.each do |level_id, group_stats| %>
       <button type="button" role="tab" aria-selected="false" data-switch-target="option" data-key="level-<%= level_id %>" data-action="switch#select"
               class="<%= scope_chip %>" style="--chip: <%= group_stats[:level].color %>">
-        <span class="h-2.5 w-2.5 rounded-full bg-(--chip) group-aria-selected:bg-white"></span>
+        <span class="h-2.5 w-2.5 rounded-full bg-(--chip)" aria-hidden="true"></span>
         <%= group_stats[:level_name] %>
       </button>
     <% end %>

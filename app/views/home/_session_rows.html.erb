@@ -1,0 +1,12 @@
+<%# locals: sessions. Liste datée de sessions ; le bloc rend la fin de chaque
+    ligne (statut du joueur, places restantes). %>
+<div class="mt-3 border-t border-gray-200">
+  <% sessions.each do |session| %>
+    <%= render CourtSlotComponent.new(starts_at: session.start_at, ends_at: session.end_at, day: session.start_at) do %>
+      <%= render CourtLineComponent.new(href: session_path(session), title: Sessions::Schedule.new(session).title,
+                                        terrain: TerrainTagComponent.for(session.terrain)) do %>
+        <%= yield session %>
+      <% end %>
+    <% end %>
+  <% end %>
+</div>

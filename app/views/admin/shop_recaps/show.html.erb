@@ -25,7 +25,7 @@
     <% brands.each do |brand| %>
       <section class="bg-white border border-gray-200">
         <header class="flex items-baseline gap-3 px-5 py-4 border-b border-gray-200">
-          <h2 class="font-anton text-2xl uppercase text-gray-900"><%= brand.name %></h2>
+          <h2 class="font-display text-2xl uppercase text-gray-900"><%= brand.name %></h2>
           <span class="text-sm text-gray-600"><%= pluralize(brand.quantity, "article", plural: "articles") %> · <%= pluralize(brand.rows.size, "référence", plural: "références") %></span>
         </header>
         <ul class="divide-y divide-gray-100">

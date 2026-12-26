@@ -1,9 +1,7 @@
-<%= render CardComponent.new(class_name: "h-full border-t-2 border-t-gray-900") do %>
+<%= render CardComponent.new(class_name: "h-full") do %>
   <div class="flex items-center gap-3">
-    <span class="<%= icon_classes %>">
-      <%= lucide_icon(icon, class: "w-5 h-5", aria: { hidden: true }) %>
-    </span>
-    <h3 class="font-anton text-2xl uppercase tracking-tight text-gray-900"><%= category %></h3>
+    <%= lucide_icon(icon, class: "h-6 w-6 shrink-0", aria: { hidden: true }) %>
+    <h3 class="font-display text-2xl uppercase tracking-tight text-gray-900"><%= category %></h3>
   </div>
 
   <% if switcher %>

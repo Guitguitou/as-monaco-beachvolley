@@ -1,5 +1,5 @@
 <% if form? %>
-  <%= button_to url, method: options[:method], data: options[:data], form: options[:form], class: classes do %>
+  <%= button_to url, method: options[:method], params: options.fetch(:params, {}), data: options[:data], form: options[:form], aria: options[:aria], class: classes do %>
     <%= icon_svg %>
     <%= content %>
   <% end %>

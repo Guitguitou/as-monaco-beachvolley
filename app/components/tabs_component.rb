@@ -17,30 +17,34 @@
 #
 # turbo_frame: (String, option) — si présent, les liens ciblent ce Turbo Frame
 # et poussent l'URL dans l'historique (turbo_action "advance").
+#
+# label: (String) : nom de la barre pour les lecteurs d'écran, à préciser quand
+# une page en affiche plusieurs.
 class TabsComponent < ApplicationComponent
-  def initialize(tabs:, turbo_frame: nil)
+  def initialize(tabs:, turbo_frame: nil, label: "Onglets")
     @tabs = Array(tabs).compact.map(&:symbolize_keys)
     @turbo_frame = turbo_frame
+    @label = label
   end
 
   private
 
-  attr_reader :tabs, :turbo_frame
+  attr_reader :tabs, :turbo_frame, :label
 
   def tab_classes(active)
-    base = "whitespace-nowrap flex items-center gap-2 px-3 sm:px-4 py-2.5 " \
-           "text-sm font-medium border-b-2 -mb-px transition-colors"
+    base = "whitespace-nowrap flex items-center gap-2 min-h-11 px-3 sm:px-4 py-2.5 " \
+           "text-sm font-semibold border-b-[3px] -mb-px transition-colors"
     state = if active
-      "border-brand text-brand"
+      "border-gray-900 text-gray-900"
     else
-      "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
+      "border-transparent text-gray-500 hover:text-gray-900 hover:border-gray-300"
     end
     "#{base} #{state}"
   end
 
   def badge_classes(active)
     base = "ml-1 inline-flex items-center justify-center rounded-full px-1.5 py-0.5 text-xs font-semibold"
-    state = active ? "bg-brand/10 text-brand" : "bg-gray-100 text-gray-500"
+    state = active ? "bg-gray-900 text-white" : "bg-gray-200 text-gray-600"
     "#{base} #{state}"
   end
 

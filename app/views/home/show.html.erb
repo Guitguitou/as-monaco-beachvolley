@@ -5,139 +5,88 @@
   <% else %>
     <section class="club-cover" style="--courts: url('<%= asset_path("beach-volley-monaco.webp") %>')">
       <div class="club-cover-inner">
-        <p class="club-kicker">AS Monaco Beach Volley</p>
         <h1>Mon terrain</h1>
-        <% if @dashboard.recommended_sessions.empty? %>
-          <p>Rien de prévu pour le moment.</p>
-        <% end %>
+        <p><%= @dashboard.recommended_sessions.any? ? "Aucune session réservée. Il reste de la place à ton niveau." : "Rien de prévu pour le moment." %></p>
         <%= link_to sessions_path(view: "grid"), class: "club-cover-link" do %>
-          Voir les sessions ouvertes <%= lucide_icon("arrow-right", size: 18) %>
+          Voir les sessions ouvertes <%= lucide_icon("arrow-right", size: 18, aria: { hidden: true }) %>
         <% end %>
       </div>
     </section>
   <% end %>
 <% end %>
 
-<div class="max-w-6xl mx-auto space-y-8">
+<%# Sur ordinateur, `is-side` remonte à droite du planning ; sur téléphone, tout
+    suit l'ordre de lecture : planning, pour toi, tes autres sessions, annonce. %>
+<div class="mx-auto max-w-6xl pt-2">
   <%= render EntryTicketComponent.new(user: current_user) if current_user.dossier_en_attente? %>
   <div class="club-layout">
     <%= render "planning", agenda: @agenda %>
-    <aside class="club-aside">
-      <p class="club-kicker text-brand">Annonces du club</p>
-      <% if (annonce = @dashboard.next_annonce) %>
-        <h2><%= annonce.title %></h2>
-        <p>
-          <% if (slot = annonce.slots.select { |item| item.start_at.future? }.min_by(&:start_at)) %>
-            <%= l(slot.start_at, format: "%A %-d %B à %Hh%M").upcase_first %><br>
-          <% end %>
-          Par <%= annonce.user.full_name %>
-        </p>
-        <%= link_to "Voir l’annonce ↗", annonce_path(annonce), class: "club-link" %>
-      <% else %>
-        <h2>Il manque un joueur ?</h2>
-        <p>Propose un créneau ou retrouve des partenaires au club.</p>
-        <%= link_to "Voir les annonces ↗", annonces_path, class: "club-link" %>
-      <% end %>
-    </aside>
-  </div>
-  <% if @dashboard.other_registrations.any? %>
-    <%= render CardComponent.new(padding: :none, class_name: "mt-4 divide-y divide-gray-100") do %>
-      <% @dashboard.other_registrations.each do |registration| %>
-        <% session = registration.session %>
-        <%= link_to session_path(session), class: "flex items-center justify-between gap-4 px-4 py-3 hover:bg-gray-50" do %>
-          <div class="min-w-0">
-            <p class="text-sm font-semibold text-gray-900 truncate">
-              <%= session.title.presence || session.display_name %>
-            </p>
-            <p class="text-xs text-gray-600 first-letter:uppercase">
-              <%= l(session.start_at.to_date, format: :day_and_month) %> ·
-              <%= l(session.start_at, format: :time) %> ·
-              <%= session.terrain&.name %>
-            </p>
-          </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <% if registration.waitlisted? %>
-              <%= render BadgeComponent.new(label: "En attente", variant: :warning, size: :xs) %>
-            <% end %>
-            <%= lucide_icon("chevron-right", class: "w-4 h-4 text-gray-400") %>
-          </div>
+
+    <% if @dashboard.recommended_sessions.any? %>
+      <section class="is-wide">
+        <%= render SectionHeaderComponent.new(title: @dashboard.next_registration ? "Pour toi" : "Envie de jouer ?",
+                                              subtitle: "Prochains créneaux ouverts à ton niveau.") do |header| %>
+          <% header.with_action { link_to "Tout voir", sessions_path(view: "grid"), class: "club-link" } %>
         <% end %>
-      <% end %>
+        <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+          <% @dashboard.recommended_sessions.each do |session| %>
+            <%= render SessionCardComponent.new(state: @dashboard.card_state_for(session)) %>
+          <% end %>
+        </div>
+      </section>
     <% end %>
-  <% end %>
-  <%# Où je peux m'inscrire %>
-  <% if @dashboard.recommended_sessions.any? %>
-    <section>
-      <div class="flex items-end justify-between gap-4">
-        <div>
-          <h2 class="font-anton text-xl uppercase tracking-tight text-gray-900"><%= @dashboard.next_registration ? "Pour toi" : "Envie de jouer ?" %></h2>
-          <p class="mt-1 text-sm text-gray-600">Prochains créneaux ouverts à ton niveau.</p>
-        </div>
-        <%= link_to "Tout voir", sessions_path(view: "grid"),
-                    class: "text-sm font-semibold text-brand hover:underline shrink-0" %>
-      </div>
 
-      <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        <% @dashboard.recommended_sessions.each do |session| %>
-          <%= render SessionCardComponent.new(state: @dashboard.card_state_for(session)) %>
-        <% end %>
-      </div>
-    </section>
-  <% end %>
-
-  <%# Sessions que j'encadre (coachs / responsables) %>
-  <% if @dashboard.supervisor? && @dashboard.supervised_sessions.any? %>
-    <section>
-      <div class="flex items-end justify-between gap-4">
-        <div>
-          <h2 class="font-anton text-xl uppercase tracking-tight text-gray-900">J'encadre</h2>
-          <p class="mt-1 text-sm text-gray-600">Sessions dont tu es coach ou responsable.</p>
-        </div>
-        <%= link_to "Tout voir", sessions_path(view: "grid"),
-                    class: "text-sm font-semibold text-brand hover:underline shrink-0" %>
-      </div>
-
-      <%= render CardComponent.new(padding: :none, class_name: "mt-4 divide-y divide-gray-100") do %>
-        <% @dashboard.supervised_sessions.each do |session| %>
-          <%= link_to session_path(session), class: "flex items-center justify-between gap-4 px-4 py-3 hover:bg-gray-50" do %>
-            <div class="min-w-0">
-              <p class="text-sm font-semibold text-gray-900 truncate">
-                <%= session.title.presence || session.display_name %>
-              </p>
-              <p class="text-xs text-gray-600 first-letter:uppercase">
-                <%= l(session.start_at.to_date, format: :day_and_month) %> ·
-                <%= l(session.start_at, format: :time) %> ·
-                <%= session.terrain&.name %>
-              </p>
-            </div>
-            <div class="flex items-center gap-2 shrink-0">
-              <% confirmed = session.registrations.count(&:confirmed?) %>
-              <% if session.max_players.present? %>
-                <%= render BadgeComponent.new(
-                      label: "#{confirmed}/#{session.max_players}",
-                      variant: confirmed >= session.max_players ? :destructive : :neutral,
-                      size: :xs
-                    ) %>
-              <% end %>
-              <%= lucide_icon("chevron-right", class: "w-4 h-4 text-gray-400") %>
-            </div>
+    <aside class="is-side space-y-10" aria-label="Tes sessions et les annonces">
+      <% if @dashboard.other_registrations.any? %>
+        <section>
+          <%= render SectionHeaderComponent.new(title: "Tes autres sessions") %>
+          <% statuses = @dashboard.other_registrations.to_h { |registration| [ registration.session_id, registration.status ] } %>
+          <%= render layout: "session_rows", locals: { sessions: @dashboard.other_registrations.map(&:session) } do |session| %>
+            <%= render PlayerStatusComponent.new(status: statuses[session.id]) %>
           <% end %>
-        <% end %>
+        </section>
       <% end %>
-    </section>
-  <% end %>
 
-  <%# Tournoi organisé par le club %>
-  <% if @dashboard.featured_tournament %>
-    <section>
-      <div class="flex items-end justify-between gap-4">
-        <h2 class="font-anton text-xl uppercase tracking-tight text-gray-900">Prochain tournoi</h2>
-        <%= link_to "Tous les tournois", tournaments_path, class: "text-sm font-semibold text-brand hover:underline shrink-0" %>
-      </div>
-      <div class="mt-4 max-w-xl">
-        <%= render "tournaments/card", tournament: @dashboard.featured_tournament, featured: true %>
-      </div>
-    </section>
-  <% end %>
+      <section>
+        <%= render SectionHeaderComponent.new(title: "Annonces") %>
+        <% if (annonce = @dashboard.next_annonce) %>
+          <p class="mt-3 font-semibold text-gray-900"><%= annonce.title %></p>
+          <p class="mt-1 text-sm text-gray-600">
+            <% if (slot = annonce.slots.select { |item| item.start_at.future? }.min_by(&:start_at)) %>
+              <%= l(slot.start_at, format: "%A %-d %B à %Hh%M").upcase_first %> ·
+            <% end %>
+            par <%= annonce.user.full_name %>
+          </p>
+          <%= link_to "Voir l’annonce", annonce_path(annonce), class: "club-link" %>
+        <% else %>
+          <p class="mt-3 text-sm text-gray-600">Il manque un joueur ? Propose un créneau ou retrouve des partenaires au club.</p>
+          <%= link_to "Voir les annonces", annonces_path, class: "club-link" %>
+        <% end %>
+      </section>
+    </aside>
 
+    <%# Sessions que j'encadre (coachs / responsables) %>
+    <% if @dashboard.supervisor? && @dashboard.supervised_sessions.any? %>
+      <section class="is-wide">
+        <%= render SectionHeaderComponent.new(title: "J'encadre", subtitle: "Sessions dont tu es coach ou responsable.") do |header| %>
+          <% header.with_action { link_to "Tout voir", sessions_path(view: "grid"), class: "club-link" } %>
+        <% end %>
+        <%= render layout: "session_rows", locals: { sessions: @dashboard.supervised_sessions } do |session| %>
+          <%= render SpotsGaugeComponent.new(confirmed: session.registrations.count(&:confirmed?), max: session.max_players, compact: true) %>
+        <% end %>
+      </section>
+    <% end %>
+
+    <%# Tournoi organisé par le club %>
+    <% if @dashboard.featured_tournament %>
+      <section class="is-wide">
+        <%= render SectionHeaderComponent.new(title: "Prochain tournoi") do |header| %>
+          <% header.with_action { link_to "Tous les tournois", tournaments_path, class: "club-link" } %>
+        <% end %>
+        <div class="mt-4 max-w-xl">
+          <%= render "tournaments/card", tournament: @dashboard.featured_tournament, featured: true %>
+        </div>
+      </section>
+    <% end %>
+  </div>
 </div>

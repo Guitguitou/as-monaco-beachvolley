@@ -3,18 +3,18 @@
     training_month:, inactivity: } → tableau des 3 premiers. %>
 <% periods = [ { key: "week", label: "Semaine" }, { key: "month", label: "Mois" } ] %>
 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
-  <%= render LeaderboardCardComponent.new(category: "Records all-time", icon: "trophy", accent: :tournament) do %>
+  <%= render LeaderboardCardComponent.new(category: "Records all-time", icon: "trophy") do %>
     <%= render PodiumComponent.new(players: players[:all_time], title: "Le sable lui dit bonjour", current_user_id: current_user.id) %>
   <% end %>
 
   <% [
-    { category: "Jeu libre", icon: "activity", accent: :free_play, prefix: :free_play,
+    { category: "Jeu libre", icon: "activity", prefix: :free_play,
       titles: { "week" => "C'est pas une addiction, c'est un mode de vie", "month" => "Est en CDI à la Turbie" } },
-    { category: "Entraînement", icon: "graduation-cap", accent: :training, prefix: :training,
+    { category: "Entraînement", icon: "graduation-cap", prefix: :training,
       titles: { "week" => "Élève modèle de la semaine", "month" => "Major de promo du mois" } }
   ].each do |board| %>
     <div data-controller="switch">
-      <%= render LeaderboardCardComponent.new(category: board[:category], icon: board[:icon], accent: board[:accent]) do |card| %>
+      <%= render LeaderboardCardComponent.new(category: board[:category], icon: board[:icon]) do |card| %>
         <% card.with_switcher do %>
           <%= render SegmentedControlComponent.new(options: periods, label: "Période", full_width: true) %>
         <% end %>
@@ -29,7 +29,7 @@
     </div>
   <% end %>
 
-  <%= render LeaderboardCardComponent.new(category: "Le frigo", icon: "snowflake", accent: :cold) do %>
+  <%= render LeaderboardCardComponent.new(category: "Le frigo", icon: "snowflake") do %>
     <%= render PodiumComponent.new(players: players[:inactivity], title: frigo_title, current_user_id: current_user.id) %>
   <% end %>
 </div>

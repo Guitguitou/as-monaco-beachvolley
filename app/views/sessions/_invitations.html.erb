@@ -3,7 +3,7 @@
     place : l'invité reçoit une notification et s'inscrit lui-même. %>
 <%= render CardComponent.new(padding: :lg) do |card| %>
   <% card.with_header do %>
-    <h3 class="font-bebas-neue text-xl tracking-wider uppercase text-gray-900">Inviter des joueurs</h3>
+    <h2 class="font-display text-2xl leading-none text-gray-900">Inviter des joueurs</h2>
   <% end %>
 
   <% if invitations.remaining.positive? %>

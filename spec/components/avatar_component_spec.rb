@@ -25,7 +25,7 @@ RSpec.describe AvatarComponent, type: :component do
     render_inline(described_class.new(user: build(:user), size: :xl))
 
     classes = page.find("span, div")[:class]
-    expect(classes).to include("h-16", "w-16", "sm:h-20", "font-anton")
+    expect(classes).to include("h-16", "w-16", "sm:h-20", "font-display")
   end
 
   it "reste en taille md par défaut" do

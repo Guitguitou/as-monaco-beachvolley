@@ -4,7 +4,7 @@
 #
 # C'est la réponse à la seule question qu'il se pose en ouvrant l'app.
 class NextSessionComponent < ApplicationComponent
-  MAX_AVATARS = 6
+  MAX_AVATARS = 5
 
   def initialize(registration:)
     @registration = registration
@@ -22,7 +22,7 @@ class NextSessionComponent < ApplicationComponent
     registration.waitlisted?
   end
 
-  delegate :title, :day_label, :time_range, :terrain_label, to: :schedule
+  delegate :title, :day_label, to: :schedule
 
   def schedule
     @schedule ||= Sessions::Schedule.new(session)
@@ -59,10 +59,6 @@ class NextSessionComponent < ApplicationComponent
       .sort_by { |r| r.created_at || Time.current }
       .map(&:user)
       .compact
-  end
-
-  def extra_teammates
-    [ teammates.size - MAX_AVATARS, 0 ].max
   end
 
   def teammates_sentence

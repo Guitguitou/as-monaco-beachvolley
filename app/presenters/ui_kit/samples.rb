@@ -8,7 +8,8 @@ module UiKit
   # dans tous les environnements.
   class Samples
     def player(first_name: "Alice", last_name: "Martin", id: 1, **attributes)
-      User.new(id: id, first_name: first_name, last_name: last_name,
+      # Identifiant négatif : la photo d'un vrai joueur portant ce numéro ne remonte pas.
+      User.new(id: -id, first_name: first_name, last_name: last_name,
                email: "#{first_name.parameterize}@exemple.test", **attributes)
     end
 

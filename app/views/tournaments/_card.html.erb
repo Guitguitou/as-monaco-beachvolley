@@ -15,7 +15,7 @@
     <p class="text-xs font-bold uppercase tracking-widest text-brand first-letter:uppercase">
       <%= l tournament.starts_on, format: :day_and_month %><%= " → #{l tournament.ends_on, format: :day_and_month}" if tournament.ends_on != tournament.starts_on %>
     </p>
-    <p class="mt-1 font-anton text-3xl uppercase tracking-tight text-gray-900 group-hover:text-brand"><%= tournament.title %></p>
+    <p class="mt-1 font-display text-3xl uppercase tracking-tight text-gray-900 group-hover:text-brand"><%= tournament.title %></p>
     <p class="mt-1 text-sm text-gray-600">
       <%= l tournament.start_time, format: :time %> – <%= l tournament.end_time, format: :time %>
       <%= " · #{tournament.location}" if tournament.location.present? %>

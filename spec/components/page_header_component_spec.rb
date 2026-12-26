@@ -6,7 +6,7 @@ RSpec.describe PageHeaderComponent, type: :component do
   it "rend l'en-tête compact par défaut" do
     render_inline(described_class.new(title: "Calendrier"))
 
-    expect(page).to have_css("header h1.font-anton", text: "Calendrier")
+    expect(page).to have_css("header h1.font-display", text: "Calendrier")
   end
 
   it "rend l'en-tête admin avec son icône et ses actions" do

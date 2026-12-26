@@ -10,7 +10,7 @@
   <%= render layout: "ui_kit/specimen", locals: { component: "ButtonComponent" } do %>
     <%= render layout: "ui_kit/variant", locals: { label: "Variantes" } do %>
       <div class="flex flex-wrap gap-3">
-        <% %i[primary secondary ghost link destructive success warning info].each do |variant| %>
+        <% %i[primary dark secondary ghost link destructive success warning info].each do |variant| %>
           <%= render ButtonComponent.new(variant: variant) do %><%= variant %><% end %>
         <% end %>
         <%= render ButtonComponent.new(variant: :filter, aria: { current: "true" }) do %>filter (actif)<% end %>
@@ -59,7 +59,7 @@
   <%= render layout: "ui_kit/specimen", locals: { component: "BadgeComponent" } do %>
     <% BadgeComponent::SIZES.each_key do |size| %>
       <%= render layout: "ui_kit/variant", locals: { label: "Taille #{size}" } do %>
-        <div class="flex flex-wrap gap-2 <%= 'bg-asmbv-red p-2' if size == :md %>">
+        <div class="flex flex-wrap gap-2 <%= 'bg-gray-500 p-2' if size == :md %>">
           <% (BadgeComponent::VARIANTS.keys + [ :neutral ]).each do |variant| %>
             <%= render BadgeComponent.new(label: variant.to_s, variant: variant, size: size) %>
           <% end %>
@@ -113,7 +113,7 @@
       <%= render StatTileComponent.new(value: "-95,00 €", label: "Différence", tone: :negative, icon: "trending-down") %>
       <%= render StatTileComponent.new(value: 8, label: "Accent", tone: :accent) %>
       <%= render StatTileComponent.new(value: 3, label: "Avec action") do |tile| %>
-        <% tile.with_action { link_to "Voir", "#", class: "text-sm text-asmbv-red" } %>
+        <% tile.with_action { link_to "Voir", "#", class: "text-sm font-semibold text-gray-900 underline" } %>
       <% end %>
     </div>
   <% end %>
@@ -175,7 +175,17 @@
   <% end %>
 
   <%= render layout: "ui_kit/specimen", locals: { component: "CourtViewComponent" } do %>
-    <%= render CourtViewComponent.new(session: s.session, players: s.ranked_players.pluck(:user), current_user: s.player) %>
+    <%# 2, 4 (complet), 8, 12, puis plus de seize places ; prénoms composés pour la largeur. %>
+    <% roster = %w[Alice Bob Jean-Christophe Maximilienne Léo Chloé Anne-Charlotte Sam Emma Hugo Nina Tom].each_with_index.map { |name, i| s.player(first_name: name, last_name: "Martin", id: i + 1) } %>
+    <div class="grid gap-6 lg:grid-cols-2">
+      <% [ [ 2, 1, 1 ], [ 4, 4, 2 ], [ 8, 5, 3 ], [ 12, 9, 1 ], [ 20, 12, 2 ] ].each do |max, taken, terrain| %>
+        <%= render CourtViewComponent.new(session: s.session(terrain: s.terrain(terrain), max_players: max), players: roster.first(taken), current_user: roster.first) %>
+      <% end %>
+    </div>
+  <% end %>
+
+  <%= render layout: "ui_kit/specimen", locals: { component: "RemovePlayerButtonComponent" } do %>
+    <%= render RemovePlayerButtonComponent.new(player: s.player) %>
   <% end %>
 
   <%= render layout: "ui_kit/specimen", locals: { component: "PlayerPosterComponent" } do %>
@@ -256,7 +266,7 @@
 
   <%= render layout: "ui_kit/specimen", locals: { component: "SectionHeaderComponent" } do %>
     <%= render SectionHeaderComponent.new(title: "Titre de section", subtitle: "Sous-titre") do |header| %>
-      <% header.with_action { link_to "Tout voir", "#", class: "text-sm text-asmbv-red" } %>
+      <% header.with_action { link_to "Tout voir", "#", class: "text-sm font-semibold text-gray-900 underline" } %>
     <% end %>
   <% end %>
 
@@ -329,6 +339,77 @@
 
   <%# ——— Métier ——— %>
 
+  <%= render layout: "ui_kit/specimen", locals: { component: "PlayerStatusComponent" } do %>
+    <div class="flex flex-wrap gap-2">
+      <%= render PlayerStatusComponent.new(status: :registered) %>
+      <%= render PlayerStatusComponent.new(status: :waitlisted) %>
+      <%= render PlayerStatusComponent.new(status: :waitlisted, label: "En liste d'attente · #2", size: :md) %>
+    </div>
+  <% end %>
+
+  <%= render layout: "ui_kit/specimen", locals: { component: "SpotsGaugeComponent" } do %>
+    <div class="grid max-w-sm gap-6">
+      <% [ [ 0, 8 ], [ 5, 8 ], [ 7, 8 ], [ 8, 8 ], [ 12, 40 ], [ 9, nil ] ].each do |confirmed, max| %>
+        <%= render SpotsGaugeComponent.new(confirmed: confirmed, max: max) %>
+      <% end %>
+      <%= render SpotsGaugeComponent.new(confirmed: 5, max: 8, compact: true) %>
+    </div>
+  <% end %>
+
+  <%= render layout: "ui_kit/specimen", locals: { component: "SessionTypeComponent" } do %>
+    <div class="flex flex-wrap gap-4 text-sm text-gray-600">
+      <% Sessions::SessionType::TYPES.each_key do |type| %><%= render SessionTypeComponent.new(type: type) %><% end %>
+    </div>
+  <% end %>
+
+  <%= render layout: "ui_kit/specimen", locals: { component: "TerrainTagComponent" } do %>
+    <div class="flex flex-wrap gap-4 text-sm">
+      <% 1.upto(3) do |i| %><%= render TerrainTagComponent.for(s.terrain(i)) %><% end %>
+    </div>
+  <% end %>
+
+  <% event = { start: s.session.start_at.iso8601, end: s.session.end_at.iso8601, forMe: true, confirmedCount: 5, maxPlayers: 8, statusText: "Complet" } %>
+  <%= render layout: "ui_kit/specimen", locals: { component: "EventStatusComponent" } do %>
+    <div class="flex flex-wrap items-center gap-6">
+      <% %w[registered waitlisted open unavailable].each do |status| %>
+        <%= render EventStatusComponent.new(event: event.merge(status: status)) %>
+      <% end %>
+    </div>
+  <% end %>
+
+  <%= render layout: "ui_kit/specimen", locals: { component: "CourtSlotComponent" } do %>
+    <div>
+      <%= render CourtSlotComponent.new(starts_at: s.session.start_at, ends_at: s.session.end_at) do %>
+        <% { 1 => "registered", 2 => "open" }.each do |terrain, status| %>
+          <%= render CourtLineComponent.new(href: "#", title: "Jeu libre", terrain: TerrainTagComponent.for(s.terrain(terrain)), details: [ "300 crédits" ]) do %>
+            <%= render EventStatusComponent.new(event: event.merge(status: status)) %>
+          <% end %>
+        <% end %>
+      <% end %>
+    </div>
+  <% end %>
+
+  <%= render layout: "ui_kit/specimen", locals: { component: "CourtLineComponent", note: "Toujours dans un créneau (CourtSlotComponent), qui peut porter le jour." } do %>
+    <%= render CourtSlotComponent.new(starts_at: s.session.start_at, ends_at: s.session.end_at, day: s.session.start_at) do %>
+      <%= render CourtLineComponent.new(href: "#", title: "Une session seule sur son créneau", terrain: TerrainTagComponent.for(s.terrain(3))) %>
+    <% end %>
+  <% end %>
+
+  <%= render layout: "ui_kit/specimen", locals: { component: "WeekStripComponent" } do %>
+    <%= render WeekStripComponent.new(agenda: Sessions::MobileAgenda.new(events: [ event.merge(status: "registered") ], user: s.player, date_param: s.session.start_at.to_date.iso8601),
+                                      title: "Planning", path: ->(_date) { "#" }) %>
+  <% end %>
+
+  <%= render layout: "ui_kit/specimen", locals: { component: "PackCardComponent" } do %>
+    <div class="grid gap-4 sm:grid-cols-2">
+      <%= render PackCardComponent.new(title: "Pack 1000", description: "Pour jouer tout le mois", amount: 10, notice: "Plus petit pack suffisant") do |card| %>
+        <% card.with_actions { render(ButtonComponent.new(full_width: true)) { "Acheter" } } %>
+        1 000 crédits
+      <% end %>
+    </div>
+  <% end %>
+
+
   <%= render layout: "ui_kit/specimen", locals: { component: "SessionCardComponent" } do %>
     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       <%= render SessionCardComponent.new(state: s.card_state) %>
@@ -367,17 +448,15 @@
 
   <%= render layout: "ui_kit/specimen", locals: { component: "LeaderboardCardComponent" } do %>
     <div class="grid gap-4 sm:grid-cols-2">
-      <% LeaderboardCardComponent::ICON_TONES.each_key do |accent| %>
-        <%= render LeaderboardCardComponent.new(category: accent.to_s.humanize, icon: "trophy", accent: accent) do %>
-          <%= render RankingComponent.new(players: s.ranked_players.first(2)) %>
-        <% end %>
+      <%= render LeaderboardCardComponent.new(category: "Records", icon: "trophy") do %>
+        <%= render RankingComponent.new(players: s.ranked_players.first(2)) %>
       <% end %>
     </div>
   <% end %>
 
   <%# ——— Admin ——— %>
 
-  <h2 class="font-anton text-2xl uppercase tracking-tight text-gray-900">Admin</h2>
+  <h2 class="font-display text-2xl uppercase tracking-tight text-gray-900">Admin</h2>
 
   <%= render layout: "ui_kit/specimen", locals: { component: "Admin::DashboardTabsComponent" } do %>
     <div class="overflow-x-auto"><%= render Admin::DashboardTabsComponent.new(active_tab: "overview") %></div>

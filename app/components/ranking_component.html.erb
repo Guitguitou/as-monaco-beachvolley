@@ -10,7 +10,7 @@
       </label>
       <% if includes_me? %>
         <button type="button" data-action="ranking#locate"
-                class="inline-flex items-center gap-1.5 rounded-none border border-gray-200 bg-white px-3 py-2 text-xs font-bold uppercase tracking-wide text-gray-700 hover:border-brand hover:text-brand transition-colors">
+                class="inline-flex items-center gap-1.5 rounded-none border border-gray-200 bg-white px-3 py-2 text-xs font-bold uppercase tracking-wide text-gray-700 hover:border-gray-900 hover:text-gray-900 transition-colors">
           <%= lucide_icon("crosshair", class: "w-4 h-4", aria: { hidden: true }) %>
           Me trouver
         </button>
@@ -32,13 +32,13 @@
             </p>
             <% if player[:count] %>
               <div class="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-gray-100">
-                <div class="h-full rounded-full <%= player[:rank] <= 3 ? 'bg-brand' : 'bg-gray-400' %> origin-left animate-grow-x motion-reduce:animate-none"
+                <div class="h-full rounded-full <%= player[:rank] <= 3 ? 'bg-gray-900' : 'bg-gray-400' %> origin-left animate-grow-x motion-reduce:animate-none"
                      style="width: <%= bar_width(player) %>%"></div>
               </div>
             <% end %>
           </div>
           <p class="shrink-0 text-right leading-none">
-            <span class="font-anton text-lg tabular-nums text-gray-900"><%= score(player).value %></span>
+            <span class="font-display text-lg tabular-nums text-gray-900"><%= score(player).value %></span>
             <span class="block text-[10px] text-gray-500"><%= score(player).unit %></span>
           </p>
         </li>

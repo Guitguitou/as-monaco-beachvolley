@@ -1,26 +1,38 @@
-<%# Les liens conservent les autres filtres. FullCalendar actualise leur date
-    via data-filter-pill à chaque changement de semaine. %>
-<div id="terrain-tabs" class="flex gap-2 sm:gap-4 mb-4 sm:mb-6 overflow-x-auto whitespace-nowrap px-1"
-     role="group" aria-label="Filtrer par terrain">
-  <% all_terrains = [ nil, *Terrain.active.ordered ] %>
-  <% query = { terrain: params[:terrain].presence, for_me: (ActiveModel::Type::Boolean.new.cast(params[:for_me]) ? "1" : nil), date: params[:date], view: params[:view].presence }.compact %>
-
-  <% all_terrains.each do |terrain| %>
-    <% label = terrain&.name || "Tous" %>
-    <% active = params[:terrain].to_s == terrain&.id.to_s %>
-    <%= button(
-      label,
-      variant: :filter,
-      size: :small,
-      href: sessions_path(query.merge(terrain: terrain&.id)),
-      data: { filter_pill: "terrain" },
-      aria: { current: ("true" if active) }
-    ) %>
-  <% end %>
+<%# Une seule rangée : les terrains, puis « Pour moi ». Les liens conservent les
+    autres filtres ; FullCalendar actualise leur date via data-filter-pill à
+    chaque changement de semaine. %>
+<% for_me = ActiveModel::Type::Boolean.new.cast(params[:for_me]) %>
+<% query = { terrain: params[:terrain].presence, for_me: ("1" if for_me), date: params[:date], view: params[:view].presence }.compact %>
+<div class="flex items-stretch gap-2 sm:gap-3">
+  <div id="terrain-tabs" class="flex min-w-0 overflow-x-auto [scrollbar-width:none] border border-gray-300 bg-white" role="group" aria-label="Filtrer par terrain">
+    <% [ nil, *Terrain.active.ordered ].each do |terrain| %>
+      <%= render ButtonComponent.new(
+            variant: :filter, size: :small, class: "shrink-0 min-w-11 whitespace-nowrap max-[359px]:px-2",
+            href: sessions_path(query.merge(terrain: terrain&.id)),
+            data: { filter_pill: "terrain" },
+            aria: { current: ("true" if params[:terrain].to_s == terrain&.id.to_s) }
+          ) do %>
+        <% if terrain %>
+          <span class="h-2.5 w-2.5 shrink-0 max-sm:hidden <%= terrain.palette_color.swatch_class %>" aria-hidden="true"></span>
+          <span class="sm:hidden"><%= terrain.short_name %></span>
+          <span class="max-sm:sr-only"><%= terrain.name %></span>
+        <% else %>
+          Tous
+        <% end %>
+      <% end %>
+    <% end %>
+  </div>
+  <div id="audience-tabs" class="flex shrink-0 border border-gray-300 bg-white" role="group" aria-label="Filtrer par audience">
+    <%= render ButtonComponent.new(variant: :filter, size: :small, class: "whitespace-nowrap max-[359px]:gap-1 max-[359px]:px-2",
+                                   href: sessions_path(query.merge(for_me: ("1" unless for_me))),
+                                   data: { filter_pill: "audience" }, aria: { current: ("true" if for_me) }) do %>
+      <%= lucide_icon(for_me ? "check" : "user", class: "h-4 w-4", aria: { hidden: true }) %> Pour moi
+    <% end %>
+  </div>
 </div>
 
 <% if (params[:view].presence || "calendar") != "grid" %>
-  <div class="hidden sm:flex flex-wrap items-center gap-x-4 gap-y-1 mb-3 px-1 text-xs text-gray-500">
+  <div class="hidden sm:flex flex-wrap items-center gap-x-4 gap-y-1 mt-4 text-xs text-gray-600">
     <%# La forme porte le statut autant que la couleur (WCAG 1.4.1) :
         plein, hachuré, contour, estompé. %>
     <span class="flex items-center gap-1.5">
@@ -42,25 +54,3 @@
     </span>
   </div>
 <% end %>
-
-<div id="audience-tabs" class="flex gap-2 sm:gap-4 mb-4 sm:mb-6 overflow-x-auto whitespace-nowrap px-1"
-     role="group" aria-label="Filtrer par audience">
-  <% audience_options = [
-    { label: "Toutes les sessions", for_me: nil },
-    { label: "Sessions pour moi", for_me: "1" }
-  ] %>
-  <% audience_query = { terrain: params[:terrain].presence, date: params[:date], view: params[:view].presence }.compact %>
-  <% selected_for_me = ActiveModel::Type::Boolean.new.cast(params[:for_me]) ? "1" : nil %>
-
-  <% audience_options.each do |option| %>
-    <% active = selected_for_me.to_s == option[:for_me].to_s %>
-    <%= button(
-      option[:label],
-      variant: :filter,
-      size: :small,
-      href: sessions_path(audience_query.merge(for_me: option[:for_me])),
-      data: { filter_pill: "audience" },
-      aria: { current: ("true" if active) }
-    ) %>
-  <% end %>
-</div>

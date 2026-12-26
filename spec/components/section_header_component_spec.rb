@@ -4,7 +4,7 @@ RSpec.describe SectionHeaderComponent, type: :component do
   it "rend le titre en typographie display" do
     render_inline(described_class.new(title: "Mes stats"))
 
-    expect(page).to have_css("h2.font-anton.uppercase", text: "Mes stats")
+    expect(page).to have_css("h2.font-display", text: "Mes stats")
   end
 
   it "affiche le sous-titre quand il est fourni" do

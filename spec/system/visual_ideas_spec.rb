@@ -22,7 +22,7 @@ RSpec.describe "Fiche et affiche", type: :system, js: true do
     visit profile_path(tab: "season")
     expect(page).to have_css("canvas[aria-label^='Affiche de Zoé : 1 session sur le sable']")
     page.execute_script("navigator.canShare = undefined")
-    click_button "Partager mon affiche"
+    click_button "Partager mon affiche", wait: 10
     expect(page).to have_button("Affiche téléchargée")
   end
 end

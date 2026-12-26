@@ -32,7 +32,7 @@ RSpec.describe 'Calendar week persistence across terrain and audience switch', t
     expect(page).to have_current_path(/terrain=#{terrain.id}\b/)
 
     # Enable audience filter; the week and terrain should still be preserved
-    click_link 'Sessions pour moi'
+    click_link 'Pour moi'
     expect(page).to have_current_path(/\?(.+&)?date=#{expected_next_date}(&.+)?$/, url: true)
     expect(page).to have_current_path(/terrain=#{terrain.id}\b/)
     expect(page).to have_current_path(/for_me=1/)

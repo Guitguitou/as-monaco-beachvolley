@@ -13,8 +13,8 @@
 
     <%# Une inscription en liste d'attente n'était signalée nulle part. %>
     <% if @list.upcoming? && @list.waitlisted_count.positive? %>
-      <p class="mt-4 inline-flex items-center gap-2 border-l-4 border-orange-500 bg-orange-50 px-4 py-2 text-sm text-gray-700">
-        <%= lucide_icon("clock-alert", class: "w-4 h-4 shrink-0 text-orange-500", aria: { hidden: true }) %>
+      <p class="mt-4 inline-flex items-center gap-2 border border-amber-700 bg-amber-50 px-4 py-2 text-sm text-amber-950">
+        <%= lucide_icon("clock-alert", class: "w-4 h-4 shrink-0", aria: { hidden: true }) %>
         Tu es en liste d'attente sur
         <%= fr_pluralize(@list.waitlisted_count, "session", "sessions") %>.
       </p>

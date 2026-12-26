@@ -19,10 +19,16 @@ RSpec.describe TabsComponent, type: :component do
     render_inline(described_class.new(tabs: tabs))
 
     active = page.find_link("Toutes")
-    expect(active[:class]).to include("border-brand", "text-brand")
+    expect(active[:class]).to include("border-gray-900", "text-gray-900")
 
     inactive = page.find_link("Tournois")
     expect(inactive[:class]).to include("border-transparent", "text-gray-500")
+  end
+
+  it "annonce l'onglet actif et nomme la barre" do
+    render_inline(described_class.new(tabs: tabs, label: "Historique"))
+
+    expect(page).to have_css("nav[aria-label='Historique'] a[aria-current='page']", count: 1, text: "Toutes")
   end
 
   it "affiche la pastille de comptage quand count est présent" do

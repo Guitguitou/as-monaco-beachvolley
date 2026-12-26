@@ -1,25 +1,21 @@
 <% is_admin_or_owner = current_user&.admin? || current_user == @session.user %>
 <% confirmed_count = @session.registrations.loaded? ? @session.registrations.count(&:confirmed?) : @session.registrations.confirmed.count %>
-<% accent = Sessions::CardState::ACCENTS[@session.session_type] %>
 
 <% content_for :hero do %>
   <div class="session-hero">
   <%= render HeroComponent.new(
         title: (@session.title.presence || @session.display_name),
         variant: :white,
-        flush_title: true,
-        title_font: :anton
+        flush_title: true
       ) do |hero| %>
     <% hero.with_top do %>
       <%= render "hero_top", session: @session %>
     <% end %>
     <% hero.with_eyebrow do %>
-      <%= render BadgeComponent.new(
-            label: get_session_type_label(@session.session_type),
-            variant: Sessions::CardState::ACCENTS[@session.session_type] ? :"type_#{@session.session_type}" : :neutral,
-            icon: session_type_icon(@session.session_type),
-            size: :md
-          ) %>
+      <p class="text-sm font-medium text-gray-600"><%= render SessionTypeComponent.new(type: @session.session_type) %></p>
+      <% if @session.cancelled? %>
+        <%= render BadgeComponent.new(label: Sessions::Schedule.new(@session).cancellation_label, variant: :danger) %>
+      <% end %>
     <% end %>
     <% hero.with_meta do %>
       <%= render "hero_meta", session: @session %>
@@ -29,7 +25,7 @@
 <% end %>
 
 <%# pb-24 sur mobile : laisse la place à la barre d'action collée en bas %>
-<div class="max-w-6xl mx-auto px-4 py-8 pb-28 lg:pb-10">
+<div class="max-w-6xl mx-auto pb-28 lg:pb-10">
 
   <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 items-start">
     <div class="lg:col-span-2 min-w-0 space-y-6">
@@ -38,7 +34,7 @@
       <% end %>
 
       <% if @invitation && !@session.registrations.exists?(user_id: current_user.id) %>
-        <div class="flex items-center gap-3 border-l-4 border-brand bg-brand/5 px-4 py-3">
+        <div class="flex items-center gap-3 border border-gray-900 bg-white px-4 py-3">
           <%= render AvatarComponent.new(user: @invitation.inviter, size: :sm) %>
           <p class="text-sm text-gray-900">
             <span class="font-semibold"><%= @invitation.inviter.full_name %></span> t'invite à jouer.
@@ -50,7 +46,7 @@
       <% if @session.description.present? %>
         <%= render CardComponent.new(padding: :lg) do |card| %>
           <% card.with_header do %>
-            <h3 class="font-bebas-neue text-xl tracking-wider uppercase text-gray-900">Description</h3>
+            <h2 class="font-display text-2xl leading-none text-gray-900">Description</h2>
           <% end %>
           <div class="prose prose-sm max-w-none text-gray-800">
             <%= simple_format(@session.description) %>
@@ -60,29 +56,15 @@
 
       <%= render CardComponent.new(padding: :lg) do |card| %>
         <% card.with_header do %>
-          <div class="flex items-center justify-between gap-3 flex-wrap">
-            <h3 class="font-bebas-neue text-xl tracking-wider uppercase text-gray-900">
-              <% if @session.max_players.present? %>
-                Participants (<%= confirmed_count %>/<%= @session.max_players %>)
-              <% else %>
-                Participants
-              <% end %>
-            </h3>
-            <% if (label = spots_left_label(confirmed_count, @session.max_players)) %>
-              <%= render BadgeComponent.new(
-                    label: label,
-                    variant: label == "Complet" ? :destructive : :success,
-                    size: :sm
-                  ) %>
-            <% end %>
-          </div>
+          <h2 class="font-display text-2xl leading-none text-gray-900">Participants</h2>
+          <div class="mb-6 mt-4"><%= render SpotsGaugeComponent.new(confirmed: confirmed_count, max: @session.max_players) %></div>
         <% end %>
 
         <% if @session.user %>
           <div class="mb-4 flex items-center gap-3 border-b border-gray-100 pb-4">
-            <%= render AvatarComponent.new(user: @session.user, size: :md) %>
+            <%= render AvatarComponent.new(user: @session.user, size: :md, variant: :dark) %>
             <div class="min-w-0">
-              <p class="text-[11px] font-bold uppercase tracking-wide text-gray-500">
+              <p class="text-[13px] text-gray-600">
                 <%= @session.entrainement? || @session.coaching_prive? ? "Coach" : "Responsable" %>
               </p>
               <p class="font-semibold text-gray-900 truncate"><%= @session.user.full_name %></p>
@@ -92,19 +74,13 @@
 
         <%= render CourtViewComponent.new(session: @session, players: @session.registrations.confirmed.includes(:user).order(:created_at).map(&:user), current_user: current_user) %>
 
-        <% if @session.max_players.present? %>
-          <div class="mb-4">
-            <%= render ProgressBarComponent.new(value: confirmed_count, max: @session.max_players, variant: accent || :primary, height: :sm) %>
-          </div>
-        <% end %>
-
         <%= render "participants" %>
       <% end %>
 
       <% if user_signed_in? && @session.entrainement? && is_admin_or_owner %>
         <%= render CardComponent.new(padding: :lg) do |card| %>
           <% card.with_header do %>
-            <h3 class="font-bebas-neue text-xl tracking-wider uppercase text-gray-900">Notes du coach</h3>
+            <h2 class="font-display text-2xl leading-none text-gray-900">Notes du coach</h2>
           <% end %>
           <div class="mb-3 text-sm text-gray-600">Thème, retours, informations utiles (visible uniquement par les coachs et admins)</div>
           <%= form_with model: @session, url: session_path(@session), method: :put, local: true do |f| %>
@@ -128,7 +104,7 @@
       <% elsif user_signed_in? && @session.entrainement? && (current_user.admin? || current_user.coach?) && @session.coach_notes.present? %>
         <%= render CardComponent.new(padding: :lg) do |card| %>
           <% card.with_header do %>
-            <h3 class="font-bebas-neue text-xl tracking-wider uppercase text-gray-900">Notes du coach</h3>
+            <h2 class="font-display text-2xl leading-none text-gray-900">Notes du coach</h2>
           <% end %>
           <div class="prose prose-sm max-w-none whitespace-pre-line text-gray-800"><%= @session.coach_notes %></div>
         <% end %>
@@ -137,7 +113,7 @@
 
     <div class="lg:col-span-1 min-w-0 space-y-6">
       <div class="hidden lg:block">
-        <%= render CardComponent.new(padding: :lg, class_name: "border-2 border-brand/20 lg:sticky lg:top-20 lg:self-start") do %>
+        <%= render CardComponent.new(padding: :lg, class_name: "border-gray-900 lg:sticky lg:top-20 lg:self-start") do %>
           <%= render "hero_cta", session: @session %>
         <% end %>
       </div>
@@ -148,7 +124,7 @@
 
       <%= render CardComponent.new(padding: :lg) do |card| %>
         <% card.with_header do %>
-          <h3 class="font-bebas-neue text-sm tracking-wider uppercase text-gray-600">Informations</h3>
+          <h2 class="font-display text-2xl leading-none text-gray-900">Informations</h2>
         <% end %>
         <%= render "informations" %>
       <% end %>
@@ -165,6 +141,6 @@
 </div>
 
 <% content_for :sticky_action_bar, true %>
-<div class="lg:hidden fixed bottom-0 inset-x-0 z-40 border-t border-gray-200 bg-white/95 backdrop-blur px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-2px_8px_rgba(0,0,0,0.06)]">
+<div class="club-action-bar lg:hidden fixed bottom-0 inset-x-0 z-40 border-t border-gray-200 bg-white px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
   <%= render "hero_cta", session: @session %>
 </div>

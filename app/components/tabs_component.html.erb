@@ -1,7 +1,7 @@
-<nav class="mb-4 flex flex-wrap gap-1 border-b border-gray-200 overflow-x-auto">
+<nav class="mb-4 flex flex-wrap gap-1 border-b border-gray-200 overflow-x-auto overflow-y-hidden" aria-label="<%= label %>">
   <% tabs.each do |tab| %>
     <% active = tab[:active] %>
-    <%= link_to tab[:href], class: tab_classes(active), data: link_data do %>
+    <%= link_to tab[:href], class: tab_classes(active), data: link_data, aria: { current: ("page" if active) } do %>
       <% if tab[:icon].present? %>
         <%= lucide_icon(tab[:icon].to_s, class: "w-4 h-4") %>
       <% end %>

@@ -8,14 +8,6 @@ module Sessions
   # éviter les N+1. Le rafraîchissement Turbo Stream d'une seule carte passe par
   # `Sessions::SingleCardState`, qui calcule tout lui-même.
   class CardState
-    ACCENTS = {
-      "entrainement" => :training,
-      "jeu_libre" => :free_play,
-      "coaching_prive" => :private_coaching,
-      "tournoi" => :tournament,
-      "stage" => :stage
-    }.freeze
-
     def initialize(session:, user:, registration:, confirmed_count:, conflict:, balance:, user_level_ids: nil, weekly_rank: nil)
       @session = session
       @user = user
@@ -28,10 +20,6 @@ module Sessions
     end
 
     attr_reader :session, :registration, :confirmed_count, :balance
-
-    def accent
-      ACCENTS[session.session_type]
-    end
 
     def registered?
       registration&.confirmed?

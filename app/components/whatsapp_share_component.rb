@@ -40,14 +40,14 @@ class WhatsappShareComponent < ApplicationComponent
     case size.to_sym
     when :small then "px-3 py-2 text-sm"
     when :large then "px-5 py-3 text-base"
-    else "px-4 py-2 text-sm"
+    else "min-h-11 px-4 py-2 text-sm"
     end
   end
 
   def variant_classes
     case variant.to_sym
     when :secondary
-      "bg-gray-100 border border-gray-200 text-gray-900 hover:bg-gray-200 focus:ring-brand"
+      "bg-white border border-gray-300 text-gray-900 hover:border-gray-900 focus:ring-gray-900"
     when :ghost
       "bg-transparent border border-transparent text-gray-900 hover:bg-gray-100 focus:ring-gray-400"
     else # :primary — vert WhatsApp

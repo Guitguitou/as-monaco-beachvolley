@@ -9,7 +9,7 @@ RSpec.describe Admin::ConfigurationTabsComponent, type: :component do
     expect(page).to have_css("h1", text: "Configuration")
     expect(page).to have_link("Règles du club", href: "/admin/regles-du-club")
     expect(page).to have_link("Intégrations", href: "/admin/connexions-claude")
-    expect(page).to have_css("a.border-brand", text: "Terrains")
+    expect(page).to have_css("a.border-gray-900", text: "Terrains")
   end
 
   it "affiche les actions de l'onglet dans l'en-tête" do

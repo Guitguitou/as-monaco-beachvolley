@@ -1,6 +1,7 @@
 // Configure your import map in config/importmap.rb. Read more: https://github.com/rails/importmap-rails
 import "@hotwired/turbo-rails"
 import "controllers"
+import "focus_keeper"
 
 // External links handler - automatically opens external links in new tabs
 document.addEventListener('DOMContentLoaded', function() {

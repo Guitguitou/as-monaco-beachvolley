@@ -6,11 +6,13 @@
          data-poster-unit-value="<%= unit %>"
          data-poster-lines-value="<%= lines.to_json %>">
   <div>
-    <h2 class="font-anton text-4xl uppercase leading-none">Ton affiche</h2>
+    <h2 class="font-display text-4xl uppercase leading-none">Ton affiche</h2>
     <p class="mt-3 max-w-md text-sm text-gray-200"><%= stats.sessions_played %> <%= unit %>. Garde-la ou envoie-la à ton équipe.</p>
-    <button type="button" data-action="poster#share" class="mt-5 inline-flex min-h-11 items-center gap-2 bg-brand px-5 text-sm font-semibold text-white hover:bg-brand-dark">
-      <%= lucide_icon("share-2", size: 18, aria: { hidden: true }) %> <span data-poster-target="label">Partager mon affiche</span>
+    <%# Actif une fois l'image prête (cf. poster_controller). %>
+    <button type="button" disabled data-poster-target="button" data-action="poster#share" class="mt-5 inline-flex min-h-11 items-center gap-2 bg-brand px-5 text-sm font-semibold text-white hover:bg-brand-dark disabled:opacity-50">
+      <%= lucide_icon("share-2", size: 18, aria: { hidden: true }) %> <span data-poster-target="label">Préparation…</span>
     </button>
+    <p class="sr-only" role="status" data-poster-target="status"></p>
   </div>
   <canvas data-poster-target="canvas" width="1080" height="1350" class="w-full max-w-64 justify-self-center" role="img"
           aria-label="Affiche de <%= name %> : <%= stats.sessions_played %> <%= unit %>, <%= lines.join(", ") %>"></canvas>

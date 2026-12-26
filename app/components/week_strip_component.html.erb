@@ -1,0 +1,25 @@
+<div>
+  <div class="flex items-center justify-between gap-2">
+    <h2 class="club-display"><%= title %></h2>
+    <div class="flex items-center text-sm font-semibold">
+      <%= link_to path.call(agenda.previous_week), class: "club-arrow", aria: { label: "Semaine précédente" } do %>
+        <%= lucide_icon("chevron-left", size: 18, aria: { hidden: true }) %>
+      <% end %>
+      <span class="first-letter:uppercase inline-block"><%= l(agenda.day, format: "%B") %></span>
+      <%= link_to path.call(agenda.next_week), class: "club-arrow -mr-3", aria: { label: "Semaine suivante" } do %>
+        <%= lucide_icon("chevron-right", size: 18, aria: { hidden: true }) %>
+      <% end %>
+    </div>
+  </div>
+  <nav class="club-days mt-2" aria-label="Jours de la semaine">
+    <% agenda.week.each do |day| %>
+      <%= link_to path.call(day.date), aria: { current: ("date" if day.date == agenda.day), label: day_label(day) } do %>
+        <span class="<%= "is-today" if day.today? %>"><%= l(day.date, format: "%a").first(3) %></span>
+        <b><%= day.date.day %></b>
+        <span class="club-days-dots" aria-hidden="true">
+          <% dots(day).each do |status| %><i class="<%= "is-mine" if MINE.include?(status) %>"></i><% end %>
+        </span>
+      <% end %>
+    <% end %>
+  </nav>
+</div>

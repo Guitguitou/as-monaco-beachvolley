@@ -9,12 +9,12 @@ class AvatarComponent < ApplicationComponent
     xs: "h-7 w-7 text-[10px]",
     sm: "h-9 w-9 text-xs",
     md: "h-10 w-10 text-sm",
-    lg: "h-14 w-14 text-lg font-anton",
-    xl: "h-16 w-16 sm:h-20 sm:w-20 text-2xl sm:text-3xl font-anton"
+    lg: "h-14 w-14 text-lg font-display",
+    xl: "h-16 w-16 sm:h-20 sm:w-20 text-2xl sm:text-3xl font-display"
   }.freeze
   VARIANTS = {
     solid: "bg-brand text-white",
-    light: "bg-brand/10 text-brand-dark",
+    light: "bg-gray-200 text-gray-900",
     dark: "bg-gray-900 text-white"
   }.freeze
 

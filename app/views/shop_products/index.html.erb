@@ -13,7 +13,7 @@
         <%= render "shop/photo", color: entry.colors.first, size: "w-full aspect-square" %>
         <div class="flex flex-col gap-1 py-4">
           <span class="text-[11px] font-semibold uppercase tracking-wider text-gray-500"><%= entry.product.brand %></span>
-          <span class="font-anton text-xl text-gray-900 leading-snug group-hover:text-brand"><%= entry.product.name %></span>
+          <span class="font-display text-xl text-gray-900 leading-snug group-hover:text-brand"><%= entry.product.name %></span>
           <div class="mt-1 flex items-center justify-between gap-2">
             <span class="text-sm font-bold text-gray-900">
               <%= "dès " if prices.many? %><%= number_to_currency(prices.min, unit: "€", precision: 2) %>

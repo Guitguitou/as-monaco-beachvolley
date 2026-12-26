@@ -3,13 +3,8 @@
 <turbo-frame id="session_preview" target="_top">
   <div class="space-y-4">
     <div>
-      <%= render BadgeComponent.new(
-            label: get_session_type_label(@session.session_type),
-            variant: Sessions::CardState::ACCENTS[@session.session_type] ? :"type_#{@session.session_type}" : :neutral,
-            icon: session_type_icon(@session.session_type),
-            size: :sm
-          ) %>
-      <h2 class="mt-2 font-anton text-2xl uppercase leading-tight text-gray-900"><%= @session.title.presence || @session.display_name %></h2>
+      <p class="pr-10 text-sm font-medium text-gray-600"><%= render SessionTypeComponent.new(type: @session.session_type) %></p>
+      <h2 class="mt-1 pr-10 font-display text-3xl leading-none text-gray-900"><%= @session.title.presence || @session.display_name %></h2>
     </div>
 
     <%= render "hero_meta", session: @session, compact: true %>
@@ -20,16 +15,14 @@
     <% else %>
       <% confirmed = @session.registrations.confirmed.includes(:user).to_a %>
       <% if confirmed.any? || @session.max_players.present? %>
-        <div class="flex items-center justify-between gap-3">
+        <%= render SpotsGaugeComponent.new(confirmed: confirmed.size, max: @session.max_players) %>
+        <% if confirmed.any? %>
           <div class="flex -space-x-1">
             <% confirmed.first(5).each do |registration| %>
               <%= render AvatarComponent.new(user: registration.user, size: :xs, variant: :light, ring: true) %>
             <% end %>
           </div>
-          <% if (label = spots_left_label(confirmed.size, @session.max_players)) %>
-            <%= render BadgeComponent.new(label: label, variant: label == "Complet" ? :destructive : :success, size: :sm) %>
-          <% end %>
-        </div>
+        <% end %>
       <% end %>
 
       <%= render "hero_cta", session: @session %>

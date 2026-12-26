@@ -33,4 +33,19 @@ RSpec.describe "Clavier et lecteurs d'écran", type: :system, js: true do
     label = find(".fc-event[aria-label], .court-rows button[aria-label]", match: :first)["aria-label"]
     expect(label).to include(match.start_at.strftime("%H:%M"), match.title)
   end
+
+  it "garde le focus sur le jour choisi, puis sur la carte après l'inscription" do
+    login_as create(:user).tap { |user| user.balance.update!(amount: 1000) }, scope: :user
+    match = create(:session, :jeu_libre)
+    visit home_path
+    day = Date.current.end_of_week.iso8601
+    day = Date.current.beginning_of_week.iso8601 if day == Date.current.iso8601
+    find(".club-days a[href*='#{day}']").send_keys(:enter)
+    expect(page).to have_css(".club-days a[aria-current='date'][href*='#{day}']:focus")
+
+    visit sessions_path(view: "grid")
+    within("#session_card_#{match.id}") { find_button("Je m'inscris").send_keys(:enter) }
+    expect(page).to have_css("#session_card_#{match.id}", text: "Inscrit")
+    expect(page).to have_css("#session_card_#{match.id} :focus")
+  end
 end

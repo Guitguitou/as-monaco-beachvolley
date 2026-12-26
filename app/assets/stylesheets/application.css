@@ -1,60 +1,91 @@
 /*
- * This is a manifest file that'll be compiled into application.css.
+ * Identité du club, chargée après Tailwind : vues publiques, membres et gestion
+ * partagent les mêmes repères.
  *
- * With Propshaft, assets are served efficiently without preprocessing steps. You can still include
- * application-wide styles in this file, but keep in mind that CSS precedence will follow the standard
- * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
- * depending on specificity.
- *
- * Consider organizing styles into separate files for maintainability.
+ * « Tableau de marque » : l'heure et les places sont les chiffres forts, le reste
+ * se tait. Une couleur, un rôle :
+ *   - rouge  : l'action principale et « tu joues » ;
+ *   - encre  : l'état sélectionné (filtre, jour, onglet) et le texte ;
+ *   - ambre  : la liste d'attente ;
+ *   - terrain : un petit repère carré, jamais une surface (sauf le jour J).
  */
-
-/* Identité du club : les vues publiques, membres et gestion partagent les mêmes repères. */
 body.club {
-  --paper: #fcfbf8;
-  --rule: #deddd9;
+  --paper: #f6f6f4;
+  --rule: #dededa;
+  --color-ink: #14161a;
   --color-brand: #d50f22;
-  --color-gray-900: #161616;
-  --color-gray-50: #f7f6f3;
+  --color-gray-900: #14161a;
+  --color-gray-50: #f6f6f4;
   --color-gray-200: var(--rule);
-  --color-gray-500: #5c6370;
+  --color-gray-500: #5b6069;
   --color-brand-on-dark: #ff6f78;
-  --display: Impact, Anton, "Arial Narrow", sans-serif;
   background: var(--paper);
-  color: #161616;
-  font-family: Arial, sans-serif;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  accent-color: var(--color-ink);
 }
+.club ::selection {background:var(--color-ink);color:white}
 .club :where(a,button,input,select,textarea,summary):focus-visible {
   outline: 3px solid #2066bb;
   outline-offset: 3px;
 }
-.club :is(.font-anton,.font-bebas-neue,.club-display,.club-wordmark,.club-aside h2,.club-cover h1,main h1,.club-hero h1) {
-  font-family: var(--display);
-  font-weight: 400;
-  letter-spacing: 0;
+/* Un conteneur défilant rognerait un contour extérieur : il passe à l'intérieur. */
+.club .overflow-x-auto :focus-visible {outline-offset:-3px}
+.club .overflow-x-auto [aria-current=true]:focus-visible,.club-days a[aria-current=date]:focus-visible,.court-rows .status-registered:focus-visible {outline-color:white}
+.club-days a:focus-visible {outline-offset:-3px}
+/* Les barres fixes ne recouvrent pas l'élément qui reçoit le focus. */
+@media(max-width:1023px){
+  html {scroll-padding-block:72px 80px}
+  html:has(.club-action-bar) {scroll-padding-bottom:200px}
+}
+
+/* Titres et chiffres : Archivo condensée et grasse. */
+.club :is(.font-display,.club-display,.club-wordmark,.club-cover h1,.club-page-head h1,main h1,.club-hero h1) {
+  font-family: var(--font-display);
+  font-stretch: 66%;
+  font-weight: 800;
+  letter-spacing: -.005em;
   text-transform: uppercase;
   overflow-wrap: anywhere;
 }
-.club .club-display,.club main h1 {font-size:clamp(1.9rem,3vw,2.6rem);line-height:1.08}
+.club :is(.tabular-nums,time,table) {font-variant-numeric:tabular-nums}
+.club .club-display,.club main h1 {font-size:clamp(1.75rem,2.4vw,2.25rem);line-height:1.05}
+
+/* Coque */
 .club .club-wordmark,.club-balance,.club-link,.club-arrow,.club-cover-link {
   display:inline-flex; align-items:center; gap:10px; min-height:44px;
 }
-.club .club-wordmark {font-size:20px;line-height:1;white-space:nowrap}
-.club-wordmark small {display:block;font:800 9px Arial;letter-spacing:1.45px;margin-top:4px}
-.club-balance {font-size:14px;gap:5px}
-.club-link {font-weight:700;color:var(--color-brand);font-size:14px}
-.club-arrow {width:40px;justify-content:center}
-.club :is(.club-link,.club-balance):hover {text-decoration:underline}
-.club-page-head {border-bottom:1px solid var(--rule)}
-.club-page-head>div {padding-block:clamp(22px,3vw,44px)}
-.club .club-page-head h1,.club .club-hero h1 {font-size:clamp(2.4rem,4.6vw,4.2rem);line-height:1.06}
-.club .club-hero h1 {max-width:28ch}
+.club .club-wordmark {font-size:21px;line-height:.95;white-space:nowrap}
+.club-wordmark small {display:block;font-stretch:100%;font-weight:600;font-size:10px;letter-spacing:.09em;margin-top:4px}
+.club-balance {font-size:14px;gap:5px;padding-inline:4px}
+.club-balance strong {font-stretch:75%;font-weight:800;font-size:18px;font-variant-numeric:tabular-nums}
+.club-link {font-weight:600;font-size:14px;text-decoration:underline;text-decoration-color:#a8a9a5;text-underline-offset:5px}
+.club-arrow {width:44px;justify-content:center}
+.club :is(.club-link,.club-balance,.club-arrow):hover {text-decoration-color:currentColor;background:#ebebe7}
+/* Même gouttière que <main> : en-têtes et contenu partagent leur bord gauche. */
+.club :is(.club-page-head,.club-hero,.club-cover) {padding-inline:16px}
+@media(min-width:640px){.club :is(.club-page-head,.club-hero,.club-cover) {padding-inline:24px}}
+@media(min-width:1024px){.club :is(.club-page-head,.club-hero,.club-cover) {padding-inline:32px}}
+.club-page-head>div {padding-block:clamp(16px,2vw,28px) clamp(8px,1vw,14px)}
+.club .club-page-head h1,.club .club-hero h1 {font-size:clamp(2rem,3.6vw,3.25rem);line-height:1}
+.club .club-hero h1 {max-width:24ch}
 .club :is(.shadow-sm,.shadow-md) {box-shadow:none}
 .club main :is(button,input:not([type=radio],[type=checkbox],[type=range]),select,textarea,table) {border-radius:0}
-.club main thead {background:#f1efea}
-.club main th {letter-spacing:.06em}
-.club main tbody tr:hover {background:#faf8f3}
-.club .club-cover {background:#121216;color:white;position:relative;isolation:isolate}
+.club main thead {background:#efefeb}
+.club main th {letter-spacing:.04em}
+.club main tbody tr:hover {background:#fafaf8}
+.club main [role=tab] {min-height:44px}
+.club .club-header nav summary:focus-visible {outline-offset:-3px}
+.club .club-header nav details[open]>summary {background:var(--color-ink);color:white}
+.club .club-header dialog {border:0}
+.club .club-header .club-balance {white-space:nowrap}
+.club.admin header .club-display {font-size:21px}
+.club.admin main {padding:clamp(16px,3vw,44px);max-width:100%}
+.club.admin aside .club-display {font-size:23px}
+.club.admin aside {flex-shrink:0}
+
+/* Photo du club */
+.club .club-cover {background:#14161a;color:white;position:relative;isolation:isolate}
 .club .club-cover::before,.club .club-landing-photo {
   background-image:linear-gradient(90deg,#090b13e6,#11111a77 45%,transparent 80%),var(--courts);
   background-repeat:no-repeat;
@@ -63,59 +94,108 @@ body.club {
 }
 .club .club-cover::before {content:"";position:absolute;inset:0;z-index:-1}
 .club .club-landing-photo {background-size:max(138%,185vh) auto;background-position:8% 65%}
-.club-cover-inner {max-width:1192px;margin:auto;padding:52px 20px}
-.club-kicker {font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
-.club .club-cover h1 {font-size:clamp(64px,8.5vw,120px);line-height:1;letter-spacing:-.02em;margin:20px 0 16px;max-width:19ch;text-wrap:balance}
-.club-meta,.club-cover-actions {display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;font-size:18px}
-.club-meta span+span {padding-left:18px;border-left:1px solid #ffffff99}
-.club-cover-link {margin-top:28px;background:white;color:#161616;padding:0 20px;gap:25px;min-height:50px;font-weight:700;font-size:14px}
-.club-cover-actions {margin-top:28px}
-.club-cover-actions .club-cover-link {margin:0}
-.club-cover-link svg {color:var(--color-brand)}
-.club .club-cover.is-match-day {border-top:10px solid var(--terrain-color,var(--color-brand))}
-.club-cover-court {background:var(--terrain-color,var(--color-brand));color:var(--terrain-text,white);padding:4px 12px!important;border:0!important;font-weight:700}
-.club-cover-link:hover {background:#f1f0ee}
-.club-layout {display:grid;grid-template-columns: minmax(0,2.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
-.club-aside {border-left:1px solid var(--rule);padding:6px 0 0 40px}
-.club-aside h2 {font-size:clamp(32px,3.4vw,48px);line-height:1.06;margin:32px 0 16px;text-wrap:balance}
-.club-aside p:not(.club-kicker) {color:#505050;line-height:1.6;margin-bottom:12px}
-.club-days {border-block:1px solid var(--rule)}
-.club-days>a {display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;padding:13px 0;font:700 11px Arial;text-transform:uppercase}
-.club-days b {font-size:22px}
-.club-days a:hover {background:#efede9}
-.club-days a[aria-current=date] {background:var(--color-brand);color:white}
-.club-match {display:grid;grid-template-columns:80px minmax(0,1fr) auto 16px;gap:20px;align-items:center;padding:20px 4px;border-bottom:1px solid var(--rule);font-size:17px;font-weight:700;overflow-wrap:anywhere}
-.club-match:hover {color:var(--color-brand)}
-.club-match strong {font:26px var(--display);white-space:nowrap}
-.club-match small {display:block;font-weight:400;font-size:13px;color:#575757;margin-top:4px}
-.club-status {font-size:13px;max-width:14ch;text-align:right}
-.club.admin main {padding:clamp(16px,3vw,44px);max-width:100%}
-.club.admin aside .club-display {font-size:23px}
-.club.admin aside {flex-shrink:0}
-@media(max-width:900px){
-  .club-layout {grid-template-columns:1fr;gap:20px}
-  .club-aside {border-left:none;border-top:1px solid var(--rule);padding:22px 0 0}
-  .club-aside h2 {margin:12px 0}
+.club-cover-inner {max-width:1152px;margin:auto;padding-block:28px 32px}
+.club .club-cover h1 {font-size:clamp(2.75rem,6vw,4.5rem);line-height:.95;margin-bottom:10px;text-wrap:balance}
+.club-cover-status {font-size:clamp(1.25rem,2.4vw,1.75rem);line-height:1.1;margin-bottom:14px}
+.club-cover-link {margin-top:18px;background:var(--color-brand);color:white;padding:0 20px;min-height:48px;font-weight:600;font-size:15px}
+.club-cover-link:hover {background:var(--color-brand-dark)}
+
+/* Billet de match : le talon se détache le long des pointillés. */
+.club-pass {--notch:9px;display:grid;color:var(--color-ink)}
+.club-pass-main,.club-pass-stub {position:relative;background:white;padding:18px}
+.club-pass-main {
+  mask:radial-gradient(circle var(--notch) at 0 100%,#0000 96%,#000) 0 0/51% 100% no-repeat,
+       radial-gradient(circle var(--notch) at 100% 100%,#0000 96%,#000) 100% 0/51% 100% no-repeat;
 }
-@media(max-width:639px){
-  .club .club-wordmark {font-size:17px;gap:7px}
-  .club-wordmark small {font-size:8px;letter-spacing:1px}
-  .club .club-cover::before {background-size:100% 100%,max(138%,760px) auto;background-position:22% 84%}
-  .club-cover-inner {padding:36px 18px}
-  .club .club-cover h1 {font-size:clamp(38px,13.4vw,80px)}
-  .club-meta {font-size:15px;gap:7px 12px}
-  .club-meta span+span {border:0;padding:0}
-  .club-cover-actions {margin-top:20px}
-  .club-cover-link {min-height:45px;padding:0 15px}
-  .club-kicker {font-size:10px}
-  .club-days>a {padding:10px 0;font-size:10px}
-  .club-days b {font-size:18px}
-  .club-match {grid-template-columns:62px minmax(0,1fr) auto;gap:10px;padding:16px 0;font-size:15px}
-  .club-match strong {font-size:20px}
-  .club-match small,.club-status {font-size:12px}
-  .club-status {max-width:10ch}
-  .club main :is(input:not([type=checkbox],[type=radio]),select,textarea) {font-size:16px}
+.club-pass-stub {
+  mask:radial-gradient(circle var(--notch) at 0 0,#0000 96%,#000) 0 0/51% 100% no-repeat,
+       radial-gradient(circle var(--notch) at 100% 0,#0000 96%,#000) 100% 0/51% 100% no-repeat;
 }
+.club-pass-stub::before {content:"";position:absolute;inset:-1px 16px auto;border-top:2px dashed #b9bab5}
+.club-pass-time {font-size:clamp(4.5rem,21vw,7.5rem);line-height:.78;font-variant-numeric:tabular-nums;letter-spacing:-.02em!important}
+.club .club-pass h1 {font-size:clamp(1.75rem,3.4vw,2.75rem);margin:0}
+.club .club-cover.is-match-day .club-pass-main {border-top:8px solid var(--terrain-color,var(--color-brand))}
+.club .club-cover.is-match-day .terrain-tag {background:var(--terrain-color);color:var(--terrain-text);padding:3px 9px}
+.club .club-cover.is-match-day .terrain-tag i {display:none}
+@media(min-width:900px){
+  .club-cover-inner {padding-block:40px 48px}
+  .club-pass {grid-template-columns:minmax(0,1fr) 320px}
+  .club-pass-main {padding:28px 32px;
+    mask:radial-gradient(circle var(--notch) at 100% 0,#0000 96%,#000) 0 0/100% 51% no-repeat,
+         radial-gradient(circle var(--notch) at 100% 100%,#0000 96%,#000) 0 100%/100% 51% no-repeat}
+  .club-pass-stub {padding:28px;
+    mask:radial-gradient(circle var(--notch) at 0 0,#0000 96%,#000) 0 0/100% 51% no-repeat,
+         radial-gradient(circle var(--notch) at 0 100%,#0000 96%,#000) 0 100%/100% 51% no-repeat}
+  .club-pass-stub::before {inset:16px auto 16px -1px;border-top:0;border-left:2px dashed #b9bab5}
+}
+@media(prefers-reduced-motion:no-preference){
+  .club-pass {animation:pass-up 380ms var(--ease-out-soft) backwards}
+}
+
+/* Repère de terrain : un carré de sa couleur, puis son nom. */
+.terrain-tag {display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.terrain-tag i {width:9px;height:9px;flex-shrink:0;background:var(--terrain-color,#a1a1aa)}
+
+/* Jauge de places : une case par place, pleine quand elle est prise. */
+.spots-cells {display:flex;gap:2px;height:8px}
+.spots-cells i {flex:1;min-width:2px;background:white;box-shadow:inset 0 0 0 1px #9b9d9a}
+.spots-cells i.is-taken {background:var(--color-ink);box-shadow:none}
+.spots-cells.is-compact {width:72px;height:6px;gap:1px}
+
+/* Mon terrain : le planning mène, le reste s'aligne à côté ou dessous. */
+.club-layout {display:grid;gap:40px}
+.club-layout>* {min-width:0}
+.club .club-layout turbo-frame[busy] {opacity:.65}
+@media(min-width:1024px){
+  .club-layout {grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:48px 56px}
+  .club-layout>.is-wide {grid-column:1/-1}
+  .club-layout>.is-side {grid-area:1/2;padding-top:10px}
+}
+
+/* Bandeau des sept jours : le jour choisi est à l'encre. */
+.club-days {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));background:white;border:1px solid var(--rule)}
+.club-days>a {display:flex;align-items:center;flex-direction:column;gap:2px;padding:9px 0 8px;font-size:12px;font-weight:500;color:var(--color-gray-500)}
+.club-days b {font-stretch:70%;font-weight:800;font-size:24px;line-height:1.05;color:var(--color-ink);font-variant-numeric:tabular-nums}
+.club-days a:hover {background:#efefeb}
+.club-days a[aria-current=date],.club-days a[aria-current=date] b {background:var(--color-ink);color:white}
+.club-days .is-today {text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.club-days-dots {display:flex;gap:3px;height:6px}
+.club-days-dots i {width:6px;height:6px;border-radius:999px;background:#7d8086}
+.club-days-dots i.is-mine {width:14px;background:var(--color-brand)}
+.club-days a[aria-current=date] .club-days-dots i:not(.is-mine) {background:#8c8f94}
+.club-days a[aria-current=date] .club-days-dots i.is-mine {background:white}
+
+/* Créneau : l'heure une seule fois à gauche, une ligne par terrain à droite. */
+.court-slot {display:grid;grid-template-columns:78px minmax(0,1fr);border-bottom:1px solid var(--rule);position:relative}
+.court-slot h3 {padding:15px 0;font-size:12px;font-weight:500;color:var(--color-gray-500);line-height:1.3}
+.court-slot h3 time {display:block;font-stretch:68%;font-weight:800;font-size:29px;line-height:.95;color:var(--color-ink)}
+.court-slot h3 b {display:block;font-weight:600;color:var(--color-ink);margin-bottom:4px}
+.court-line {display:flex;align-items:center;gap:12px;min-height:60px;padding:12px 0;font-size:16px}
+.court-line+.court-line {border-top:1px solid var(--rule)}
+.court-line:only-child::after {content:"";position:absolute;inset:0}
+.court-line:hover .court-line-title {text-decoration:underline;text-underline-offset:4px}
+.court-line-body {flex:1;min-width:0;overflow-wrap:anywhere}
+.court-line-title {display:block;font-weight:600;line-height:1.25}
+.court-line-details {display:flex;flex-wrap:wrap;gap:2px 10px;margin-top:4px;font-size:13px;color:var(--color-gray-500)}
+.court-line-details>span {max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* FullCalendar : plusieurs terrains sur le même créneau. */
+.club .fc .parallel-slot {border:1px solid #a8a9a5;background:white;color:var(--color-ink);border-radius:0;overflow:hidden}
+.court-rows {display:grid;grid-auto-rows:minmax(34px,1fr);height:100%;overflow:auto}
+.court-rows button {display:flex;align-items:center;padding:2px 4px;gap:5px;text-align:left;font-size:12px;font-weight:600;container-type:inline-size}
+.court-rows button+button {border-top:1px solid var(--rule)}
+.court-rows button:hover {text-decoration:underline}
+.court-rows .status-registered {background:var(--color-brand);color:white}
+.court-rows .status-unavailable {background:#f1f1ee;color:#55595f}
+.court-rows .status-waitlisted {background:#fff0df}
+.court-rows strong {background:var(--terrain-color);color:var(--terrain-text);font-stretch:75%;font-weight:800;font-size:12px;padding:2px 3px}
+.court-rows span {flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.court-rows small {font-size:11px;font-variant-numeric:tabular-nums}
+.court-rows button:focus-visible {outline-offset:-2px}
+@container (max-width:130px) {
+  .court-rows button:not(.status-registered,.status-waitlisted) small {display:none}
+}
+
 .club .club-poster {
   background:linear-gradient(115deg,#161616b8,#17171738),var(--courts) left 75% / max(138%,680px) auto no-repeat;
 }
@@ -124,68 +204,97 @@ body.club {
 .club .club-auth input:focus-visible {outline:none;border-color:var(--color-brand);box-shadow:0 0 0 1px var(--color-brand)}
 .club .club-auth button[type=submit] {min-height:48px}
 .club .club-auth input[type=checkbox]:focus-visible {outline:2px solid #2066bb}
-.club .club-header nav summary:focus-visible {outline-offset:-3px}
-.club .club-header nav details[open]>summary {color:var(--color-brand)}
-.club .club-header dialog {border:0}
-.club .club-header .club-balance {white-space:nowrap}
-.club main [role=tab] {min-height:44px}
-.club .club-layout turbo-frame[busy] {opacity:.65}
-.club.admin header .club-display {font-size:21px}
+
+/* Ticket d'entrée : souche noire, bord perforé. */
+.club-ticket {background:white;border:1px solid var(--rule);border-bottom:0;
+  mask:radial-gradient(circle 7px at 50% 100%,#0000 98%,#000) 50% 100%/22px 100% repeat-x;padding-bottom:10px}
+
+/* Terrain en plongée, fin de journée. Le sable est un seul relief éclairé
+   (feTurbulence + feDiffuseLighting) étiré à la scène : pas de motif répété, et
+   rien d'animé à recalculer. Les positions viennent de CourtViewComponent. */
+.club-court {position:relative;overflow:hidden;height:540px;margin-bottom:20px;isolation:isolate;
+  background:
+    radial-gradient(120% 90% at 8% 0,#ffe9bd8c,#ffd98f00 60%),
+    linear-gradient(155deg,#5a2a1000 45%,#4a1f2a4d),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='720'%3E%3Cfilter id='s' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.016 .026' numOctaves='4' seed='11'/%3E%3CfeGaussianBlur stdDeviation='1.6'/%3E%3CfeDiffuseLighting surfaceScale='6' diffuseConstant='1.16' lighting-color='%23f3cd97'%3E%3CfeDistantLight azimuth='235' elevation='58'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .18 0 0 0 0 .06 1.7 0 0 0 -.78'/%3E%3C/filter%3E%3Crect width='900' height='720' filter='url%28%23s%29'/%3E%3Crect width='900' height='720' filter='url%28%23g%29' opacity='.5'/%3E%3C/svg%3E") center/cover #dcb277}
+.club-court.is-sparse {height:420px}
+.club-court-ground {position:absolute;inset:0;width:100%;height:100%;fill:none}
+.club-court-ground :is(polyline,polygon) {vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.club-court-ground .is-strap {stroke:var(--terrain-color,var(--color-brand));stroke-width:3.5px}
+.club-court-ground .is-strap-shadow {stroke:#4b2a0c;stroke-opacity:.45;stroke-width:5px;transform:translate(.25px,.45px)}
+.club-court-ground .is-rope {stroke:#f6ead0;stroke-width:1.5px}
+.club-court-ground .is-net-shadow {fill:#4b2a0c;fill-opacity:.24}
+.club-court-ground .is-post-shadow {stroke:#4b2a0c;stroke-opacity:.38;stroke-width:5px}
+
+/* Un joueur : l'avatar tient debout, ses pieds sur le point calculé. */
+.club-court-side {position:absolute;inset:0;pointer-events:none}
+.club-court-spot {position:absolute;display:flex;flex-direction:column;align-items:center;gap:3px;transform:translate(-50%,-38px)}
+.club-court-spot.is-me {transform:translate(-50%,-42px)}
+.club-court-player {position:relative;display:flex}
+.club-court-player::before {content:"";position:absolute;left:38%;top:72%;width:150%;height:42%;border-radius:50%;transform:rotate(16deg);transform-origin:0 50%;
+  background:radial-gradient(closest-side,#3a1c06a6,#3a1c0600)}
+.club-court-name {position:relative;max-width:min(100%,88px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:1px 5px;background:#fff8e9d9;color:#2b1a08;font-size:11px;line-height:14px;font-weight:700;font-stretch:80%}
+.club-court-spot.is-me .club-court-name {background:var(--color-brand);color:white;font-size:12px;line-height:16px;padding-inline:8px}
+/* Place libre : un creux dans le sable, ombré côté soleil. */
+.club-court-free {display:flex;align-items:center;justify-content:center;width:38px;height:28px;margin-top:14px;border-radius:50%;color:#3d2408;font-size:18px;font-weight:700;line-height:1;
+  background:#a873381f;box-shadow:inset 3px 4px 6px #4b2a0c99,inset -2px -2px 3px #ffe7b8b3,1px 2px 2px #ffe9bd99}
+.club-court-free+.club-court-name {background:none;font-weight:600}
+
+/* Filet : deux poteaux, bande haute, mailles. Il passe devant le camp du fond. */
+.club-court-net {position:absolute;height:60px;border:solid #3b3f46;border-width:0 5px;pointer-events:none}
+.club-court-net::before,.club-court-net::after {content:"";position:absolute;bottom:-2px;width:9px;height:28px;background:var(--terrain-color,var(--color-brand))}
+.club-court-net::before {left:-7px}
+.club-court-net::after {right:-7px}
+.club-court-net i {position:absolute;inset:2px 0 26px;border:solid #fffaf0;border-width:6px 0 2px;box-shadow:0 -1px 0 #3a1c0640;
+  background:repeating-linear-gradient(90deg,#221a14b3 0 1px,#0000 1px 6px),repeating-linear-gradient(#221a14b3 0 1px,#0000 1px 6px)}
+
+.club-court-ball {position:absolute;width:20px;height:20px;margin:-18px 0 0 -10px}
+.club-court-ball::before {content:"";position:absolute;left:6px;top:12px;width:28px;height:9px;border-radius:50%;transform:rotate(14deg);background:radial-gradient(closest-side,#3a1c06b3,#3a1c0600)}
+.club-court-ball i {position:absolute;inset:0;display:block}
+.club-court-caption {position:absolute;right:10px;top:10px;font-size:12px;font-weight:700;color:#2b1a08;background:#fff8e9d9;padding:2px 8px}
+@media(max-width:639px){
+  .club-court {height:480px}
+  .club-court.is-sparse {height:370px}
+  .club-court-net {height:44px}
+  .club-court-net i {inset:2px 0 20px}
+}
+
+/* Entrée, une seule fois : les joueurs se posent, le ballon passe le filet. */
+@media(prefers-reduced-motion:no-preference){
+  .club-court-player {animation:court-land 340ms var(--ease-out-soft) calc(var(--order)*35ms) backwards}
+  .club-court-ball {animation:court-ball-travel 900ms linear 350ms backwards}
+  .club-court-ball i {animation:court-ball-lift 900ms 350ms backwards}
+}
+@keyframes court-land {from {opacity:0;transform:translateY(-16px)}}
+@keyframes court-ball-travel {from {transform:translate(-240px,-210px)}}
+@keyframes court-ball-lift {
+  0% {transform:none;animation-timing-function:cubic-bezier(.2,.7,.5,1)}
+  45% {transform:translateY(-90px) rotate(200deg);animation-timing-function:cubic-bezier(.5,0,.8,.4)}
+  85% {transform:translateY(0) rotate(340deg);animation-timing-function:ease-out}
+  92% {transform:translateY(-6px) rotate(350deg)}
+  100% {transform:none}
+}
+
+/* Le titre de la carte devient celui de la fiche (cf. morph_controller). */
+.session-hero h1 {view-transition-name:session-title}
+
 @media(min-width:1280px) and (max-width:1399px){
   .club .club-header nav>a,.club .club-header summary {padding-inline:6px;font-size:13px}
+}
+@media(max-width:639px){
+  .club .club-wordmark {font-size:19px;gap:8px}
+  .club-wordmark small {font-size:9px}
+  .club .club-cover::before {background-size:100% 100%,auto max(112%,520px);background-position:22% 84%}
+  .club main :is(input:not([type=checkbox],[type=radio]),select,textarea) {font-size:16px}
 }
 @media(max-width:359px){
   .club .club-wordmark img {width:32px;height:32px}
   .club-header>div {padding-inline:10px;gap:4px}
-  .club .club-wordmark {font-size:15px;gap:4px}
-  .club-wordmark small {font-size:7px}
-  .club .club-balance {font-size:12px}
-  .club .club-arrow {width:32px}
-  .club .club-match {grid-template-columns:55px minmax(0,1fr) auto;gap:7px}
-  .club .club-match strong {font-size:18px}
-  .club-status {max-width:8ch}
+  .club .club-wordmark {font-size:17px;gap:6px}
+  .club-wordmark small {font-size:8px}
+  .court-slot {grid-template-columns:64px minmax(0,1fr)}
+  .court-slot h3 time {font-size:24px}
 }
 
-.court-slot {border-bottom:1px solid var(--rule)}
-.court-slot h3,.court-line,.court-rows button {display:flex;align-items:center;gap:12px}
-.court-slot h3 {justify-content:space-between;padding:14px 0 10px}
-.court-slot time {font:22px var(--display)}
-.court-slot h3 span {font:700 11px Arial;text-transform:uppercase;letter-spacing:.08em}
-.court-line {padding:12px 0;border-top:1px solid var(--rule);font-size:15px}
-.court-line strong,.court-rows strong {background:var(--terrain-color);color:var(--terrain-text);padding:3px 5px;font:700 12px Arial}
-.court-line span:nth-child(2),.court-rows span {flex:1;min-width:0;overflow-wrap:anywhere}
-.court-line small {display:block;color:#575757;font-size:12px;margin-top:3px}
-.court-line:hover b,.court-line.status-registered .club-status {color:var(--color-brand)}
-.club .fc .parallel-slot {border:1px solid #bbb;background:white;color:#171717;border-radius:0;overflow:hidden}
-.court-rows {display:grid;grid-auto-rows:minmax(34px,1fr);height:100%;overflow:auto}
-.court-rows button {padding:2px 4px;gap:5px;text-align:left;font:600 12px Arial;container-type:inline-size}
-.court-rows button+button {border-top:1px solid #ddd}
-.court-rows button:hover {text-decoration:underline}
-.court-rows .status-registered {background:var(--color-brand);color:white}
-.court-rows .status-unavailable {background:#f4f4f5;color:#575757}
-.court-rows .status-waitlisted {background:#fff0df}
-.court-rows strong {font-size:11px;padding:2px 3px}
-.court-rows span {overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.court-rows small {font-size:11px}
-.court-rows button:focus-visible {outline-offset:-2px}
-@container (max-width:130px) {
-  .court-rows button:not(.status-registered,.status-waitlisted) small {display:none}
-}
-/* Ticket d'entrée : souche noire, bord perforé. */
-.club-ticket {background:white;border:1px solid var(--rule);border-bottom:0;
-  mask:radial-gradient(circle 7px at 50% 100%,#0000 98%,#000) 50% 100%/22px 100% repeat-x;padding-bottom:10px}
-/* Terrain vu du ciel : sable, lignes à la couleur du terrain, filet au milieu. */
-.club-court {background:radial-gradient(#d9b98a 1px,#0000 1.5px) 0 0/9px 9px,#efd6ae;padding:16px 16px 8px;margin-bottom:20px}
-.club-court-lines {display:grid;grid-template-columns:1fr 1fr;min-height:190px;border:4px solid var(--terrain-color,var(--color-brand));position:relative}
-.club-court-lines::after {content:"";position:absolute;inset:-12px auto -12px calc(50% - 2px);width:4px;background:repeating-linear-gradient(#161616 0 5px,white 5px 9px)}
-.club-court-side {display:flex;flex-wrap:wrap;align-content:space-evenly;justify-content:space-evenly;gap:10px 6px;padding:12px 10px}
-.club-court-spot {display:flex;flex-direction:column;align-items:center;gap:3px;width:56px}
-.club-court-free {display:flex;align-items:center;justify-content:center;width:36px;height:36px;border:2px dashed #6b5230;border-radius:999px;color:#5c4526;font-weight:700}
-.club-court-name {max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;font-weight:700;color:#3a2b16}
-.club-court-caption {margin-top:8px;text-align:right;font-size:12px;font-weight:700;color:#3a2b16}
-@media(max-width:639px){
-  .club-court {padding:12px 10px 6px}
-  .club-court-spot {width:46px}
-}
-/* Le titre de la carte devient celui de la fiche (cf. morph_controller). */
-.session-hero h1 {view-transition-name:session-title}
+/* Le billet glisse sans fondu : l'heure du match se lit dès la première image. */
+@keyframes pass-up {from {transform:translateY(12px)}}

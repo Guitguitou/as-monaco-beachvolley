@@ -23,5 +23,16 @@ module Sessions
     def terrain_label
       @session.terrain&.name
     end
+
+    # De quoi distinguer deux liens ou boutons homonymes au lecteur d'écran.
+    def full_label
+      "#{title}, #{day_label}, #{I18n.l(@session.start_at, format: :time)}"
+    end
+
+    def cancellation_label
+      return unless @session.cancelled?
+
+      "Annulée : #{Session::CANCELLATION_REASON_LABELS.fetch(@session.cancellation_reason, "Autre")}"
+    end
   end
 end
