@@ -3,6 +3,7 @@
 <% accent = Sessions::CardState::ACCENTS[@session.session_type] %>
 
 <% content_for :hero do %>
+  <div class="session-hero">
   <%= render HeroComponent.new(
         title: (@session.title.presence || @session.display_name),
         variant: :white,
@@ -24,6 +25,7 @@
       <%= render "hero_meta", session: @session %>
     <% end %>
   <% end %>
+  </div>
 <% end %>
 
 <%# pb-24 sur mobile : laisse la place à la barre d'action collée en bas %>
@@ -87,6 +89,8 @@
             </div>
           </div>
         <% end %>
+
+        <%= render CourtViewComponent.new(session: @session, players: @session.registrations.confirmed.includes(:user).order(:created_at).map(&:user), current_user: current_user) %>
 
         <% if @session.max_players.present? %>
           <div class="mb-4">

@@ -1,0 +1,20 @@
+<div class="club-court terrain-<%= session.terrain&.color %>" aria-hidden="true">
+  <div class="club-court-lines">
+    <% sides.each do |side| %>
+      <div class="club-court-side">
+        <% side.each do |player| %>
+          <span class="club-court-spot">
+            <% if player %>
+              <%= render AvatarComponent.new(user: player, size: :sm, variant: me?(player) ? :solid : :dark, ring: true) %>
+              <span class="club-court-name"><%= short_name(player) %></span>
+            <% else %>
+              <span class="club-court-free">+</span>
+              <span class="club-court-name">Libre</span>
+            <% end %>
+          </span>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+  <p class="club-court-caption"><%= session.terrain&.name %><%= " · et #{overflow} de plus" if overflow.positive? %></p>
+</div>
