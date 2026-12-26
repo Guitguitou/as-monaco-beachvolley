@@ -17,7 +17,7 @@
       <% end %>
 
       <% definition.quick_filters.each do |quick| %>
-        <%= link_to quick.label, quick_url(quick), class: quick_classes(quick), aria: { pressed: (state.quick == quick.key.to_s).to_s } %>
+        <%= link_to quick.label, quick_url(quick), class: quick_classes(quick), aria: { current: ("true" if state.quick == quick.key.to_s) } %>
       <% end %>
 
       <div class="ml-auto flex items-center gap-3 text-sm">

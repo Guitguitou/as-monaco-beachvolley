@@ -11,7 +11,8 @@ class ProgressBarComponent < ApplicationComponent
     danger: "bg-red-600"
   }.freeze
 
-  def initialize(value:, max:, variant: :primary, height: :sm)
+  def initialize(value:, max:, variant: :primary, height: :sm, label: "Remplissage")
+    @label = label
     @value = value.to_i
     @max = max.to_i
     @variant = variant
@@ -20,7 +21,7 @@ class ProgressBarComponent < ApplicationComponent
 
   private
 
-  attr_reader :value, :max, :variant, :height
+  attr_reader :label, :value, :max, :variant, :height
 
   def percentage
     return 0 if max <= 0

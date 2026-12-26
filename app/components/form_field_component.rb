@@ -72,6 +72,18 @@ class FormFieldComponent < ApplicationComponent
     opts
   end
 
+  # L'erreur est rattachée au champ : un lecteur d'écran la lit en y entrant.
+  def input_options
+    options = { id: field_id, class: field_classes, required: @required }.merge(@html_options)
+    return options unless has_error?
+
+    options.merge(aria: { invalid: true, describedby: error_id }.merge(@html_options[:aria] || {}))
+  end
+
+  def error_id
+    "#{field_id}_error"
+  end
+
   private
 
   def default_base_input_class_for_type
