@@ -121,4 +121,4 @@ gem "prawn-table", "0.2.2"
 
 # Serveur MCP pour le Claude du Staff (cf. docs/adr/0001)
 gem "mcp", "1.15.0"
-gem "doorkeeper", "5.9.10"
+gem "doorkeeper", "6.0.0"
